@@ -105,7 +105,7 @@ half3 layer(half2 UV, half T) {
 
 	half w = UV.y * 10;
 	half x = (n - 0.5) * 0.8;
-	x += (0.4 - abs(x)) * sin(3 * w) * pow(abs(sin(w)), 6) * 0.45;
+	x += (0.4 - abs(x)) * sin(3 * w) * pow(sin(w), 6) * 0.45;
 	half y = -sin(t + sin(t + sin(t) * 0.5)) * 0.45;
 	y -= (gv.x - x) * (gv.x - x);
 	half2 dropPos = (gv - half2(x, y)) / aspect; //- half2(x,y) 为了移动

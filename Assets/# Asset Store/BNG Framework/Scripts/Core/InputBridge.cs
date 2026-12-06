@@ -133,7 +133,7 @@ namespace BNG {
         public static InputBridge Instance {
             get {
                 if (_instance == null) {
-                    _instance = FindObjectOfType<InputBridge>();
+                    _instance = FindAnyObjectByType<InputBridge>();
                     if (_instance == null) {
                         _instance = new GameObject("InputBridge").AddComponent<InputBridge>();
                     }
@@ -494,9 +494,9 @@ namespace BNG {
 
             if(CheckFixedDeltaTime && Time.fixedDeltaTime >= 0.019f) {
                 Debug.LogWarning("Time.fixedDeltaTime is set to Unity's default of 0.02, which can cause jittery movement in VR, especially with Rotations. Setting to device refresh rate instead. You can disable this by adjusting your Fixed Timestep manually in your project or via script.");
-                float refreshRate = UnityEngine.XR.XRDevice.refreshRate;
-                if(refreshRate != 0) {
-                    Time.fixedDeltaTime = (Time.timeScale / UnityEngine.XR.XRDevice.refreshRate);
+                var displaySubsystem = UnityEngine.XR.XRDisplaySubsystem.activeSubsystemOrStub;
+                if (displaySubsystem != null && displaySubsystem.TryGetDisplayRefreshRate(out float refreshRate)) {
+                    Time.fixedDeltaTime = Time.timeScale / refreshRate;
                 }
                 else {
                     // Default to 72fp : 1/72 =   0.0138889
@@ -513,7 +513,7 @@ namespace BNG {
             }
 
             // Set the default action set if not provided
-            SteamVR_ActivateActionSetOnLoad VRIFLoader = FindObjectOfType<SteamVR_ActivateActionSetOnLoad>();
+            SteamVR_ActivateActionSetOnLoad VRIFLoader = FindAnyObjectByType<SteamVR_ActivateActionSetOnLoad>();
             if (VRIFLoader == null) {
                 Debug.Log("SteamVR_ActivateActionSetOnLoad component not found - adding VRIF custom actions default.");
                 VRIFLoader = gameObject.AddComponent<SteamVR_ActivateActionSetOnLoad>();
@@ -599,7 +599,7 @@ namespace BNG {
             UpdateDeviceActive();
             UpdateInputs();
 
-            if (Input.GetKeyDown(KeyCode.R)) {
+            if (UnityEngine.InputSystem.Keyboard.current?.rKey.wasPressedThisFrame == true) {
                 SetTrackingOriginMode(TrackingOrigin);
             }
         }
@@ -1376,7 +1376,8 @@ namespace BNG {
             }
 
             //  Fallback to refresh rate
-            return GetIsOculusDevice() && XRDevice.refreshRate == 72f;
+            var displaySubsystem = UnityEngine.XR.XRDisplaySubsystem.activeSubsystemOrStub;
+            return GetIsOculusDevice() && displaySubsystem != null && displaySubsystem.TryGetDisplayRefreshRate(out float refreshRate) && refreshRate == 72f;
 #else
             if (Application.platform == RuntimePlatform.Android) {
                 return true;

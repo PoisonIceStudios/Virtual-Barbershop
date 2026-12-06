@@ -16,18 +16,20 @@ namespace AkilliMum.SRP
         static readonly string[] workflowModeNames = Enum.GetNames(typeof(LitGUI.WorkflowMode));
 
         private LitGUI.LitProperties litProperties;
-#pragma warning disable CS0414
         private LitDetailGUI.LitProperties litDetailProperties;
-#pragma warning restore CS0414
 
         private bool MenuBlendingZStates = true;
         private bool MenuUV = true;
         private bool MenuGeneral = true;
 
+        private bool UnityInternalOptions = true;
+
         public int DefaultSpace = 15;
 
         public override void OnGUI(MaterialEditor materialEditorIn, MaterialProperty[] properties)
         {
+            Material targetMat = materialEditorIn.target as Material;
+
             EditorGUILayout.Space(DefaultSpace);
 
             #region General

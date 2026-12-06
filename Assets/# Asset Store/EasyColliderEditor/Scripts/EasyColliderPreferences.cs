@@ -1,18 +1,16 @@
 #if (UNITY_EDITOR)
 using UnityEngine;
 using UnityEditor;
+using System.IO;
 namespace ECE
 {
   [System.Serializable]
   public class EasyColliderPreferences : ScriptableObject
   {
-
-#if (!UNITY_EDITOR_LINUX)
     /// <summary>
     /// Currently set vhacd parameters.
     /// </summary>
-    private VHACDParameters _VHACDParameters;
-
+    [SerializeField] private VHACDParameters _VHACDParameters;
     public VHACDParameters VHACDParameters
     {
       get
@@ -39,8 +37,16 @@ namespace ECE
     {
       VHACDParameters = new VHACDParameters();
     }
+    /// <summary>
+    /// When enabled, selecting objects in the background of the scene view can be done with a single click even when an object is currently selected for collider creation.
+    /// </summary>
+    [SerializeField] public bool AllowBackgroundSelection;
 
-#endif
+    /// <summary>
+    /// when enabled, allows convex hulls used in mesh colliders to be saved in Packages folder. 
+    /// THESE FILES ARE NOT SHARED WITH JUST THE PROJECT. MUST BE HANDLED BY YOUR TEAM. MUST ALSO SHARE SOURCE PACKAGES FOLDERS
+    /// </summary>
+    [SerializeField] public bool AllowSavingConvexHullsInPackages;
 
     /// <summary>
     /// When entering prefab mode, should we automatically select the root object?
@@ -135,16 +141,41 @@ namespace ECE
     [SerializeField] public CAPSULE_COLLIDER_METHOD CapsuleColliderMethod;
 
     /// <summary>
+    /// when enabled, when generating multiple convex mesh colliders with vhacd, they are all combined and stored in a single asset file.
+    /// </summary>
+    [SerializeField] public bool CombinedVHACDColliders;
+
+    /// <summary>
     /// A helpful common multiplier for all scales when using any scaling method.
     /// </summary>
     [SerializeField] public float CommonScalingMultiplier = 1.0f;
 
+    /// <summary>
+    /// should created meshes used in convex mesh colliders be read/write enabled
+    /// </summary>
+    [SerializeField] public bool ConvexMeshReadWriteEnabled = true;
 
     [Tooltip("Default scale of the displayed boxes / gizmos around vertices. Combined with common scaling multiplier.")]
     /// <summary>
     /// Default scale of displayed vertices used along with the common scaling multiplier.
     /// </summary>
     [SerializeField] public float DefaultScale = 0.01f;
+    /// <summary>
+    /// scale for vertices that are hovered / will be added to the selected vertices
+    /// </summary>
+    [SerializeField] public float HoveredScaleMult = 1.0f;
+    /// <summary>
+    /// scale multiplier for vertices when using display all vertices
+    /// </summary>
+    [SerializeField] public float DisplayAllScaleMult = 1.0f;
+    /// <summary>
+    /// scale multiplier for vertices that will be removed from the selected vertices
+    /// </summary>
+    [SerializeField] public float OverlapScaleMult = 1.0f;
+    /// <summary>
+    /// scale multiplier for vertices that are currently selected.
+    /// </summary>
+    [SerializeField] public float SelectedScaleMult = 1.0f;
 
     /// <summary>
     /// The method to use when creating a collider: if and how a gameobject should be made to hold the collider.
@@ -152,9 +183,24 @@ namespace ECE
     [SerializeField] public COLLIDER_HOLDER ColliderHolder = COLLIDER_HOLDER.Default;
 
     /// <summary>
+    /// If true, puts rotated colliders on the same layer as the selected gameobject.
+    /// </summary>
+    [SerializeField] public bool CopyParentObjectLayer;
+
+    /// <summary>
     /// key to press to create from the current preview.
     /// </summary>
     [SerializeField] public KeyCode CreateFromPreviewKey;
+
+    /// <summary>
+    /// For editor window tab tracking, maintains previously open tab.
+    /// </summary>  
+    [SerializeField] public ECE_WINDOW_TAB CurrentWindowTab;
+
+    /// <summary>
+    /// Should cylinder orientation field apply to capsules as well.
+    /// </summary>
+    [SerializeField] public bool CylinderAsCapsuleOrientation = false;
 
     /// <summary>
     /// number of sides when creating a cylinder collider.
@@ -185,6 +231,8 @@ namespace ECE
     /// Display vertices colour
     /// </summary>
     [SerializeField] public Color DisplayVerticesColour;
+
+    [SerializeField] public bool EnableVertexToolsShortcuts = true;
 
     /// <summary>
     /// Type of gizmos to use when drawing gizmos for vertices
@@ -251,10 +299,9 @@ namespace ECE
     [SerializeField] public bool RemoveMergedColliders;
 
     /// <summary>
-    /// If true, puts rotated colliders on the same layer as the selected gameobject.
+    /// Float that controls the amount an output collider's size should be increased or decreased, essentially scaling the output.
     /// </summary>
-    [SerializeField] public bool RotatedOnSelectedLayer;
-
+    [SerializeField] public float ShrinkGrow;
 
     /// <summary>
     /// Should the rotated colliders pivot be created at the center of the points, or at 0?
@@ -272,14 +319,21 @@ namespace ECE
     [SerializeField] public bool SaveConvexHullAsAsset;
 
     /// <summary>
-    /// Saves convex hull's mesh at the same path as the selected gameobject if true
+    /// Specifies how to search for a location to save the convex hull .asset files.
     /// </summary>
-    [SerializeField] public bool SaveConvexHullMeshAtSelected;
+    [SerializeField] public CONVEX_HULL_SAVE_METHOD ConvexHullSaveMethod = CONVEX_HULL_SAVE_METHOD.PrefabMesh;
 
     /// <summary>
     /// if SaveConvexHullMeshAtSelected is false, saves at the path specified.
     /// </summary>
     [SerializeField] public string SaveConvexHullPath;
+
+    /// <summary>
+    /// Provides a subfolder to save colliders in an asset path when saving near the mesh
+    /// IE: if the mesh/prefab is found in an Environments/Meshes folder, an Environments/Meshes/ConvexHulls folder would be created to store the collision meshes
+    /// if using anything other than CONVEX_HULL_SAVE_METHOD.Folder
+    /// </summary>
+    [SerializeField] public string SaveConvexHullSubFolder;
 
     /// <summary>
     /// Suffix with which to save convex hulls.
@@ -290,6 +344,12 @@ namespace ECE
     /// Selected vertice scaling colour
     /// </summary>
     [SerializeField] public Color SelectedVertColour;
+
+    [SerializeField] public KeyCode ShortcutInvert = KeyCode.I;
+    [SerializeField] public KeyCode ShortcutGrow = KeyCode.G;
+    [SerializeField] public KeyCode ShortcutGrowLast = KeyCode.L;
+    [SerializeField] public KeyCode ShortcutClear = KeyCode.C;
+    [SerializeField] public KeyCode ShortcutRing = KeyCode.R;
 
     /// <summary>
     /// Should the number of selected vertices be displayed in the ui?
@@ -309,7 +369,7 @@ namespace ECE
     /// <summary>
     /// Enables using left click to select vertices, and right click to select points.
     /// </summary>
-    [SerializeField] public bool UseMouseClickSelection;
+    [SerializeField] public bool UseMouseClickSelection = true;
 
     [SerializeField] public NORMAL_OFFSET VertexNormalOffsetType = NORMAL_OFFSET.Both;
 
@@ -339,20 +399,13 @@ namespace ECE
     [SerializeField] public bool VHACDPreview;
 
     /// <summary>
-    /// For editor window tab tracking, maintains previously open tab.
-    /// </summary>  
-    [SerializeField] public ECE_WINDOW_TAB CurrentWindowTab;
-
-    /// <summary>
     /// Sets all values to default values.
     /// </summary>  
     public void SetDefaultValues()
     {
       #region VHACD settings
-#if (!UNITY_EDITOR_LINUX)
       VHACDParameters = new VHACDParameters();
       VHACDPreview = true;
-#endif
       #endregion
 
       #region other settings
@@ -366,6 +419,7 @@ namespace ECE
       ShowSelectedVertexCount = false;
       rotatedDupeSettings = new EasyColliderRotateDuplicate();
       RotatedColliderPivotAtCenter = false;
+      CylinderAsCapsuleOrientation = false;
       #endregion
 
       #region autoskinned preferences
@@ -389,8 +443,15 @@ namespace ECE
       BoxSelectPlusKey = KeyCode.A;
       CreateFromPreviewKey = KeyCode.BackQuote;
       PointSelectKeyCode = KeyCode.B;
-      UseMouseClickSelection = false;
+      UseMouseClickSelection = true;
       VertSelectKeyCode = KeyCode.V;
+
+      EnableVertexToolsShortcuts = true;
+      ShortcutInvert = KeyCode.I;
+      ShortcutGrow = KeyCode.G;
+      ShortcutGrowLast = KeyCode.L;
+      ShortcutClear = KeyCode.C;
+      ShortcutRing = KeyCode.R;
       #endregion
 
       #region Collider Methods
@@ -401,6 +462,7 @@ namespace ECE
       #endregion
 
       #region Collider Settings / Paramaters
+      ShrinkGrow = 1f;
       MergeCollidersRoundnessAccuracy = 10;
       VertexNormalOffset = 0f;
       VertexNormalInset = 0f;
@@ -411,12 +473,17 @@ namespace ECE
       CylinderRotationOffset = 0.0f;
       MeshColliderMethod = MESH_COLLIDER_METHOD.QuickHull;
       RemoveMergedColliders = true;
-      RotatedOnSelectedLayer = true;
+      CopyParentObjectLayer = true;
       #endregion
 
       #region drawing
       CommonScalingMultiplier = 1.0f;
       DefaultScale = 0.01f;
+      HoveredScaleMult = 1.0f;
+      DisplayAllScaleMult = 1.0f;
+      OverlapScaleMult = 1.0f;
+      SelectedScaleMult = 1.0f;
+
       DisplayVerticesColour = Color.blue;
       GizmoType = GIZMO_TYPE.SPHERE;
       HoverVertColour = Color.cyan;
@@ -435,11 +502,12 @@ namespace ECE
       #endregion
 
       #region Save Convex Hull Settings
-      SaveConvexHullMeshAtSelected = true;
-      SaveConvexHullPath = AssetDatabase.GetAssetPath(MonoScript.FromScriptableObject(this));
-      SaveConvexHullPath = SaveConvexHullPath.Remove(SaveConvexHullPath.LastIndexOf("/")) + "/";
+      ConvexHullSaveMethod = CONVEX_HULL_SAVE_METHOD.PrefabMesh;
+      ResetDefaultSavePath();
       SaveConvexHullAsAsset = true;
       SaveConvexHullSuffix = "_ConvexHull_";
+      ConvexMeshReadWriteEnabled = true;
+      SaveConvexHullSubFolder = "";
       #endregion
     }
 
@@ -493,6 +561,49 @@ namespace ECE
         Debug.LogWarning("Easy Collider Editor did not find a preferences file, new preferences file created at " + prefPath);
       }
       return preferences;
+    }
+
+
+    static string defaultFolderName = "Convex Hulls";
+    /// <summary>
+    /// Resets the default save path to the location of the preferences scriptable object.
+    /// </summary>
+    public bool ResetDefaultSavePath()
+    {
+      // path to this preferences object.
+      SaveConvexHullPath = AssetDatabase.GetAssetPath(MonoScript.FromScriptableObject(this));
+      SaveConvexHullPath = SaveConvexHullPath.Remove(SaveConvexHullPath.LastIndexOf("/")) + "/";
+      string rootPath = SaveConvexHullPath.Remove(SaveConvexHullPath.LastIndexOf("/Scripts/"), 9);
+      // if the preferences is in soemthing other than Assets (like packages, create a new folder at the root to hold convex hulls)
+      if (!SaveConvexHullPath.StartsWith("Assets"))
+      {
+        if (!AssetDatabase.IsValidFolder("Assets/Convex Hulls"))
+        {
+          AssetDatabase.CreateFolder("Assets", "Convex Hulls");
+          AssetDatabase.Refresh();
+          Debug.LogWarning("A folder has been created at: Assets/Convex Hulls to save convex mesh collider assets because Easy Collider exists in the packages folder. Folder to save assets in can be changed in Easy Collider Editor's preferences foldout.");
+        }
+        SaveConvexHullPath = "Assets/Convex Hulls/";
+        return true;
+      }
+      // remove invalid characters.
+      SaveConvexHullPath = string.Join("", SaveConvexHullPath.Split(Path.GetInvalidPathChars()));
+      // try creating and saving a Convex Hull specific folder if it doesn't exist.
+      if (!AssetDatabase.IsValidFolder(rootPath + "/" + defaultFolderName))
+      {
+        AssetDatabase.CreateFolder(rootPath, defaultFolderName);
+        AssetDatabase.Refresh();
+        if (AssetDatabase.IsValidFolder(rootPath + "/" + defaultFolderName))
+        {
+          SaveConvexHullPath = rootPath + "/" + defaultFolderName + "/";
+          return true;
+        }
+      }
+      else
+      {
+        SaveConvexHullPath = rootPath + "/" + defaultFolderName + "/";
+      }
+      return false;
     }
 
     public int GetCreationValuesHashCode()

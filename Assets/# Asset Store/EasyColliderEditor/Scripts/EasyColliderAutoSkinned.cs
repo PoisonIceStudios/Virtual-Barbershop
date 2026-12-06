@@ -1,5 +1,4 @@
-﻿#if (UNITY_EDITOR)
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 using System.Linq;
@@ -25,6 +24,231 @@ namespace ECE
   [System.Serializable]
   public class EasyColliderAutoSkinned : ScriptableObject, ISerializationCallbackReceiver
   {
+    // All these proprties added to work without preferences file
+    // values can be set from your own script.
+    // default values should be the same as in preferences.
+
+    SKINNED_MESH_DEPENETRATE_ORDER _autoSkinnedDepenetrateOrder;
+    public SKINNED_MESH_DEPENETRATE_ORDER AutoSkinnedDepenetrateOrder
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedDepenetrateOrder : Preferences.AutoSkinnedDepenetrateOrder;
+#else
+        return _autoSkinnedDepenetrateOrder;
+#endif
+      }
+      set
+      {
+        _autoSkinnedDepenetrateOrder = value;
+      }
+    }
+
+    bool _autoSkinnedForce256Triangles = true;
+    public bool AutoSkinnedForce256Triangles
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedForce256Triangles : Preferences.AutoSkinnedForce256Triangles;
+#else
+        return _autoSkinnedForce256Triangles;
+#endif
+      }
+      set { _autoSkinnedForce256Triangles = value; }
+    }
+
+    float _autoSkinnedMinBoneWeight = 0.5f;
+    public float AutoSkinnedMinBoneWeight
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedMinBoneWeight : Preferences.AutoSkinnedMinBoneWeight;
+#else
+        return _autoSkinnedMinBoneWeight;
+#endif
+      }
+      set { _autoSkinnedMinBoneWeight = value; }
+    }
+
+    float _autoSkinnedMinRealignAngle;
+    public float AutoSkinnedMinRealignAngle
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedMinRealignAngle : Preferences.AutoSkinnedMinRealignAngle;
+#else
+        return _autoSkinnedMinRealignAngle;
+#endif
+      }
+      set { _autoSkinnedMinRealignAngle = value; }
+    }
+
+    bool _autoSkinnedAllowRealign;
+    public bool AutoSkinnedAllowRealign
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedAllowRealign : Preferences.AutoSkinnedAllowRealign;
+#else
+        return _autoSkinnedAllowRealign;
+#endif
+      }
+      set { _autoSkinnedAllowRealign = value; }
+    }
+
+
+
+    SKINNED_MESH_COLLIDER_TYPE _autoSkinnedColliderType = SKINNED_MESH_COLLIDER_TYPE.Box;
+    public SKINNED_MESH_COLLIDER_TYPE AutoSkinnedColliderType
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedColliderType : Preferences.AutoSkinnedColliderType;
+#else
+        return _autoSkinnedColliderType;
+#endif
+      }
+      set { _autoSkinnedColliderType = value; }
+    }
+
+
+    bool _autoSkinnedDepenetrate;
+    public bool AutoSkinnedDepenetrate
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedDepenetrate : Preferences.AutoSkinnedDepenetrate;
+#else
+        return _autoSkinnedDepenetrate;
+#endif
+      }
+      set { _autoSkinnedDepenetrate = value; }
+    }
+
+    bool _autoSkinnedIndents = true;
+    public bool AutoSkinnedIndents
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedIndents : Preferences.AutoSkinnedIndents;
+#else
+        return _autoSkinnedIndents;
+#endif
+      }
+      set { _autoSkinnedIndents = value; }
+    }
+
+    int _autoSkinnedIterativeDepenetrationCount = 15;
+    public int AutoSkinnedIterativeDepenetrationCount
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedIterativeDepenetrationCount : Preferences.AutoSkinnedIterativeDepenetrationCount;
+#else
+        return _autoSkinnedIterativeDepenetrationCount;
+#endif
+      }
+      set { _autoSkinnedIterativeDepenetrationCount = value; }
+
+    }
+
+    bool _autoSkinnedPairing = true;
+    public bool AutoSkinnedPairing
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedPairing : Preferences.AutoSkinnedPairing;
+#else
+        return _autoSkinnedPairing;
+#endif
+      }
+      set { _autoSkinnedPairing = value; }
+    }
+
+    bool _autoSkinnedPerBoneSettings;
+    public bool AutoSkinnedPerBoneSettings
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedPerBoneSettings : Preferences.AutoSkinnedPerBoneSettings;
+#else
+        return _autoSkinnedPerBoneSettings;
+#endif
+      }
+      set
+      {
+        _autoSkinnedPerBoneSettings = value;
+      }
+    }
+
+
+
+    float _autoSkinnedShrinkAmount = 0.5f;
+    public float AutoSkinnedShrinkAmount
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedShrinkAmount : Preferences.AutoSkinnedShrinkAmount;
+#else
+        return _autoSkinnedShrinkAmount;
+#endif
+      }
+      set
+      {
+        _autoSkinnedShrinkAmount = value;
+      }
+    }
+
+    bool _autoSkinnedUseDistanceDeltaPairing = true;
+    public bool AutoSkinnedUseDistanceDeltaPairing
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedUseDistanceDeltaPairing : Preferences.AutoSkinnedUseDistanceDeltaPairing;
+#else
+        return _autoSkinnedUseDistanceDeltaPairing;
+#endif
+      }
+      set
+      {
+        _autoSkinnedUseDistanceDeltaPairing = value;
+      }
+    }
+
+
+    float _autoSkinnedPairedDistanceDelta = 0.01f;
+    public float AutoSkinnedPairedDistanceDelta
+    {
+      get
+      {
+#if (UNITY_EDITOR)
+        return Application.isPlaying ? _autoSkinnedPairedDistanceDelta : Preferences.AutoSkinnedPairedDistanceDelta;
+#else
+        return _autoSkinnedPairedDistanceDelta;
+#endif
+      }
+      set
+      {
+        _autoSkinnedPairedDistanceDelta = value;
+      }
+    }
+
+
+
+#if (UNITY_EDITOR)
     private EasyColliderPreferences _Preferences;
     private EasyColliderPreferences Preferences
     {
@@ -37,7 +261,7 @@ namespace ECE
         return _Preferences;
       }
     }
-
+#endif
 
     /// <summary>
     /// Cleans up the data.
@@ -48,6 +272,24 @@ namespace ECE
       SortedBoneList = new List<EasyColliderAutoSkinnedBone>();
       renderer = null;
       transformHashCode = -1;
+      _selectedBone = null;
+      _initialScannedObject = null;
+    }
+
+    EasyColliderAutoSkinnedBone _selectedBone;
+    public void SetSelectedBone(EasyColliderAutoSkinnedBone bone)
+    {
+      _selectedBone = bone;
+    }
+    public EasyColliderAutoSkinnedBone GetSelectedBone()
+    {
+      return _selectedBone;
+    }
+
+    GameObject _initialScannedObject;
+    public GameObject GetInitialScannedObject()
+    {
+      return _initialScannedObject;
     }
 
     [SerializeField]
@@ -119,6 +361,7 @@ namespace ECE
     {
       // Debug.Log("InitialScan." + Preferences.SkinnedMeshColliderType);
       SkinnedMeshRenderer smr = selectedObject.GetComponentInChildren<SkinnedMeshRenderer>();
+      _initialScannedObject = selectedObject;
       if (smr == null) return;
       EasyColliderAutoSkinnedBone[] boneArray = GetSkinnedMeshBones(smr);
       if (boneArray == null) return;
@@ -131,34 +374,117 @@ namespace ECE
         smbs.BoneWeight = weight;
       }
       List<Transform> boneTransforms = smr.bones.ToList();
-      Transform root = smr.rootBone;
-
-      //TODO: missing bones.
       // pair bones up
       PairBones(BoneList, boneTransforms);
-      // calculate indent levels
-      if (root.parent != null)
+
+      // smr has a root property, so we're good.
+      if (smr.rootBone != null)
       {
-        SetIndentRecursive(root.parent, boneTransforms, 0);
+        Transform root = smr.rootBone;
+        // calculate indent levels
+        if (root.parent != null)
+        {
+          SetIndentRecursive(root.parent, boneTransforms, 0);
+        }
+        else
+        {
+          SetIndentRecursive(root, boneTransforms, 0);
+        }
+        // calculate the sorted bone list. (use root's parent if possible, as there can be multiple "root" bones, so without it some wouldn't get detected.)
+        if (root.parent != null)
+        {
+          SortedBoneList = SortBonesRecursive(root.parent, boneTransforms, BoneList, new List<EasyColliderAutoSkinnedBone>());
+        }
+        else
+        {
+          SortedBoneList = SortBonesRecursive(root, boneTransforms, BoneList, new List<EasyColliderAutoSkinnedBone>());
+        }
       }
       else
       {
-        SetIndentRecursive(root, boneTransforms, 0);
-      }
-
-
-      // calculate the sorted bone list. (use root's parent if possible, as there can be multiple "root" bones, so without it some wouldn't get detected.)
-      if (root.parent != null)
-      {
-        SortedBoneList = SortBonesRecursive(root.parent, boneTransforms, BoneList, new List<EasyColliderAutoSkinnedBone>());
-      }
-      else
-      {
-        SortedBoneList = SortBonesRecursive(root, boneTransforms, BoneList, new List<EasyColliderAutoSkinnedBone>());
+        // rootBone property of the skinned mesh is null, which would normally cause issues
+        // so we need to identify the top-level bones, then indent them all, and sort them.
+        List<EasyColliderAutoSkinnedBone> rootBones = IdentifyRootBones(BoneList);
+        foreach (var b in rootBones)
+        {
+          SetIndentRecursive(b.Transform, boneTransforms, 0);
+        }
+        SortedBoneList = NoRootBoneSort(rootBones, boneTransforms);
       }
     }
 
+    /// <summary>
+    /// Identifies the "root bones" (the top-level bones) in a bone list. Used in cases where the skinned mesh renderers rootBone property is null.
+    /// </summary>
+    /// <param name="boneList"></param>
+    /// <returns></returns>
+    List<EasyColliderAutoSkinnedBone> IdentifyRootBones(List<EasyColliderAutoSkinnedBone> boneList)
+    {
+      HashSet<EasyColliderAutoSkinnedBone> examinedBones = new HashSet<EasyColliderAutoSkinnedBone>();
+      // without a root bone, find the "toplevel" bones.
+      List<EasyColliderAutoSkinnedBone> rootBones = new List<EasyColliderAutoSkinnedBone>();
+      foreach (var b in boneList)
+      {
+        if (b.Transform == null) continue;
+        if (examinedBones.Contains(b)) continue;
+        examinedBones.Add(b);
+        EasyColliderAutoSkinnedBone bone = b;
+        bool hasParent = true;
+        while (hasParent)
+        {
+          hasParent = false;
+          Transform parent = bone.Transform.parent;
+          if (parent != null)
+          {
+            foreach (var a in boneList)
+            {
+              if (a.Transform == parent)
+              {
+                if (rootBones.Contains(a) || examinedBones.Contains(a))
+                {
+                  // already added it's parent as a root, so stop looking
+                  bone = null;
+                  hasParent = false;
+                  break;
+                }
+                else
+                {
+                  // is a new parent, keep goin.
+                  bone = a;
+                  hasParent = true;
+                  break;
+                }
+              }
+            }
+          }
+        }
+        examinedBones.Add(bone);
+        if (bone != null)
+        {
+          rootBones.Add(bone);
+        }
+      }
+      return rootBones;
+    }
 
+    /// <summary>
+    /// Sorts the bones based on a list of identified rootbones in cases where the skinned mesh renderer's root bone has been remvoed.
+    /// </summary>
+    /// <param name="rootBones">identified top level bones</param>
+    /// <param name="boneTransforms">all bone transforms</param>
+    /// <returns>list of bones sorted similar to the unity hierarchy.</returns>
+    List<EasyColliderAutoSkinnedBone> NoRootBoneSort(List<EasyColliderAutoSkinnedBone> rootBones, List<Transform> boneTransforms)
+    {
+      var sortedBones = new List<EasyColliderAutoSkinnedBone>();
+      foreach (var b in rootBones)
+      {
+        // SetIndentRecursive(b.Transform, boneTransforms, 0);
+        List<EasyColliderAutoSkinnedBone> sortedBonesForBone = new List<EasyColliderAutoSkinnedBone>();
+        SortBonesRecursive(b.Transform, boneTransforms, BoneList, sortedBonesForBone);
+        sortedBones.AddRange(sortedBonesForBone);
+      }
+      return sortedBones;
+    }
 
     /// <summary>
     /// Goes through the boneList and pairs bones togehter by looking at the number of children to determine if theres multiple offshoots (arms/legs)
@@ -172,6 +498,7 @@ namespace ECE
       {
         // skip already paired bones, NOT invalid ones because invalid ones can still have children that are valid and need to be paired.
         if (smb.IsPaired) continue;
+        if (smb.Transform == null) continue;
         int childCount = smb.Transform.childCount;
         // count the number of valid (is a bone) direct children that this bone has.
         List<int> validChildren = new List<int>();
@@ -221,10 +548,10 @@ namespace ECE
               // same number of transforms? likely to be a pair.
               bool isPaired = perChainTransformCount[i] == perChainTransformCount[j];
 
-              if (Preferences.AutoSkinnedUseDistanceDeltaPairing)
+              if (AutoSkinnedUseDistanceDeltaPairing)
               {
                 // works, and simplifying to only using the actual transform works less well than using full chain distance.
-                if (isPaired && (perChainDistances[i] == perChainDistances[j] || Mathf.Abs(perChainDistances[i] - perChainDistances[j]) < Preferences.AutoSkinnedPairedDistanceDelta))
+                if (isPaired && (perChainDistances[i] == perChainDistances[j] || Mathf.Abs(perChainDistances[i] - perChainDistances[j]) < AutoSkinnedPairedDistanceDelta))
                 {
                   isPaired = true;
                 }
@@ -390,7 +717,9 @@ namespace ECE
       obj.transform.localPosition = Vector3.zero;
       if (!forPreview)
       {
+#if (UNITY_EDITOR)
         Undo.RegisterCreatedObjectUndo(obj, "Create realign bone object");
+#endif
       }
       return obj;
     }
@@ -432,10 +761,12 @@ namespace ECE
     private Collider GenerateCollider(SKINNED_MESH_COLLIDER_TYPE colliderType, EasyColliderProperties properties, EasyColliderAutoSkinnedBone s, string savePath, bool forPreview = false)
     {
       EasyColliderCreator ecc = new EasyColliderCreator();
+#if(UNITY_EDITOR)
       if (forPreview)
       {
         ecc.UndoEnabled = false;
       }
+#endif
       switch (colliderType)
       {
         case SKINNED_MESH_COLLIDER_TYPE.Box:
@@ -448,7 +779,7 @@ namespace ECE
           s.WorldSpaceVertices = ToLocalVerts(s.Transform, s.WorldSpaceVertices);
           EasyColliderQuickHull qh = EasyColliderQuickHull.CalculateHull(s.WorldSpaceVertices);
           Mesh m = qh.Result;
-          if (Preferences.AutoSkinnedForce256Triangles && m != null)
+          if (AutoSkinnedForce256Triangles && m != null)
           {
             if (m.triangles.Length / 3 > 255)
             {
@@ -467,10 +798,12 @@ namespace ECE
           }
           if (m != null)
           {
+#if (UNITY_EDITOR)
             if (Preferences.SaveConvexHullAsAsset && !forPreview)
             {
               EasyColliderSaving.CreateAndSaveMeshAsset(qh.Result, s.Transform.gameObject);
             }
+#endif
             // ecc.CreateMesh_QuickHull(s.WorldSpaceVertices, s.Transform.gameObject);
             return ecc.CreateConvexMeshCollider(qh.Result, s.Transform.gameObject, properties);
           }
@@ -492,7 +825,7 @@ namespace ECE
           }
         }
       }
-      if (Preferences.AutoSkinnedPairing)
+      if (AutoSkinnedPairing)
       {
         foreach (var index in bone.PairedBones)
         {
@@ -514,7 +847,7 @@ namespace ECE
           }
         }
       }
-      if (Preferences.AutoSkinnedPairing)
+      if (AutoSkinnedPairing)
       {
         foreach (var index in bone.PairedBones)
         {
@@ -536,7 +869,7 @@ namespace ECE
           }
         }
       }
-      if (Preferences.AutoSkinnedPairing)
+      if (AutoSkinnedPairing)
       {
         foreach (var index in bone.PairedBones)
         {
@@ -668,6 +1001,21 @@ namespace ECE
       }
     }
 
+    void BakeSkinnedMesh(SkinnedMeshRenderer skinnedMesh, Mesh m)
+    {
+      Vector3 lossyScale = skinnedMesh.transform.lossyScale;
+      Vector3 local = skinnedMesh.transform.localScale;
+      // this works well enough for most cases.
+      if (lossyScale != Vector3.one)
+      {
+        local.x /= lossyScale.x;
+        local.y /= lossyScale.y;
+        local.z /= lossyScale.z;
+      }
+      skinnedMesh.transform.localScale = local;
+      skinnedMesh.BakeMesh(m);
+    }
+
     /// <summary>
     /// Calculates the preview data for the auto-skinned secttion.
     /// </summary>
@@ -689,8 +1037,7 @@ namespace ECE
       // bake and scale.
       Mesh m = new Mesh();
       Vector3 prevScale = skinnedMesh.transform.localScale;
-      skinnedMesh.transform.localScale = Vector3.one;
-      skinnedMesh.BakeMesh(m);
+      BakeSkinnedMesh(skinnedMesh, m);
       Vector3[] vertices = m.vertices;
       for (int i = 0; i < vertices.Length; i++)
       {
@@ -745,7 +1092,7 @@ namespace ECE
                 // TODO: need to readjust how everything is done to use a matrix instead of a transform.
                 // properties.AttachTo = CreateRealignedObject(s.Transform, child);
                 s.Matrix = GetMatrixForObject(s.Transform, child);
-                if (Preferences.AutoSkinnedDepenetrate)
+                if (AutoSkinnedDepenetrate)
                 {
                   GameObject newObject = CreateRealignedObject(s.Transform, child);
                   TemporaryGameObjects.Add(newObject);
@@ -758,7 +1105,7 @@ namespace ECE
         // finally, calculate the collider
         EasyColliderData d = CalculateColliderData(s.ColliderType, s, properties);
         // if its not a mesh collider & we're depenetrating.
-        if (Preferences.AutoSkinnedDepenetrate)
+        if (AutoSkinnedDepenetrate)
         {
           Collider createdCollider = GenerateCollider(s.ColliderType, properties, s, savePath, true);
           if (createdCollider != null)
@@ -768,12 +1115,12 @@ namespace ECE
             s.Collider = createdCollider;
           }
         }
-        else if (!Preferences.AutoSkinnedDepenetrate)
+        else if (!AutoSkinnedDepenetrate)
         {
           data.Add(d);
         }
       }
-      if (generatedColliders.Count == data.Count && Preferences.AutoSkinnedDepenetrate)
+      if (generatedColliders.Count == data.Count && AutoSkinnedDepenetrate)
       {
         CheckDoDepenetration(generatedColliders);
         for (int i = 0; i < generatedColliders.Count; i++)
@@ -820,11 +1167,11 @@ namespace ECE
       // since they are only temporary, we can safely just destroy em all without undos.
       for (int i = 0; i < generatedColliders.Count; i++)
       {
-        Editor.DestroyImmediate(generatedColliders[i]);
+        DestroyImmediate(generatedColliders[i]);
       }
       for (int i = 0; i < TemporaryGameObjects.Count; i++)
       {
-        Editor.DestroyImmediate(TemporaryGameObjects[i]);
+        DestroyImmediate(TemporaryGameObjects[i]);
       }
       return data;
     }
@@ -847,13 +1194,14 @@ namespace ECE
 
       // bake the mesh to get world space vertices as this works in all cases (bone transforms are valid, bind poses are valid, or the allow deoptimization is used)
       // also works for incorrectly rotated roots / mesh renderers etc.
+      // bake and scale.
       Mesh m = new Mesh();
       Vector3 prevScale = skinnedMesh.transform.localScale;
-      skinnedMesh.transform.localScale = Vector3.one;
-      skinnedMesh.BakeMesh(m);
+      BakeSkinnedMesh(skinnedMesh, m);
       Vector3[] vertices = m.vertices;
       for (int i = 0; i < vertices.Length; i++)
       {
+        //transform to world relative by root object
         vertices[i] = skinnedMesh.transform.TransformPoint(vertices[i]);
       }
       skinnedMesh.transform.localScale = prevScale;
@@ -928,10 +1276,10 @@ namespace ECE
     /// <param name="generatedColliders"></param>
     private void CheckDoDepenetration(List<Collider> generatedColliders)
     {
-      if (Preferences.AutoSkinnedDepenetrate)
+      if (AutoSkinnedDepenetrate)
       {
         List<Collider> colliders = null;
-        if (Preferences.AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.OutsideIn || Preferences.AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.InsideOut)
+        if (AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.OutsideIn || AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.InsideOut)
         {
           colliders = new List<Collider>(generatedColliders.Count);
           // order by descending indent level.
@@ -942,7 +1290,7 @@ namespace ECE
             colliders.Add(b.Collider);
           }
           // reverse if needed
-          if (Preferences.AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.InsideOut)
+          if (AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.InsideOut)
           {
             colliders.Reverse();
           }
@@ -951,7 +1299,7 @@ namespace ECE
         {
           // just use generated colliders, reverse if needed.
           colliders = new List<Collider>(generatedColliders);
-          if (Preferences.AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.Reverse)
+          if (AutoSkinnedDepenetrateOrder == SKINNED_MESH_DEPENETRATE_ORDER.Reverse)
           {
             colliders.Reverse();
           }
@@ -988,7 +1336,7 @@ namespace ECE
     /// <param name="generatedColliders"></param>
     private void IterativeShrinkAndShift(List<Collider> generatedColliders)
     {
-      for (int i = 0; i < Preferences.AutoSkinnedIterativeDepenetrationCount; i++)
+      for (int i = 0; i < AutoSkinnedIterativeDepenetrationCount; i++)
       {
         // keep track of shrink & shift count so we can exit once an iteration detects no shifts or shrinks.
         ShrinkCount = 0;
@@ -996,9 +1344,9 @@ namespace ECE
         ShrinkAmount = Vector3.zero;
         ShiftAmount = Vector3.zero;
         // if we can can shrink colliders, do so first.
-        if (Preferences.AutoSkinnedShrinkAmount > 0)
+        if (AutoSkinnedShrinkAmount > 0)
         {
-          ShrinkDepenetrate(generatedColliders, Preferences.AutoSkinnedShrinkAmount);
+          ShrinkDepenetrate(generatedColliders, AutoSkinnedShrinkAmount);
         }
         // then shift the colliders.
         ShiftDepenetrate(generatedColliders);
@@ -1387,10 +1735,18 @@ namespace ECE
         Transform[] bones = skinnedMesh.bones;
         for (int i = 0; i < bones.Length; i++)
         {
-          smbs[i] = new EasyColliderAutoSkinnedBone(bones[i].localToWorldMatrix, i, bones[i]);
-          smbs[i].BoneName = bones[i].name;
-          smbs[i].renderer = skinnedMesh;
-          validBonesFound++;
+          // a bone was deleted....
+          if (bones[i] == null)
+          {
+            smbs[i] = new EasyColliderAutoSkinnedBone(new Matrix4x4(), i, bones[i]);
+          }
+          else
+          {
+            smbs[i] = new EasyColliderAutoSkinnedBone(bones[i].localToWorldMatrix, i, bones[i]);
+            smbs[i].BoneName = bones[i].name;
+            smbs[i].renderer = skinnedMesh;
+            validBonesFound++;
+          }
         }
       }
       return smbs;
@@ -1416,7 +1772,7 @@ namespace ECE
           BoneWeight1 boneWeight = boneWeights[boneIndex];
           if (boneWeight.boneIndex < skinnedMeshBones.Length && boneWeight.weight >= skinnedMeshBones[boneWeight.boneIndex].BoneWeight)
           {
-            skinnedMeshBones[boneWeight.boneIndex].WorldSpaceVertices.Add(worldVertices[i]); 
+            skinnedMeshBones[boneWeight.boneIndex].WorldSpaceVertices.Add(worldVertices[i]);
           }
           boneIndex++;
         }
@@ -1474,4 +1830,3 @@ namespace ECE
     }
   }
 }
-#endif

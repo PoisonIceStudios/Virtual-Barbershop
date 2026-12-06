@@ -415,7 +415,7 @@ namespace AkilliMum.SRP.Mirror
             {
                 _additionalLights = null;
                 _additionalLights = new List<SceneLights>();
-                var lights = FindObjectsByType<Light>(FindObjectsSortMode.None);
+                var lights = FindObjectsByType<Light>(FindObjectsInactive.Exclude);
                 if (lights != null && lights.Length > 0)
                 {
                     foreach (var l in lights)
@@ -737,7 +737,7 @@ namespace AkilliMum.SRP.Mirror
                 if (renderCam && CheckFrustum(reflectionCamera))
                 {
 #pragma warning disable CS0618
-                    UniversalRenderPipeline.RenderSingleCamera(manager == null ? _context : manager._context, reflectionCamera);
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(reflectionCamera, new UniversalRenderPipeline.SingleCameraRequest { destination = reflectionCamera.targetTexture });;
 #pragma warning restore CS0618
                 }
 
@@ -752,7 +752,7 @@ namespace AkilliMum.SRP.Mirror
                     if (renderCam && CheckFrustum(reflectionCamera))
                     {
 #pragma warning disable CS0618
-                        UniversalRenderPipeline.RenderSingleCamera(manager == null ? _context : manager._context, reflectionCamera);
+                        UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(reflectionCamera, new UniversalRenderPipeline.SingleCameraRequest { destination = reflectionCamera.targetTexture });;
 #pragma warning restore CS0618
                     }
                 }
@@ -896,7 +896,7 @@ namespace AkilliMum.SRP.Mirror
                 if (renderCam && CheckFrustum(reflectionCamera))
                 {
 #pragma warning disable CS0618
-                    UniversalRenderPipeline.RenderSingleCamera(manager == null ? _context : manager._context, reflectionCamera);
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(reflectionCamera, new UniversalRenderPipeline.SingleCameraRequest { destination = reflectionCamera.targetTexture });;
 #pragma warning restore CS0618
                 }
 
@@ -911,7 +911,7 @@ namespace AkilliMum.SRP.Mirror
                     if (renderCam && CheckFrustum(reflectionCamera))
                     {
 #pragma warning disable CS0618
-                        UniversalRenderPipeline.RenderSingleCamera(manager == null ? _context : manager._context, reflectionCamera);
+                        UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(reflectionCamera, new UniversalRenderPipeline.SingleCameraRequest { destination = reflectionCamera.targetTexture });;
 #pragma warning restore CS0618
                     }
                 }
@@ -2261,7 +2261,6 @@ namespace AkilliMum.SRP.Mirror
                     reflectionCamera.enabled = false;
                     reflectionCamera.transform.position = transform.position;
                     reflectionCamera.transform.rotation = transform.rotation;
-                    reflectionCamera.gameObject.AddComponent<FlareLayer>();
                     go.hideFlags = HideFlags.HideAndDontSave;
                     _reflectionCameras[currentCamera] = reflectionCamera;
                 }

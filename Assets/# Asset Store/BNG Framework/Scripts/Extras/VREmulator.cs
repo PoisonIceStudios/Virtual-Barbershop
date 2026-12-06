@@ -144,7 +144,7 @@ namespace BNG {
             leftControllerTranform = GameObject.Find("LeftControllerAnchor").transform;
             rightControllerTranform = GameObject.Find("RightControllerAnchor").transform;
 
-            player = FindObjectOfType<BNGPlayerController>();
+            player = FindAnyObjectByType<BNGPlayerController>();
 
             if (player) {
                 // Use this to keep our head up high
@@ -214,11 +214,11 @@ namespace BNG {
 
                 // Check cursor lock
                 // Toggle cursor lock state when Escape is pressed
-                if (_cursorLocked && Input.GetKeyDown(KeyCode.Escape)) {
+                if (_cursorLocked && UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true) {
                     UnlockCursor();
                 } 
                 // Lock cursor when clicked in again
-                else if (AutoLockCursor && !_cursorLocked && Input.GetMouseButtonDown(0)) {
+                else if (AutoLockCursor && !_cursorLocked && UnityEngine.InputSystem.Mouse.current?.leftButton.wasPressedThisFrame == true) {
                     // Wait briefly so any UI events can fire
                     Invoke("LockCursor", 0.1f);
                 }
@@ -382,7 +382,7 @@ namespace BNG {
                 InputBridge.Instance.RightGrip = RightGripAction.action.ReadValue<float>();
 
                 // Simulate grip with right click if option is enabled
-                if(AutoLockCursor && RightClickGrab && Input.GetMouseButton(1)) {
+                if(AutoLockCursor && RightClickGrab && UnityEngine.InputSystem.Mouse.current?.rightButton.isPressed == true) {
                     InputBridge.Instance.RightGrip = 1f;
                 }
 
@@ -473,7 +473,7 @@ namespace BNG {
         void checkGrabbers() {
             // Find Grabber Left
             if (grabberLeft == null || !grabberLeft.isActiveAndEnabled) {
-                Grabber[] grabbers = FindObjectsOfType<Grabber>();
+                Grabber[] grabbers = FindObjectsByType<Grabber>();
 
                 for (var x = 0; x < grabbers.Length; x++) {
                     if (grabbers[x] != null && grabbers[x].isActiveAndEnabled && grabbers[x].HandSide == ControllerHand.Left) {
@@ -484,7 +484,7 @@ namespace BNG {
 
             // Find Grabber Right
             if (grabberRight == null || !grabberRight.isActiveAndEnabled) {
-                Grabber[] grabbers = FindObjectsOfType<Grabber>();
+                Grabber[] grabbers = FindObjectsByType<Grabber>();
                 for (var x = 0; x < grabbers.Length; x++) {
                     if (grabbers[x] != null && grabbers[x].isActiveAndEnabled && grabbers[x].HandSide == ControllerHand.Right) {
                         grabberRight = grabbers[x];

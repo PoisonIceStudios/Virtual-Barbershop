@@ -272,7 +272,7 @@ float4 ProcessMirror(float2 uv, float4 screenPos, float eyeIndex, inout SurfaceD
 
         float depth = sceneDepthAtFrag;
 
-		depth = clamp(pow(max(0.0, depth), _SimpleDepthCutoff * distance), 0., 1.);
+		depth = clamp(pow(depth, _SimpleDepthCutoff * distance), 0., 1.);
        
         _ReflectionIntensity = depth * _ReflectionIntensity; //change reflection intensity!!  //!!!!!!!!!!!!!!!!! multiply wiht intensity to give the ability to user the reflection amount!
 
@@ -303,7 +303,7 @@ float4 ProcessMirror(float2 uv, float4 screenPos, float eyeIndex, inout SurfaceD
 	}
 
 #ifdef _AKMU_MIRROR_MASK
-	reflection = reflection * _ReflectionIntensity * pow(max(0.0, mask.a), _MaskEdgeDarkness);
+	reflection = reflection * _ReflectionIntensity * pow(mask.a, _MaskEdgeDarkness);
 #endif
 	
 	return reflection;
@@ -311,7 +311,7 @@ float4 ProcessMirror(float2 uv, float4 screenPos, float eyeIndex, inout SurfaceD
 
 float MirrorDistance(float4 positionOS)
 {
-	return distance(_WorldSpaceCameraPos, mul(unity_ObjectToWorld, positionOS).xyz);
+	return distance(_WorldSpaceCameraPos, mul(unity_ObjectToWorld, positionOS));
 }
 
 void MirrorFresnel(float3 normalWS, half3 viewDirectionWS)
@@ -327,12 +327,12 @@ void MirrorFresnel(float3 normalWS, half3 viewDirectionWS)
 
 half3 MirrorEmission(SurfaceData surfaceData, float4 reflection)
 {
-	return surfaceData.emission * (1 - _ReflectionIntensity) + reflection.rgb * _ReflectionIntensity;
+	return surfaceData.emission* (1 - _ReflectionIntensity) + reflection * _ReflectionIntensity;
 }
 
 half3 MirrorFullColor(half3 color, float4 reflection)
 {
-	return lerp(color, reflection.rgb, _ReflectionIntensity);
+	return lerp(color, reflection, _ReflectionIntensity);
 }
 
 #endif

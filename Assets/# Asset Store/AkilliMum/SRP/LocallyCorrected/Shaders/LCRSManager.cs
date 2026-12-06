@@ -26,9 +26,9 @@ namespace AkilliMum.SRP.LCRS
 
         public void InitializeProperties()
         {
-            _refProbes = FindObjectsByType<ReflectionProbe>(FindObjectsSortMode.None);
+            _refProbes = FindObjectsByType<ReflectionProbe>(FindObjectsInactive.Exclude);
 
-            Renderer[] renderers = FindObjectsByType<Renderer>(FindObjectsSortMode.None);
+            Renderer[] renderers = FindObjectsByType<Renderer>(FindObjectsInactive.Exclude);
             if (renderers != null && renderers.Length > 0)
             {
                 foreach (var ren in renderers)

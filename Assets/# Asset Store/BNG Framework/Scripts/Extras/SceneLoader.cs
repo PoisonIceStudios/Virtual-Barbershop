@@ -35,7 +35,7 @@ namespace BNG {
 
             if (UseSceenFader) {
                 if (sf == null) {
-                    sf = FindObjectOfType<ScreenFader>();
+                    sf = FindAnyObjectByType<ScreenFader>();
                     // May not have found anything
                     if (sf != null) {
                         sf.DoFadeIn();

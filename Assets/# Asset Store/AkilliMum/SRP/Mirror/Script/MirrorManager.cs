@@ -186,17 +186,6 @@ namespace AkilliMum.SRP.Mirror
         public static MirrorManager Instance; //hold the last instance :)
 
         // ReSharper disable once UnusedMember.Global
-        protected virtual void Awake()
-        {
-            // Su Android (build VR) forza automaticamente la modalità VR
-            // senza dover cambiare il valore manualmente nell'Inspector
-#if UNITY_ANDROID && !UNITY_EDITOR
-            if (Platform == Platform.StandAlone)
-                Platform = Platform.VR;
-#endif
-        }
-
-        // ReSharper disable once UnusedMember.Global
         protected virtual void OnEnable()
         {
             //Debug.Log("Base on enable");
@@ -230,7 +219,7 @@ namespace AkilliMum.SRP.Mirror
             if (WorkingType == WorkingType.DepthOnly)
             {
                 //re initialize the other mirrors to make them render after this
-                var otherMirrors = FindObjectsByType<MirrorManager>(FindObjectsSortMode.None).Where(a =>
+                var otherMirrors = FindObjectsByType<MirrorManager>(FindObjectsInactive.Exclude).Where(a =>
                     a._cameraManager?.GetSettings().WorkingType != WorkingType.DepthOnly);
                 foreach (var m in otherMirrors)
                 {
@@ -1546,7 +1535,6 @@ namespace AkilliMum.SRP.Mirror
 
             _mirrorCamera.name = CameraNameStart + _mainCamera.GetEntityId();
             _mirrorCamera.enabled = false;
-            _mirrorCamera.gameObject.AddComponent<FlareLayer>();
             _mirrorCameraContainer.hideFlags = HideFlags.HideAndDontSave;
 
             //_mirrorCamera.gameObject.AddComponent<FlareLayer>();
@@ -1966,12 +1954,10 @@ namespace AkilliMum.SRP.Mirror
                     //var request = new UniversalRenderPipeline.SingleCameraRequest();
                     //request.destination = _mirrorCamera.targetTexture;
                     ////request.destination
-                    //RenderPipeline.SubmitRenderRequest(_mirrorCamera,  request);
+                    //UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_mirrorCamera,  request);
                     //_mirrorCamera.targetDisplay = 0; 
-#pragma warning disable CS0618
-                    UniversalRenderPipeline.RenderSingleCamera(manager == null ? context : manager._context,
-                        _mirrorCamera);
-#pragma warning restore CS0618
+                    var request = new UniversalRenderPipeline.SingleCameraRequest { destination = _mirrorCamera.targetTexture };
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_mirrorCamera, request);
                     //_mirrorCamera.targetTexture = null;
 
                     //disable depth mirror tex globaly after render!
@@ -1988,9 +1974,8 @@ namespace AkilliMum.SRP.Mirror
 
                     //_mirrorCamera.stereoSeparation = 0.064F;
                     //_mirrorCamera.targetDisplay = 0;
-#pragma warning disable CS0618
-                    UniversalRenderPipeline.RenderSingleCamera(manager == null ? context : manager._context, _mirrorCamera);
-#pragma warning restore CS0618
+                    var depthRequest = new UniversalRenderPipeline.SingleCameraRequest { destination = _mirrorCamera.targetTexture };
+                    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_mirrorCamera, depthRequest);
                     //_mirrorCamera.targetTexture = null;
 
                     //Debug.Log("rendered depth for:" + Time.frameCount);

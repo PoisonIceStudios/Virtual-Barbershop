@@ -56,7 +56,7 @@ namespace BNG {
         public static VRUISystem Instance {
             get {
                 if (_instance == null) {
-                    _instance = GameObject.FindObjectOfType<VRUISystem>();
+                    _instance = GameObject.FindAnyObjectByType<VRUISystem>();
 
                     if (_instance == null) {
                         // Check for existing event system
@@ -295,7 +295,7 @@ namespace BNG {
         }
 
         public virtual void AssignCameraToAllCanvases(Camera cam) {
-            Canvas[] allCanvas = FindObjectsOfType<Canvas>();
+            Canvas[] allCanvas = FindObjectsByType<Canvas>();
             for (int x = 0; x < allCanvas.Length; x++) {
                 AddCanvasToCamera(allCanvas[x], cam);
             }

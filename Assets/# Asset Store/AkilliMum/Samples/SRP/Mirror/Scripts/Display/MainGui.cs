@@ -88,7 +88,7 @@ namespace AkilliMum.SRP.Mirror
 
         public void SwitchSpinning()
         {
-            var rotateList = FindObjectsByType<SimpleRotaterAround>(FindObjectsSortMode.None);
+            var rotateList = FindObjectsByType<SimpleRotaterAround>(FindObjectsInactive.Exclude);
             foreach (var rotate in rotateList)
             {
                 rotate.enabled = !rotate.enabled;

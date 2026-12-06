@@ -26,6 +26,8 @@ namespace ECE
     /// </summary>
     public int CurrentVertexCount = 0;
 
+    public float CurrentShrinkGrow = 0;
+
     /// <summary>
     /// Current count of the nubmer of colliders selected for the last preview calculation.
     /// </summary>
@@ -268,7 +270,9 @@ namespace ECE
           bottom.z -= offset;
           break;
       }
-      if (data.Height < data.Radius * 2 || Mathf.Approximately(data.Height, data.Radius * 2))
+      // dont know why mathf.approx wasn't working here, but the others don't work in rare cases. (top==bottom in this case works)
+      // which fixes issue where a preview would not be drawn in some extremely weird rare case.
+      if (data.Height < data.Radius * 2 || Mathf.Approximately(data.Height, data.Radius * 2) || top == bottom)
       {
         // draw just the sphere if the radius and the height will make a sphere.
         Vector3 worldCenter = data.Matrix.MultiplyPoint(data.Center);
@@ -405,7 +409,7 @@ namespace ECE
       {
         case CREATE_COLLIDER_TYPE.BOX:
         case CREATE_COLLIDER_TYPE.ROTATED_BOX:
-          PreviewData = ECC.CalculateBox(worldVertices, CurrentAttachTo.transform, ActualColliderType == CREATE_COLLIDER_TYPE.ROTATED_BOX);
+          PreviewData = ECC.CalculateBox(worldVertices, CurrentAttachTo.transform, ActualColliderType == CREATE_COLLIDER_TYPE.ROTATED_BOX, true);
           break;
         case CREATE_COLLIDER_TYPE.SPHERE:
           PreviewData = CalculatePreviewSphere(worldVertices, CurrentAttachTo.transform, preferences.SphereColliderMethod);
@@ -434,8 +438,7 @@ namespace ECE
       // CalculatePreviewMerge(preferences.PreviewColliderType, editor.SelectedColliders, editor.AttachToObject, GetMethodForColliderPreviewType(preferences));
       if (CurrentColliderCount > 0)
       {
-        EasyColliderCreator ecc = new EasyColliderCreator();
-        PreviewData = ecc.MergeCollidersPreview(ece.SelectedColliders, preferences.PreviewColliderType, CurrentAttachTo);
+        PreviewData = ECC.MergeCollidersPreview(ece.SelectedColliders, preferences.PreviewColliderType, CurrentAttachTo);
       }
       else
       {
@@ -452,38 +455,9 @@ namespace ECE
     private void CalculatePreviewRotateAndDuplicate(EasyColliderPreferences preferences, EasyColliderEditor ece)
     {
       if (ece.AttachToObject == null || ece.SelectedGameObject == null || preferences.rotatedDupeSettings.pivot == null) return;
-      if (ece.SelectedVertices.Count >= GetMinVerticesForColliderType(preferences.PreviewColliderType))
-      {
-        EasyColliderCreator ecc = new EasyColliderCreator();
-        RotateAndDuplicateData = ecc.CalculateRotateAndDuplicate(preferences, ece);
-      }
+      RotateAndDuplicateData = ECC.CalculateRotateAndDuplicate(preferences, ece);
     }
 
-
-
-
-    private int GetMinVerticesForColliderType(CREATE_COLLIDER_TYPE collider_type)
-    {
-      switch (collider_type)
-      {
-        case CREATE_COLLIDER_TYPE.BOX:
-          return 2;
-        case CREATE_COLLIDER_TYPE.ROTATED_BOX:
-          return 3;
-        case CREATE_COLLIDER_TYPE.SPHERE:
-          return 2;
-        case CREATE_COLLIDER_TYPE.CAPSULE:
-          return 2;
-        case CREATE_COLLIDER_TYPE.ROTATED_CAPSULE:
-          return 3;
-        case CREATE_COLLIDER_TYPE.CONVEX_MESH:
-          return 3;
-        case CREATE_COLLIDER_TYPE.CYLINDER:
-          return 3;
-        default:
-          return 2;
-      }
-    }
 
     /// <summary>
     /// Calculates a preview capsule
@@ -498,9 +472,9 @@ namespace ECE
       switch (method)
       {
         case CAPSULE_COLLIDER_METHOD.BestFit:
-          return ECC.CalculateCapsuleBestFit(worldVertices, attachTo, isRotated);
+          return ECC.CalculateCapsuleBestFit(worldVertices, attachTo, isRotated, true);
         default:
-          return ECC.CalculateCapsuleMinMax(worldVertices, attachTo, method, isRotated);
+          return ECC.CalculateCapsuleMinMax(worldVertices, attachTo, method, isRotated, true);
       }
     }
 
@@ -513,8 +487,7 @@ namespace ECE
     /// <returns>Calculated cylinder shaped mesh collider data</returns>
     private MeshColliderData CalculatePreviewCylinder(List<Vector3> worldVertices, Transform attachTo)
     {
-      EasyColliderCreator ecc = new EasyColliderCreator();
-      MeshColliderData data = ecc.CalculateCylinderCollider(worldVertices, attachTo);
+      MeshColliderData data = ECC.CalculateCylinderCollider(worldVertices, attachTo);
       return data;
     }
 
@@ -530,12 +503,8 @@ namespace ECE
       // Messy-hull not suited for preview as the intermediate mesh is essentially useless
       // and the actual important result is from the internal calculation by the mesh collider, so it would have to be added.
       // but since internall it uses a similar hull method, the result should be similar as well.
-      // automatically uses quickhull for messy-hull version as well
-      // if (method == MESH_COLLIDER_METHOD.QuickHullExtrude)
-      // {
-      //   return EasyColliderQuickHull.CalculateHullData(worldVertices, normals, attachTo, preferences.VertexNormalOffset);
-      // }
-      return EasyColliderQuickHull.CalculateHullData(worldVertices, attachTo);
+      // previewer now goes through ECC for meshes as well, as it should.
+      return ECC.CalculateHullData(worldVertices, attachTo);
     }
 
     /// <summary>
@@ -583,7 +552,9 @@ namespace ECE
           || editor.HasTransformMoved()
           || CurrentVertexNormalOffset != preferences.VertexNormalOffset
           || CurrentVertexNormalInset != preferences.VertexNormalInset
+          || CurrentShrinkGrow != preferences.ShrinkGrow
           || CurrentNormalOffset != preferences.VertexNormalOffsetType
+          || PreviewData.GetType() == typeof(EasyColliderData)
           )
         {
           return true;
@@ -625,6 +596,7 @@ namespace ECE
           CurrentVertexCount = editor.SelectedVertices.Count;
           CurrentVertexNormalOffset = preferences.VertexNormalOffset;
           CurrentVertexNormalInset = preferences.VertexNormalInset;
+          CurrentShrinkGrow = preferences.ShrinkGrow;
           CurrentNormalOffset = preferences.VertexNormalOffsetType;
           if (PreviewData == null)
           {
@@ -635,8 +607,15 @@ namespace ECE
             if (preferences.rotatedDupeSettings.enabled == true)
             {
               RotateAndDuplicateData = new List<EasyColliderData>();
-              CurrentAttachTo = preferences.rotatedDupeSettings.pivot.transform;
-              CalculatePreviewRotateAndDuplicate(preferences, editor);
+              if (preferences.rotatedDupeSettings.pivot == null && editor.SelectedGameObject != null)
+              {
+                preferences.rotatedDupeSettings.pivot = editor.SelectedGameObject;
+              }
+              if (preferences.rotatedDupeSettings.pivot != null)
+              {
+                CurrentAttachTo = preferences.rotatedDupeSettings.pivot.transform;
+                CalculatePreviewRotateAndDuplicate(preferences, editor);
+              }
             }
             else
             {

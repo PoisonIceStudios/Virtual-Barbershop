@@ -1,26 +1,28 @@
 ﻿using UnityEngine;
-
-[System.Serializable]
-public class EasyColliderRotateDuplicate
+namespace ECE
 {
-  public enum ROTATE_AXIS
+  [System.Serializable]
+  public class EasyColliderRotateDuplicate
   {
-    X,
-    Y,
-    Z,
+    public enum ROTATE_AXIS
+    {
+      X,
+      Y,
+      Z,
+    }
+
+    public bool enabled;
+
+    public ROTATE_AXIS axis;
+
+    public int NumberOfDuplications = 4;
+
+    public float StartRotation = 0.0f;
+
+    public float EndRotation = 360f;
+
+    public GameObject pivot;
+
+    public GameObject attachTo;
   }
-
-  public bool enabled;
-
-  public ROTATE_AXIS axis;
-
-  public int NumberOfDuplications = 4;
-
-  public float StartRotation = 0.0f;
-
-  public float EndRotation = 360f;
-
-  public GameObject pivot;
-
-  public GameObject attachTo;
 }

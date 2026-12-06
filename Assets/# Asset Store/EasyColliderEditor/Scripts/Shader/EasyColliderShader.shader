@@ -1,11 +1,16 @@
 ﻿Shader "Custom/EasyColliderShader"
 {
     // Attempted to write this shader as human readable as possible in case someone is looking to modify it.
+    // I'm not great with shaders, so I'm sure a lot could be improved
+    // If you encounter any shader issues please contact me so I can try and fix them!
+    // the first pass is for Windows, the second is for Mac/Metal and uses PSIZE instead of geometry shader.
     Properties
     {
         _Color ("Color", Color) = (0,1,0,1)
         _Size ("Size", float) = 0.01
     }
+   
+    // everything else (vulkan does not use psize)
     SubShader
     {
         Tags { "RenderType"="Opaque" }
@@ -15,12 +20,11 @@
             // Always draw selected vertex things on top.
             ZTest Always
             CGPROGRAM
-            #pragma require geometry
+            #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
             #pragma geometry geom
             // In regular graphics shaders the compute buffer support requires minimum shader model 4.5.
-            #pragma target 4.5
             #include "UnityCG.cginc"
 
             // default values
@@ -114,6 +118,64 @@
 
             ENDCG
         }
+        
+    }
+
+    // METAL only shader. (w/ psize)
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" }
+
+        Pass 
+        {
+            // Always draw selected vertex things on top.
+            ZTest Always
+            CGPROGRAM
+            // In regular graphics shaders the compute buffer support requires minimum shader model 4.5.
+            #pragma target 4.5
+            #pragma only_renderers metal
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+
+            // default values
+            float4 _Color = float4(0,1,0,1);
+            float _Size = 0.01;
+
+            // struct of data we pass in from the compute script.
+            struct worldPosition {
+                float3 position;
+            };
+
+            // buffer of all our world points passed from our compute script.
+            StructuredBuffer<worldPosition> worldPositions;
+        
+            // output from vertex shader, goes into the geometry shader, and the fragment shader.
+            struct vertOutput {
+                float4 position: SV_POSITION;
+            };
+
+            // for the vertex shader, we just need to vertex id, which matches with the worldPoints buffer of data
+            vertOutput vert(uint id: SV_VertexID, out float pointSize:PSIZE)
+            {
+                // Create a new vertexOutput, and set the position on it.
+                vertOutput o;
+                o.position = float4(worldPositions[id].position, 1.0f);
+                o.position = UnityObjectToClipPos(o.position);
+                // approximately equal to the windows version size.
+                pointSize = _Size * 700;
+                return o;
+            }
+
+            // just returns the color for all fragments. simple.
+            float4 frag(vertOutput i) : COLOR
+            {
+                return _Color;
+            }
+
+            ENDCG
+        }
+        
     }
     FallBack "Diffuse"
 }

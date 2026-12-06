@@ -52,7 +52,7 @@ using UnityEngine.UI;
        void Start()
         {
 
-            PlayerRotation = GameObject.FindFirstObjectByType<BNG.PlayerRotation>();
+            PlayerRotation = GameObject.FindAnyObjectByType<BNG.PlayerRotation>();
             CameraCursore = Cursore.GetComponentInChildren<Camera>();
             InGameMenuScript = this.gameObject.GetComponent<InGameMenu>();
 

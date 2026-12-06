@@ -13,7 +13,7 @@ namespace BNG {
         public static VRUtils Instance {
             get {
                 if (_instance == null) {
-                    _instance = FindObjectOfType<VRUtils>();
+                    _instance = FindAnyObjectByType<VRUtils>();
                     if (_instance == null) {
                         _instance = new GameObject("VRUtils").AddComponent<VRUtils>();
                     }

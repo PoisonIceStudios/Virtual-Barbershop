@@ -191,15 +191,15 @@ namespace ECE
     }
 
     //Debug variables left in for future use.
-    public bool DebugHorizon;
-    public Color DebugHorizonColor = new Color(1, 0.5f, 0, 1);
-    public int DebugLoopNumber = 0;
-    public int DebugMaxLoopNumber;
-    public bool DebugNewFaces;
-    public bool DebugNormals;
-    public bool DebugOutsideSet;
-    public Color DebugNormalColor = new Color(0.5f, 0, 0.5f, 1);
-    public float DrawTime = 2f;
+    protected bool DebugHorizon;
+    protected Color DebugHorizonColor = new Color(1, 0.5f, 0, 1);
+    protected int DebugLoopNumber = 0;
+    protected int DebugMaxLoopNumber;
+    protected bool DebugNewFaces;
+    protected bool DebugNormals;
+    protected bool DebugOutsideSet;
+    protected Color DebugNormalColor = new Color(0.5f, 0, 0.5f, 1);
+    protected float DrawTime = 2f;
 
     /// <summary>
     /// list of assigned vertices from add to outside set.

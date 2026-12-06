@@ -205,7 +205,7 @@ namespace BNG {
             }
             else {
                 // Fall back to all grabbers
-                grabs = FindObjectsOfType<Grabber>();
+                grabs = FindObjectsByType<Grabber>();
             }
 
             // Check grabber assignment

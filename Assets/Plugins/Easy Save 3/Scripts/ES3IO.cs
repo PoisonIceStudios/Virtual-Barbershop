@@ -57,6 +57,11 @@ namespace ES3Internal
             char slashChar = UsesForwardSlash(path) ? '/' : '\\';
 
             int slash = path.LastIndexOf(slashChar);
+
+            // If this path ends in a slash it is assumed to already be a path to a Directory.
+            if (slash == path.Length - 1)
+                return path;
+
             // Ignore trailing slash if necessary.
             if (slash == (path.Length - 1))
                 slash = path.Substring(0, slash).LastIndexOf(slashChar);
@@ -100,9 +105,14 @@ namespace ES3Internal
                 Directory.Delete(directoryPath, true);
         }
 
+        // Note: Paths not ending in a slash are assumed to be a path to a file. 
+        // In this case the Directory containing the file will be searched.
         public static string[] GetFiles(string path, bool getFullPaths = true)
         {
-            var paths = Directory.GetFiles(path);
+            // If this is pointing to a filename, get the path to it's directory.
+            var directoryPath = path.EndsWith("/") || path.EndsWith("\\") ? path : GetDirectoryPath(path);
+
+            var paths = Directory.GetFiles(directoryPath);
             if (!getFullPaths)
             {
                 for (int i = 0; i < paths.Length; i++)
@@ -164,7 +174,9 @@ namespace ES3Internal
             {
                 PlayerPrefs.SetString(settings.FullPath, PlayerPrefs.GetString(temporaryFilePath));
                 PlayerPrefs.DeleteKey(temporaryFilePath);
+#if !DONT_SAVE_PLAYERPREFS // Added to give option of deferring PlayerPrefs.Save() to a later time as this can be expensive if there is a lot of data.
                 PlayerPrefs.Save();
+#endif
             }
         }
     }

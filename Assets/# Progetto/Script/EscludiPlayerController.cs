@@ -11,7 +11,7 @@ public class EscludiPlayerController : MonoBehaviour
     void Awake()
     {
 
-        PlayerController = GameObject.FindFirstObjectByType<CharacterController>();
+        PlayerController = GameObject.FindAnyObjectByType<CharacterController>();
 
         ListaColliders = this.GetComponentsInChildren<Collider>();
 

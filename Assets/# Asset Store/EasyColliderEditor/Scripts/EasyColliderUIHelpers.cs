@@ -191,20 +191,10 @@ namespace ECE
       style.imagePosition = ImagePosition.ImageAbove;
       style.padding = new RectOffset(4, 4, 4, 4);
       GUIContent content = new GUIContent("Text", ColliderIcons[iconNumber]);
-      if (isEnabled)
-      {
-        content.tooltip = tooltip;
-        return GUILayout.Button(content, style, GUILayout.ExpandWidth(false));
-      }
-      else
-      {
-        content.tooltip = disabledToolTip;
-        Color TempGUIColor = GUI.color;
-        GUI.color = _DisabledButtonColor;
-        GUILayout.Box(content, style, GUILayout.ExpandWidth(false));
-        GUI.color = TempGUIColor;
-        return false;
-      }
+      GUI.enabled = isEnabled;
+      bool button = GUILayout.Button(content, style, GUILayout.ExpandWidth(false));
+      GUI.enabled = true;
+      return button;
     }
 
 
@@ -281,48 +271,31 @@ namespace ECE
       Rect r = GUILayoutUtility.GetRect(content, style);
       style.fixedHeight = 48;
 
+
+
+      GUI.enabled = isEnabled;
+      if (highlight && isEnabled)
+      {
+        Rect rect = new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 3);
+        Color bc = GUI.backgroundColor;
+        GUI.backgroundColor = new Color(0, 0.5f, 1f, 1f);
+        GUI.Box(rect, GUIContent.none, HighLightedStyle);
+        GUI.backgroundColor = bc;
+      }
+      style.fixedHeight = 48;
+      content.tooltip = isEnabled ? tooltip : disabledToolTip;
+      bool button = GUI.Button(r, content, style);
+      r.y += 32;
+
       // better dark mode colors, also light mode enabled/disabled button colors.
       string colorCode = isEnabled ? "black" : "#525252";
       if (EditorGUIUtility.isProSkin)
       {
         colorCode = isEnabled ? "#C4C4C4" : "#6C6C6C";
       }
-
-
-
-      if (isEnabled)
-      {
-        if (highlight)
-        {
-          Rect rect = new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 3);
-          Color bc = GUI.backgroundColor;
-          GUI.backgroundColor = new Color(0, 0.5f, 1f, 1f);
-          GUI.Box(rect, GUIContent.none, HighLightedStyle);
-          GUI.backgroundColor = bc;
-        }
-        style.fixedHeight = 48;
-        content.tooltip = tooltip;
-        if (GUI.Button(r, content, style))
-        {
-          return true;
-        }
-        r.y += 32;
-        GUI.Label(r, "<color=" + colorCode + "><b>" + KeyCodeToString(shortCut) + "</b></color>", IconButtonLabelStyle);
-        return false;
-        // return GUILayout.Button(content, style, GUILayout.ExpandWidth(false));
-      }
-      else
-      {
-        content.tooltip = disabledToolTip;
-        Color TempGUIColor = GUI.color;
-        GUI.color = _DisabledButtonColor;
-        GUI.Box(r, content, style);
-        r.y += 32;
-        GUI.Label(r, "<color=" + colorCode + "><b>" + KeyCodeToString(shortCut) + "</b></color>", IconButtonLabelStyle);
-        // GUILayout.Box(content, style, GUILayout.ExpandWidth(false));
-        GUI.color = TempGUIColor;
-        return false;
-      }
+      GUI.Label(r, "<color=" + colorCode + "><b>" + KeyCodeToString(shortCut) + "</b></color>", IconButtonLabelStyle);
+      GUI.enabled = true;
+      return button;
     }
 
     public static bool DisableableIconButtonShortcutMerge(string tooltip, string disabledToolTip, int iconNumber, bool isEnabled, KeyCode shortCut, bool highlight)
@@ -342,46 +315,30 @@ namespace ECE
       Rect r = GUILayoutUtility.GetRect(content, style);
       style.fixedHeight = 48;
 
+
+
+      GUI.enabled = isEnabled;
+      if (highlight && isEnabled)
+      {
+        Rect rect = new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 3);
+        Color bc = GUI.backgroundColor;
+        GUI.backgroundColor = new Color(0, 0.5f, 1f, 1f);
+        GUI.Box(rect, GUIContent.none, HighLightedStyle);
+        GUI.backgroundColor = bc;
+      }
+      content.tooltip = isEnabled ? tooltip : disabledToolTip;
+      bool button = GUI.Button(r, content, style);
+      r.y += 32;
+
       // better dark mode colors, also light mode enabled/disabled button colors.
       string colorCode = isEnabled ? "black" : "#525252";
       if (EditorGUIUtility.isProSkin)
       {
         colorCode = isEnabled ? "#C4C4C4" : "#6C6C6C";
       }
-
-
-      if (isEnabled)
-      {
-        if (highlight)
-        {
-          Rect rect = new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 3);
-          Color bc = GUI.backgroundColor;
-          GUI.backgroundColor = new Color(0, 0.5f, 1f, 1f);
-          GUI.Box(rect, GUIContent.none, HighLightedStyle);
-          GUI.backgroundColor = bc;
-        }
-        content.tooltip = tooltip;
-        if (GUI.Button(r, content, style))
-        {
-          return true;
-        }
-        r.y += 32;
-        GUI.Label(r, "<color=" + colorCode + "><b>" + KeyCodeToString(shortCut) + "</b></color>", IconButtonLabelStyle);
-        return false;
-        // return GUILayout.Button(content, style, GUILayout.ExpandWidth(false));
-      }
-      else
-      {
-        content.tooltip = disabledToolTip;
-        Color TempGUIColor = GUI.color;
-        GUI.color = _DisabledButtonColor;
-        GUI.Box(r, content, style);
-        r.y += 32;
-        GUI.Label(r, "<color=" + colorCode + "><b>" + KeyCodeToString(shortCut) + "</b></color>", IconButtonLabelStyle);
-        // GUILayout.Box(content, style, GUILayout.ExpandWidth(false));
-        GUI.color = TempGUIColor;
-        return false;
-      }
+      GUI.Label(r, "<color=" + colorCode + "><b>" + KeyCodeToString(shortCut) + "</b></color>", IconButtonLabelStyle);
+      GUI.enabled = true;
+      return button;
     }
 
     /// <summary>
@@ -503,19 +460,39 @@ namespace ECE
     /// <param name="label">Label to display beside button</param>
     /// <param name="key">KeyCode to change. Should be unique for each button.</param>
     /// <param name="isChanging">Bool representing whether it should be listening to key presses. Should be unique for each button.</param>
-    public static bool ChangeButtonKeyCodeUndoable(UnityEngine.Object obj, string label, string labelTooltip, ref KeyCode key, ref bool isChanging)
+    public static bool ChangeButtonKeyCodeUndoable(UnityEngine.Object obj, string label, string labelTooltip, ref KeyCode key, ref bool isChanging, float windowWidth, bool drawlabel = false)
     {
+      float labelWidth = 100;
+      // -15 to add padding to prevent a horizontal scrollbar always being present, this can probably be actually calculated from some unity internal padding values but whatever.
+      float buttonWidth = windowWidth - labelWidth - 25;
+      if (buttonWidth < 120) { buttonWidth = 120; }
       GUIStyle pressedButtonStyle = new GUIStyle(GUI.skin.box);
       pressedButtonStyle.fontStyle = FontStyle.Bold;
+      pressedButtonStyle.fixedWidth = buttonWidth;
       GUIStyle buttonStyle = new GUIStyle(GUI.skin.button);
-      buttonStyle.stretchWidth = true;
+      buttonStyle.fixedWidth = buttonWidth;
+      //buttonStyle.min
+      //buttonStyle.stretchWidth = true;
       // EditorGUILayout.BeginHorizontal();
       // GUILayout.Label(new GUIContent(label, labelTooltip));
       // EditorGUILayout.LabelField(new GUIContent(label, labelTooltip), GUILayout.ExpandWidth(false));
       string buttonTitle = isChanging ? "Press a key" : key.ToString();
+
+      if (drawlabel)
+      {
+        EditorGUILayout.BeginHorizontal();
+        // GUILayout.Label(new GUIContent(label, labelTooltip), GUILayout.ExpandWidth(false));
+        LabelWidth(label, labelTooltip, labelWidth);
+      }
+
       if (GUILayout.Button(new GUIContent(buttonTitle, "Click then press a key to change.\nModifier keys (like alt, ctrl, space, shift, etc.) can not be used."), isChanging ? pressedButtonStyle : buttonStyle))
       {
         isChanging = true;
+      }
+
+      if (drawlabel)
+      {
+        EditorGUILayout.EndHorizontal();
       }
       // EditorGUILayout.EndHorizontal();
       if (isChanging)
@@ -629,6 +606,13 @@ namespace ECE
       GUILayout.Label(new GUIContent(label, tooltip));
     }
 
+    public static void LabelWidth(string label, string tooltip = "", float width = -1)
+    {
+      GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
+      if (width > 0) { labelStyle.fixedWidth = width; }
+      GUILayout.Label(new GUIContent(label, tooltip), labelStyle);
+    }
+
     public static void LabelEmptyNoStretch(float size = 50f)
     {
       // float currentSize = EditorGUIUtility.labelWidth;
@@ -680,6 +664,7 @@ namespace ECE
       EditorGUILayout.BeginHorizontal();
       GUILayout.Label(icon, GUILayout.ExpandWidth(false));
       GUILayout.Label(new GUIContent(label, tooltip), style);
+      GUILayout.Label(icon, GUILayout.ExpandWidth(false));
       EditorGUILayout.EndHorizontal();
     }
 
@@ -703,6 +688,17 @@ namespace ECE
     }
 
 
+    public static bool DisableableButtonWithShortcut(string text, string enabledTooltip, string disabledTooltip, bool isEnabled, KeyCode shortcut, bool isShortcutEnabled)
+    {
+      if (isShortcutEnabled)
+      {
+        text = text + " (" + shortcut.ToString() + ")";
+      }
+      GUI.enabled = isEnabled;
+      bool button = GUILayout.Button(new GUIContent(text, isEnabled ? enabledTooltip : disabledTooltip));
+      GUI.enabled = true;
+      return button;
+    }
 
     /// <summary>
     /// Creates a button that displays different if it is enabled or disabled. Button always returns false if disabled.
@@ -713,31 +709,14 @@ namespace ECE
     /// <returns>false if disabled, true if enabled and button is clicked</returns>
     public static bool DisableableButton(string text, string enabledTooltip, string disabledTooltip, bool isEnabled)
     {
-      // only display the button as a button if it's actually enabled
-      if (isEnabled)
-      {
-        if (GUILayout.Button(new GUIContent(text, enabledTooltip)))
-        {
-          return true;
-        }
-      }
-      else
-      {
-        // create the style to take up the space space as an enabled buttons default sizing.
-        GUIStyle box = new GUIStyle(GUI.skin.box);
-        box.padding = GUI.skin.button.padding;
-        box.margin = GUI.skin.button.margin;
-        Color TempGUIColor = GUI.color;
-        GUI.color = _DisabledButtonColor;
-        GUILayout.Box(new GUIContent(text, disabledTooltip), box, GUILayout.ExpandWidth(true));
-        GUI.color = TempGUIColor;
-      }
-      // always return false, like a normal button, unless the actual enabled button is pressed.
-      return false;
+      GUI.enabled = isEnabled;
+      bool button = GUILayout.Button(new GUIContent(text, isEnabled ? enabledTooltip : disabledTooltip));
+      GUI.enabled = true;
+      return button;
     }
 
     /// <summary>
-    /// Creates an undoable float field that can also be disabled and display differently.
+    /// Creates an undoable float field that can also be disabled
     /// </summary>
     /// <param name="obj">Object to record the undo on</param>
     /// <param name="label">Label of the float field</param>
@@ -748,19 +727,9 @@ namespace ECE
     /// <param name="isEnabled">Is the float field enabled?</param>
     public static void DisableableFloatFieldUndoable(UnityEngine.Object obj, string label, string tooltip, string disabledTooltip, string undoString, ref float value, bool isEnabled)
     {
-      if (isEnabled)
-      {
-        FloatFieldUndoable(obj, new GUIContent(label, tooltip), undoString, ref value);
-      }
-      else
-      {
-        GUIStyle style = new GUIStyle(GUI.skin.textField);
-        Color color = GUI.color;
-        GUI.color = _DisabledButtonColor;
-        float _FloatField = value;
-        _FloatField = EditorGUILayout.FloatField(new GUIContent(label, disabledTooltip), _FloatField, style);
-        GUI.color = color;
-      }
+      GUI.enabled = isEnabled;
+      FloatFieldUndoable(obj, new GUIContent(label, isEnabled ? tooltip : disabledTooltip), undoString, ref value);
+      GUI.enabled = true;
     }
 
     /// <summary>
@@ -775,20 +744,10 @@ namespace ECE
     /// <returns>Value of toggle</returns>
     public static bool DisableableToggleLeft(string text, string enabledTooltip, string disabledTooltip, bool isEnabled, bool toggle)
     {
-      if (isEnabled)
-      {
-        // bool toggleValue = EditorGUILayout.ToggleLeft(new GUIContent(text, enabledTooltip), toggle);
-        bool toggleValue = GUILayout.Toggle(toggle, new GUIContent(text, enabledTooltip));
-        return toggleValue;
-      }
-      else
-      {
-        Color TempGUIColor = GUI.backgroundColor;
-        GUI.backgroundColor = _DisabledToggleColor;
-        GUILayout.Toggle(toggle, new GUIContent(text, disabledTooltip));
-        GUI.backgroundColor = TempGUIColor;
-      }
-      return toggle;
+      GUI.enabled = isEnabled;
+      bool toggleValue = GUILayout.Toggle(toggle, new GUIContent(text, isEnabled ? enabledTooltip : disabledTooltip));
+      GUI.enabled = true;
+      return toggleValue;
     }
 
     /// <summary>
@@ -825,6 +784,8 @@ namespace ECE
       ButtonStyle.margin = new RectOffset(4, 4, 2, 0);
       ButtonStyle.stretchWidth = false;
       GUIContent icon = EditorGUIUtility.IconContent(iconContentName, tooltip);
+      // text was not tooltip!
+      icon.tooltip = tooltip;
       if (GUILayout.Button(icon, ButtonStyle))
       {
         return true;

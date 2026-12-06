@@ -162,16 +162,9 @@ public class PrefabLightmapData : MonoBehaviour
     [UnityEditor.MenuItem("Assets/Bake Prefab Lightmaps")]
     static void GenerateLightmapInfo()
     {
-#pragma warning disable CS0618
-        if (UnityEditor.Lightmapping.giWorkflowMode != UnityEditor.Lightmapping.GIWorkflowMode.OnDemand)
-#pragma warning restore CS0618
-        {
-            Debug.LogError("ExtractLightmapData requires that you have baked you lightmaps and Auto mode is disabled.");
-            return;
-        }
         UnityEditor.Lightmapping.Bake();
 
-        PrefabLightmapData[] prefabs = FindObjectsByType<PrefabLightmapData>(FindObjectsSortMode.None);
+        PrefabLightmapData[] prefabs = FindObjectsByType<PrefabLightmapData>(FindObjectsInactive.Exclude);
 
         foreach (var instance in prefabs)
         {

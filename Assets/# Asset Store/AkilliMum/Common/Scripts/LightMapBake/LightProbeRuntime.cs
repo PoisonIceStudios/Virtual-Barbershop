@@ -15,7 +15,7 @@ namespace AkilliMum
         {
             yield return null;
 
-            m_Lights = FindObjectsByType<Light>(FindObjectsSortMode.None);
+            m_Lights = FindObjectsByType<Light>(FindObjectsInactive.Exclude);
             SphericalHarmonicsL2[] bakedProbes = LightmapSettings.lightProbes.bakedProbes;
             Vector3[] probePositions = LightmapSettings.lightProbes.positions;
             int probeCount = LightmapSettings.lightProbes.count;

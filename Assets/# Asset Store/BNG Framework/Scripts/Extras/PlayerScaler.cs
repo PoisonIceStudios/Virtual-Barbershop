@@ -15,10 +15,10 @@ namespace BNG {
 
         // Scale using Right Thumbstick axis
         void Update() {
-            if (InputBridge.Instance.RightThumbstickAxis.y < -0.5f || Input.GetKey(KeyCode.H)) {
+            if (InputBridge.Instance.RightThumbstickAxis.y < -0.5f || UnityEngine.InputSystem.Keyboard.current?.hKey.isPressed == true) {
                 Scale -= Time.deltaTime * 1;
             }
-            else if (InputBridge.Instance.RightThumbstickAxis.y > 0.5f || Input.GetKey(KeyCode.J)) {
+            else if (InputBridge.Instance.RightThumbstickAxis.y > 0.5f || UnityEngine.InputSystem.Keyboard.current?.jKey.isPressed == true) {
                 Scale += Time.deltaTime * 1;
             }
 

@@ -192,7 +192,7 @@ public class Mirror : MonoBehaviour
         portalCamera.transform.rotation = camera.transform.rotation;
 
 #pragma warning disable CS0618
-        UniversalRenderPipeline.RenderSingleCamera(SRC, portalCamera); // URP Version of: portalCamera.Render();
+        UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(portalCamera, new UniversalRenderPipeline.SingleCameraRequest { destination = portalCamera.targetTexture });; // URP Version of: portalCamera.Render();
 #pragma warning restore CS0618
 
         GL.invertCulling = false;

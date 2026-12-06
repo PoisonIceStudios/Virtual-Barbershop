@@ -15,6 +15,9 @@ namespace ECE
 
 #if (UNITY_EDITOR)
 
+    /// <summary>
+    /// Used in ECEAutoSkinned when generating previews / depenetration.
+    /// </summary>
     public bool UndoEnabled = true;
 
     /// <summary>
@@ -52,6 +55,7 @@ namespace ECE
         this.Radius = radius;
       }
     }
+
 
 
     // rotate and duplicate are editor-only
@@ -112,23 +116,43 @@ namespace ECE
           // we want the normal colliders calculated in local space of the attach to object.
           // baseData = CalculateBox(worldVertices, attachTo, false);
           baseData = CalculateBoxLocal(localVertices);
+          //need to manually handle this here since we're not using the calculate(method) methods, just the calculate methods.
+#if(UNITY_EDITOR)
+          BoxColliderData bc = (BoxColliderData)baseData;
+          bc.Size *= ECEPreferences.ShrinkGrow;
+#endif
           break;
         case CREATE_COLLIDER_TYPE.ROTATED_BOX:
-          baseData = CalculateBox(worldVertices, pivot, true);
+          baseData = CalculateBox(worldVertices, pivot, true, true);
           break;
         case CREATE_COLLIDER_TYPE.SPHERE:
           baseData = CalculateSphereMinMaxLocal(localVertices);
+#if (UNITY_EDITOR)
+          SphereColliderData sc = (SphereColliderData)baseData;
+          sc.Radius *= ECEPreferences.ShrinkGrow;
+#endif
           break;
         case CREATE_COLLIDER_TYPE.CAPSULE:
           baseData = CalculateCapsuleMinMaxLocal(localVertices, ECEPreferences.CapsuleColliderMethod);
+#if (UNITY_EDITOR)
+          CapsuleColliderData cc = (CapsuleColliderData)baseData;
+          cc.Radius *= ECEPreferences.ShrinkGrow;
+          cc.Height *= ECEPreferences.ShrinkGrow;
+#endif
           break;
         case CREATE_COLLIDER_TYPE.ROTATED_CAPSULE:
-          baseData = CalculateCapsuleMinMax(worldVertices, pivot, ECEPreferences.CapsuleColliderMethod, true);
+          baseData = CalculateCapsuleMinMax(worldVertices, pivot, ECEPreferences.CapsuleColliderMethod, true, true);
           break;
         case CREATE_COLLIDER_TYPE.CONVEX_MESH:
+#if (UNITY_EDITOR)
+          AdjustVerticesForShrinkGrow(localVertices, ECEPreferences.ShrinkGrow);
+#endif
           baseData = CalculateMeshColliderQuickHullLocal(localVertices);
           break;
         case CREATE_COLLIDER_TYPE.CYLINDER:
+#if (UNITY_EDITOR)
+          AdjustVerticesForShrinkGrow(localVertices, ECEPreferences.ShrinkGrow);
+#endif
           baseData = CalculateCylinderColliderLocal(localVertices, ECEPreferences.CylinderNumberOfSides, ECEPreferences.CylinderOrientation, ECEPreferences.CylinderRotationOffset);
           break;
       }
@@ -149,6 +173,11 @@ namespace ECE
       axis = ecrd.axis == EasyColliderRotateDuplicate.ROTATE_AXIS.Z ? pivot.forward : axis;
 
       Quaternion baseRotation = RotationFromMatrix(baseData.Matrix);
+      // will just be the attachTo's position at this point.
+      Vector3 basePosition = PositionFromMatrix(baseData.Matrix);
+      // lossy scale essentially.
+      Vector3 baseScale = ScaleFromMatrix(baseData.Matrix);
+      //Debug.Log("Base Pos:" + basePosition + " Base Rotation:" + baseRotation + " Base Scale:" + baseScale);
       // used in the longer version, leaving in here for future reference use.
       // Matrix4x4 pivotTranslation = Matrix4x4.Translate(pivot.position);
 
@@ -156,35 +185,26 @@ namespace ECE
       {
         // rotation around pivot's axis.
         Quaternion q = Quaternion.AngleAxis(currentAngle, axis);
-        // scale from matrix:
-        Vector3 mScale = ScaleFromMatrix(baseData.Matrix);
-        // rotation from matrix (for non-rotated colliders, this is the attach to matrix)
-        Matrix4x4 m;
-        if (result == CREATE_COLLIDER_TYPE.ROTATED_BOX || result == CREATE_COLLIDER_TYPE.ROTATED_CAPSULE)
-        {
-          // rotated colliders are already rotated so, we just rotate their rotation around the pivot position.
-          m = Matrix4x4.TRS(pivot.position, q * baseRotation, mScale);
-        }
-        else
-        {
-          // We're gonna leave this here for my future self, as matrix math still confuses me
-          // non-rotated colliders are using the attach to's matrix
-          // create rotation matrix
-          // Matrix4x4 rotationMatrix = Matrix4x4.TRS(Vector3.zero, q * baseRotation, mScale);
-          // // // calculate rotated forward from the pivot to the attach to object.
-          Vector3 forward = q * (attachTo.position - pivot.position);
-          // // create a matrix for the rotated pivot to attach translation
-          // var pushTranslate = Matrix4x4.Translate(forward);
-          // // use the rotation matrix
-          // m = rotationMatrix;
-          // // translated it to the pivot point.
-          // m = pivotTranslation * m;
-          // // push out from pivot
-          // m = pushTranslate * m;
-          // Above: simplified:
-          m = Matrix4x4.TRS(pivot.position + forward, q * baseRotation, mScale);
-
-        }
+        // We're gonna leave this here for my future self, as matrix math still confuses me
+        // create rotation matrix
+        // Matrix4x4 rotationMatrix = Matrix4x4.TRS(Vector3.zero, q * baseRotation, mScale);
+        // // // calculate rotated forward from the pivot to the attach to object.
+        //Vector3 forward = q * (attachTo.position - pivot.position);
+        // // create a matrix for the rotated pivot to attach translation
+        // var pushTranslate = Matrix4x4.Translate(forward);
+        // // use the rotation matrix
+        // m = rotationMatrix;
+        // // translated it to the pivot point.
+        // m = pivotTranslation * m;
+        // // push out from pivot
+        // m = pushTranslate * m;
+        // Above: simplified
+        //m = Matrix4x4.TRS(basePosition + forward, q * baseRotation, baseScale);
+        // but the preview matrix isn't correclty factoring in non-uniform scale.
+        //}
+        Vector3 forward = q * (attachTo.position - pivot.position);
+        Matrix4x4 m; m = Matrix4x4.TRS(basePosition + forward, q * baseRotation, baseScale);
+        // preview not correctly using non-uniform scale.
         switch (result)
         {
           case CREATE_COLLIDER_TYPE.CAPSULE:
@@ -233,6 +253,13 @@ namespace ECE
     }
 
 
+    /// <summary>
+    /// for actually creating the colliders.
+    /// </summary>
+    /// <param name="collider_type"></param>
+    /// <param name="worldVertices"></param>
+    /// <param name="properties"></param>
+    /// <returns></returns>
     public List<Collider> CreateRotateAndDuplicateColliders(CREATE_COLLIDER_TYPE collider_type, List<Vector3> worldVertices, EasyColliderProperties properties)
     {
       // Debug.Log("ECC: Create Rotated and Duplicate Colliders");
@@ -251,41 +278,34 @@ namespace ECE
         obj.transform.rotation = RotationFromMatrix(d.Matrix);
         obj.transform.SetParent(ecrd.pivot.transform);
         obj.transform.position = PositionFromMatrix(d.Matrix);
-        obj.transform.localScale = ScaleFromMatrix(d.Matrix);
+        obj.transform.localScale = Vector3.one;
+        obj.layer = properties.Layer;
         properties.AttachTo = obj;
+        properties.Orientation = COLLIDER_ORIENTATION.ROTATED;
         Collider collider = null;
         switch (collider_type)
         {
           case CREATE_COLLIDER_TYPE.BOX:
-            collider = CreateBoxCollider(d as BoxColliderData, properties);
+            obj.name = "Rotated Box Collider";
+            collider = CreateBoxCollider(d as BoxColliderData, properties, false);
             break;
           case CREATE_COLLIDER_TYPE.ROTATED_BOX:
+            obj.name = "Rotated Box Collider";
             BoxColliderData rbd = d as BoxColliderData;
-#if (UNITY_EDITOR)
-            if (ECEPreferences.RotatedColliderPivotAtCenter)
-            {
-              obj.transform.position = obj.transform.TransformPoint(rbd.Center);
-              rbd.Center = Vector3.zero;
-            }
-#endif
-            collider = CreateBoxCollider(rbd, properties);
+            collider = CreateBoxCollider(rbd, properties, false);
             break;
           case CREATE_COLLIDER_TYPE.SPHERE:
-            collider = CreateSphereCollider(d as SphereColliderData, properties);
+            obj.name = "Rotated Sphere Collider";
+            collider = CreateSphereCollider(d as SphereColliderData, properties, false);
             break;
           case CREATE_COLLIDER_TYPE.CAPSULE:
-            collider = CreateCapsuleCollider(d as CapsuleColliderData, properties);
+            obj.name = "Rotated Capsule Collider";
+            collider = CreateCapsuleCollider(d as CapsuleColliderData, properties, false);
             break;
           case CREATE_COLLIDER_TYPE.ROTATED_CAPSULE:
+            obj.name = "Rotated Capsule Collider";
             CapsuleColliderData rcd = d as CapsuleColliderData;
-#if (UNITY_EDITOR)
-            if (ECEPreferences.RotatedColliderPivotAtCenter)
-            {
-              obj.transform.position = obj.transform.TransformPoint(rcd.Center);
-              rcd.Center = Vector3.zero;
-            }
-#endif
-            collider = CreateCapsuleCollider(rcd, properties);
+            collider = CreateCapsuleCollider(rcd, properties, false);
             break;
           case CREATE_COLLIDER_TYPE.CONVEX_MESH:
           case CREATE_COLLIDER_TYPE.CYLINDER:
@@ -305,6 +325,7 @@ namespace ECE
         obj.transform.SetParent(parent);
 #endif
         obj.transform.localScale = Vector3.one;
+        PostColliderCreationProcess(collider, properties);
       }
       return CreatedColliders;
     }
@@ -689,8 +710,10 @@ namespace ECE
     /// <param name="worldVertices">list of vertices in world space</param>
     /// <param name="attachTo">transform the box will be attached to</param>
     /// <param name="isRotated">are we creating a rotated box?</param>
+    /// <param name="requiresMatrixCalc"> true when the attach to transform is not already correctly rotated for a rotated collider</param>
+    /// <param name="shrinkGrow"> adjusts the size of the box collider</param>
     /// <returns>Data appropriate variables set for a box collider</returns>
-    public BoxColliderData CalculateBox(List<Vector3> worldVertices, Transform attachTo, bool isRotated = false)
+    public BoxColliderData CalculateBox(List<Vector3> worldVertices, Transform attachTo, bool isRotated = false, bool requiresMatrixCalc = false, float shrinkGrow = 1f)
     {
       if (isRotated && worldVertices.Count < 3)
       {
@@ -703,17 +726,18 @@ namespace ECE
       Quaternion q = Quaternion.identity;
       Matrix4x4 m;
       List<Vector3> localVertices = new List<Vector3>();
-      if (isRotated && worldVertices.Count >= 3)
+      if (isRotated && worldVertices.Count >= 3 && requiresMatrixCalc)
       {
-        // for rotated colliders we also re-calculate the to local even though the transform is changed.
-        // this better handles scale-shearing.
         Vector3 forward = worldVertices[1] - worldVertices[0];
         Vector3 up = Vector3.Cross(forward, worldVertices[2] - worldVertices[1]);
         q = Quaternion.LookRotation(forward, up);
-        m = Matrix4x4.TRS(attachTo.position, q, Vector3.one);
+        // world space matrix, pos doesn't matter here in preview.
+        m = Matrix4x4.TRS(attachTo.position, q, attachTo.lossyScale);
+        Matrix4x4 mi = m.inverse;
+        // dont actually have the object in the preview.
         for (int i = 0; i < worldVertices.Count; i++)
         {
-          localVertices.Add(m.inverse.MultiplyPoint3x4(worldVertices[i]));
+          localVertices.Add(mi.MultiplyPoint3x4(worldVertices[i]));
         }
       }
       else
@@ -724,6 +748,10 @@ namespace ECE
       BoxColliderData data = CalculateBoxLocal(localVertices);
       data.ColliderType = isRotated ? CREATE_COLLIDER_TYPE.ROTATED_BOX : CREATE_COLLIDER_TYPE.BOX;
       data.Matrix = m;
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      data.Size *= shrinkGrow;
       return data;
     }
 
@@ -767,22 +795,24 @@ namespace ECE
     /// <param name="worldVertices">list of vertices in world space</param>
     /// <param name="attachTo">transform the capsule will be attached to</param>
     /// <param name="isRotated">are we creating a rotated capsule?</param>
+    /// <param name="requiresMatrixCalc"> true when the attach to transform is not already correctly rotated for a rotated collider</param>
+    /// <param name="shrinkGrow">adjust the height/radius of the capsule collider</param>
     /// <returns>Data with appropriate variables set for a capsule collider</returns>
-    public CapsuleColliderData CalculateCapsuleBestFit(List<Vector3> worldVertices, Transform attachTo, bool isRotated)
+    public CapsuleColliderData CalculateCapsuleBestFit(List<Vector3> worldVertices, Transform attachTo, bool isRotated, bool requiresMatrixCalc = false, float shrinkGrow = 1f)
     {
       if (worldVertices.Count >= 3)
       {
         Quaternion q = Quaternion.identity;
         Matrix4x4 m;
         List<Vector3> localVertices = new List<Vector3>();
-        if (isRotated)
+        if (isRotated && requiresMatrixCalc)
         {
           // for rotated colliders we also re-calculate the to local even though the transform is changed.
           // this better handles scale-shearing.
           Vector3 forward = worldVertices[1] - worldVertices[0];
           Vector3 up = Vector3.Cross(forward, worldVertices[2] - worldVertices[1]);
           q = Quaternion.LookRotation(forward, up);
-          m = Matrix4x4.TRS(attachTo.position, q, Vector3.one);
+          m = Matrix4x4.TRS(attachTo.position, q, attachTo.lossyScale);
           for (int i = 0; i < worldVertices.Count; i++)
           {
             localVertices.Add(m.inverse.MultiplyPoint3x4(worldVertices[i]));
@@ -796,6 +826,11 @@ namespace ECE
         CapsuleColliderData data = CalculateCapsuleBestFitLocal(localVertices);
         data.ColliderType = isRotated ? CREATE_COLLIDER_TYPE.ROTATED_CAPSULE : CREATE_COLLIDER_TYPE.CAPSULE;
         data.Matrix = m;
+#if (UNITY_EDITOR)
+        shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+        data.Radius *= shrinkGrow;
+        data.Height *= shrinkGrow;
         return data;
       }
       return new CapsuleColliderData();
@@ -857,8 +892,10 @@ namespace ECE
     /// <param name="attachTo">transform the capsule will be attached to</param>
     /// <param name="method">method we are using to create the capsule (ie MinMaxPlusRadius)</param>
     /// <param name="isRotated">are we creating a rotated capsule?</param>
+    /// <param name="requiresMatrixCalc"> true when the attach to transform is not already correctly rotated for a rotated collider</param>
+    /// <param name="shrinkGrow">adjust the height/radius of the capsule collider</param>
     /// <returns>Data with appropriate variables set for a capsule collider</returns>
-    public CapsuleColliderData CalculateCapsuleMinMax(List<Vector3> worldVertices, Transform attachTo, CAPSULE_COLLIDER_METHOD method, bool isRotated)
+    public CapsuleColliderData CalculateCapsuleMinMax(List<Vector3> worldVertices, Transform attachTo, CAPSULE_COLLIDER_METHOD method, bool isRotated, bool requiresMatrixCalc = false, float shrinkGrow = 1f)
     {
       if (isRotated && worldVertices.Count < 3)
       {
@@ -871,12 +908,12 @@ namespace ECE
       List<Vector3> localVertices = new List<Vector3>();
       Matrix4x4 m;
       Quaternion q;
-      if (isRotated && worldVertices.Count >= 3)
+      if (isRotated && worldVertices.Count >= 3 && requiresMatrixCalc)
       {
         Vector3 forward = worldVertices[1] - worldVertices[0];
         Vector3 up = Vector3.Cross(forward, worldVertices[2] - worldVertices[1]);
         q = Quaternion.LookRotation(forward, up);
-        m = Matrix4x4.TRS(attachTo.position, q, Vector3.one);
+        m = Matrix4x4.TRS(attachTo.position, q, attachTo.lossyScale);
         for (int i = 0; i < worldVertices.Count; i++)
         {
           localVertices.Add(m.inverse.MultiplyPoint3x4(worldVertices[i]));
@@ -890,6 +927,11 @@ namespace ECE
       CapsuleColliderData data = CalculateCapsuleMinMaxLocal(localVertices, method);
       data.ColliderType = isRotated ? CREATE_COLLIDER_TYPE.ROTATED_CAPSULE : CREATE_COLLIDER_TYPE.CAPSULE;
       data.Matrix = m;
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      data.Radius *= shrinkGrow;
+      data.Height *= shrinkGrow;
       return data;
     }
 
@@ -985,6 +1027,7 @@ namespace ECE
     }
 
 
+
     //TODO: Do a local-only method for cylinders.
 
     /// <summary>
@@ -994,7 +1037,7 @@ namespace ECE
     /// <param name="attachTo">transform the collider will be attached to</param>
     /// <param name="numberOfSides">number of sides on the cylinder</param>
     /// <returns>Data to create a a cylinder collider with type, convex mesh, validity, and matrix set</returns>
-    public MeshColliderData CalculateCylinderCollider(List<Vector3> worldVertices, Transform attachTo, int numberOfSides = 12, CYLINDER_ORIENTATION orientation = CYLINDER_ORIENTATION.Automatic, float cylinderOffset = 0.0f)
+    public MeshColliderData CalculateCylinderCollider(List<Vector3> worldVertices, Transform attachTo, int numberOfSides = 12, CYLINDER_ORIENTATION orientation = CYLINDER_ORIENTATION.Automatic, float cylinderOffset = 0.0f, float shrinkGrow = 1f)
     {
       MeshColliderData data = new MeshColliderData();
       // convert to local
@@ -1004,6 +1047,13 @@ namespace ECE
 #else
       List<Vector3> cylinderLocalPoints = CalculateCylinderPointsLocal(localVerts, attachTo, numberOfSides, orientation, cylinderOffset);
 #endif
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      if (shrinkGrow != 1.0f)
+      {
+        AdjustVerticesForShrinkGrow(cylinderLocalPoints, shrinkGrow);
+      }
       // build the mesh using quickhull and the cylinder points.
       EasyColliderQuickHull qh = EasyColliderQuickHull.CalculateHull(cylinderLocalPoints);
       data.ColliderType = CREATE_COLLIDER_TYPE.CONVEX_MESH;
@@ -1066,8 +1116,9 @@ namespace ECE
     /// </summary>
     /// <param name="worldVertices">list of vertex positions in world space</param>
     /// <param name="attachTo">transform sphere would be attached to</param>
+    /// <param name="shrinkGrow">adjusts the radius of the sphere collider</param>
     /// <returns>Data with appropriate variables set for a sphere collider</returns>
-    public SphereColliderData CalculateSphereBestFit(List<Vector3> worldVertices, Transform attachTo)
+    public SphereColliderData CalculateSphereBestFit(List<Vector3> worldVertices, Transform attachTo, float shrinkGrow = 1f)
     {
       if (worldVertices.Count < 2)
       {
@@ -1077,7 +1128,11 @@ namespace ECE
       // set data from values
       SphereColliderData data = CalculateSphereBestFitLocal(localVertices);
       data.Matrix = attachTo.localToWorldMatrix;
-      return data;
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      data.Radius *= shrinkGrow;
+      return data; ;
     }
 
     /// <summary>
@@ -1104,8 +1159,9 @@ namespace ECE
     /// </summary>
     /// <param name="worldVertices">list of vertex positions in world space</param>
     /// <param name="attachTo">transform sphere would be attached to</param>
+    /// <param name="shrinkGrow">adjusts the radius of the sphere collider</param>
     /// <returns>Data with appropriate variables set for a sphere collider</returns>
-    public SphereColliderData CalculateSphereDistance(List<Vector3> worldVertices, Transform attachTo)
+    public SphereColliderData CalculateSphereDistance(List<Vector3> worldVertices, Transform attachTo, float shrinkGrow = 1f)
     {
       if (worldVertices.Count < 2)
       {
@@ -1115,6 +1171,10 @@ namespace ECE
       // set data from values
       SphereColliderData data = CalculateSphereDistanceLocal(localVertices);
       data.Matrix = attachTo.localToWorldMatrix;
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      data.Radius *= shrinkGrow;
       return data;
     }
 
@@ -1206,8 +1266,9 @@ namespace ECE
     /// </summary>
     /// <param name="worldVertices">list of vertex positions in world space</param>
     /// <param name="attachTo">transform sphere would be attached to</param>
+    /// <param name="shrinkGrow">adjusts the radius of the sphere collider</param>
     /// <returns>Data with appropriate variables set for a sphere collider</returns>
-    public SphereColliderData CalculateSphereMinMax(List<Vector3> worldVertices, Transform attachTo)
+    public SphereColliderData CalculateSphereMinMax(List<Vector3> worldVertices, Transform attachTo, float shrinkGrow = 1f)
     {
       if (worldVertices.Count < 2)
       {
@@ -1217,6 +1278,10 @@ namespace ECE
       List<Vector3> localVertices = ToLocalVerts(attachTo, worldVertices);
       SphereColliderData data = CalculateSphereMinMaxLocal(localVertices);
       data.Matrix = attachTo.localToWorldMatrix;
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      data.Radius *= shrinkGrow;
       return data;
     }
 
@@ -1274,14 +1339,19 @@ namespace ECE
     /// <param name="SavePath">Full path to save location including a base object name ie: "C:/UnityProjects/ProjectName/Assets/ConvexHulls/SaveNameBase"</param>
     /// <param name="worldSpaceVertices">Vertices to create the mesh with in world space</param>
     /// <param name="attachTo">Gameobject the mesh will be attached to</param>
+    /// <param name="shrinkGrow">shrinks/grows the resulting mesh collider, similar to scaling an object</param>
     /// <returns>The created mesh</returns>
-    public Mesh CreateMesh_Messy(List<Vector3> worldSpaceVertices, GameObject attachTo, GameObject selected)
+    public Mesh CreateMesh_Messy(List<Vector3> worldSpaceVertices, GameObject attachTo, GameObject selected, float shrinkGrow = 1.0f)
     {
       // use vertices to make a useable mesh that contains all the selected points.
       // The mesh is only used to generate the convex hull
       Mesh mesh = new Mesh();
       // get all vertices in world space and convert to local space.
       List<Vector3> localVertices = worldSpaceVertices.Select(vertex => attachTo.transform.InverseTransformPoint(vertex)).ToList();
+#if(UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      AdjustVerticesForShrinkGrow(localVertices, shrinkGrow);
       while (localVertices.Count % 3 != 0)
       {
         localVertices.Add(localVertices[localVertices.Count % 3]);
@@ -1347,15 +1417,25 @@ namespace ECE
       }
     }
 
-    public Mesh CreateMesh_QuickHullNormalOffset(List<Vector3> vertices, GameObject attachTo, bool isLocal = false)
+    /// <summary>
+    /// Calculates a convex hull for a list of world-space points for use by the previwer.
+    /// </summary>
+    /// <param name="points">world-space points to generate a hull on</param>
+    /// <param name="attachTo">transform the collider will be attached to, used to convert to local space</param>
+    /// <param name="shrinkGrow">shrinks/grows the resulting mesh collider, similar to scaling an object</param>
+    /// <returns>EasyColliderData with mesh, matrix, and validity</returns>
+    public MeshColliderData CalculateHullData(List<Vector3> points, Transform attachTo, float shrinkGrow = 1.0f)
     {
-      List<Vector3> localVerts = isLocal ? vertices : ToLocalVerts(attachTo.transform, vertices);
-      EasyColliderQuickHull qh = EasyColliderQuickHull.CalculateHull(localVerts);
-      if (ECEPreferences.SaveConvexHullAsAsset)
+      if (points == null || points.Count < 4)
       {
-        EasyColliderSaving.CreateAndSaveMeshAsset(qh.Result, attachTo);
+        // can't calculate yet.
+        return new MeshColliderData();
       }
-      return qh.Result;
+#if(UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      AdjustVerticesForShrinkGrow(points, shrinkGrow);
+      return EasyColliderQuickHull.CalculateHullData(points, attachTo);
     }
 
     /// <summary>
@@ -1364,10 +1444,16 @@ namespace ECE
     /// <param name="vertices">Local or world space vertices</param>
     /// <param name="attachTo">Gameobject the collider will be attached to</param>
     /// <param name="isLocal">are the vertices already in local space?</param>
+    /// <param name="selected">if in the editor, and not-null the output mesh will be saved in a location according to this and preferences, otherwise it will use the attach to.</param>
+    /// <param name="shrinkGrow">shrinks/grows the resulting mesh collider, similar to scaling an object</param>
     /// <returns></returns>
-    public Mesh CreateMesh_QuickHull(List<Vector3> vertices, GameObject attachTo, bool isLocal = false, GameObject selected = null)
+    public Mesh CreateMesh_QuickHull(List<Vector3> vertices, GameObject attachTo, bool isLocal = false, GameObject selected = null, float shrinkGrow = 1.0f)
     {
       List<Vector3> localVerts = isLocal ? vertices : ToLocalVerts(attachTo.transform, vertices);
+#if (UNITY_EDITOR)
+      shrinkGrow = ECEPreferences.ShrinkGrow;
+#endif
+      AdjustVerticesForShrinkGrow(localVerts, shrinkGrow);
       EasyColliderQuickHull qh = EasyColliderQuickHull.CalculateHull(localVerts);
       if (ECEPreferences.SaveConvexHullAsAsset)
       {
@@ -1384,6 +1470,50 @@ namespace ECE
     }
 #endif
 
+    /// <summary>
+    /// Creates a convex mesh collider component from the mesh using all cooking options, so mesh does not have to be "valid"
+    /// </summary>
+    /// <param name="mesh">Mesh to make a convex hull from</param>
+    /// <param name="attachToObject">Gameobject the convex hull will be attached to</param>
+    /// <param name="properties">Parameters to set on created collider</param>
+    public MeshCollider CreateConvexMeshCollider(Mesh mesh, GameObject attachToObject, EasyColliderProperties properties, bool postProcess = true)
+    {
+      // Create a mesh collider
+#if (UNITY_EDITOR)
+      MeshCollider createdCollider = Undo.AddComponent<MeshCollider>(attachToObject);
+#else
+      MeshCollider createdCollider = attachToObject.AddComponent<MeshCollider>();
+#endif
+      createdCollider.sharedMesh = mesh;
+      //enable all cooking options.
+#if UNITY_2018_3_OR_NEWER
+      createdCollider.cookingOptions = ~MeshColliderCookingOptions.None;
+#elif UNITY_2017_3_OR_NEWER
+      createdCollider.cookingOptions = ~MeshColliderCookingOptions.None;
+      // Auto inflate mesh to the minimum amount
+      createdCollider.skinWidth = 0.000001f;
+#else
+      // for very old unity versions that didn't have cooking options.
+      createdCollider.inflateMesh = true;
+      createdCollider.skinWidth = 0.000001f;
+#endif
+      // Would be nice if we could do a try/catch on the baking to only inflate if we have to, but that doesn't work.
+      createdCollider.convex = true;
+      PostColliderCreation(createdCollider, properties, postProcess);
+      //disable read/write to save memory based on user preferences.
+      //for limitations see bottom of: https://docs.unity3d.com/Manual/class-MeshCollider.html
+#if (UNITY_EDITOR)
+      if (!ECEPreferences.ConvexMeshReadWriteEnabled)
+      {
+        mesh.UploadMeshData(true);
+        // fixes issue where mesh read/write was not correctly saving.
+        EditorUtility.SetDirty(mesh);
+      }
+#endif
+      return createdCollider;
+    }
+
+
     #endregion
 
     // creating colliders uses undos, the data itself can be used during runtime.
@@ -1395,7 +1525,7 @@ namespace ECE
     /// <param name="data">data to create box from</param>
     /// <param name="properties">properties to set on collider</param>
     /// <returns>Created collider</returns>
-    private BoxCollider CreateBoxCollider(BoxColliderData data, EasyColliderProperties properties)
+    private BoxCollider CreateBoxCollider(BoxColliderData data, EasyColliderProperties properties, bool postProcess = true)
     {
 #if (UNITY_EDITOR)
       BoxCollider boxCollider;
@@ -1412,7 +1542,7 @@ namespace ECE
 #endif
       boxCollider.size = data.Size;
       boxCollider.center = data.Center;
-      SetPropertiesOnCollider(boxCollider, properties);
+      PostColliderCreation(boxCollider, properties, postProcess);
       return boxCollider;
     }
 
@@ -1470,7 +1600,7 @@ namespace ECE
     /// <param name="data">data to create capsule from</param>
     /// <param name="properties">properties to set on collider</param>
     /// <returns>created capsule collider</returns>
-    private CapsuleCollider CreateCapsuleCollider(CapsuleColliderData data, EasyColliderProperties properties)
+    private CapsuleCollider CreateCapsuleCollider(CapsuleColliderData data, EasyColliderProperties properties, bool postProcess = true)
     {
 #if (UNITY_EDITOR)
       CapsuleCollider capsuleCollider;
@@ -1490,7 +1620,7 @@ namespace ECE
       capsuleCollider.center = data.Center;
       capsuleCollider.radius = data.Radius;
       // set properties
-      SetPropertiesOnCollider(capsuleCollider, properties);
+      PostColliderCreation(capsuleCollider, properties);
       return capsuleCollider;
     }
 
@@ -1559,43 +1689,12 @@ namespace ECE
     }
 
     /// <summary>
-    /// Creates a convex mesh collider component from the mesh using all cooking options, so mesh does not have to be "valid"
-    /// </summary>
-    /// <param name="mesh">Mesh to make a convex hull from</param>
-    /// <param name="attachToObject">Gameobject the convex hull will be attached to</param>
-    /// <param name="properties">Parameters to set on created collider</param>
-    public MeshCollider CreateConvexMeshCollider(Mesh mesh, GameObject attachToObject, EasyColliderProperties properties)
-    {
-      // Create a mesh collider
-#if (UNITY_EDITOR)
-      MeshCollider createdCollider = Undo.AddComponent<MeshCollider>(attachToObject);
-#else
-      MeshCollider createdCollider = attachToObject.AddComponent<MeshCollider>();
-#endif
-      createdCollider.sharedMesh = mesh;
-      // Auto inflate mesh to the minimum amount
-      // #if UNITY_2018_3_OR_NEWER
-      //       createdCollider.cookingOptions = MeshColliderCookingOptions.CookForFasterSimulation | MeshColliderCookingOptions.EnableMeshCleaning | MeshColliderCookingOptions.WeldColocatedVertices;
-      // #elif UNITY_2017_3_OR_NEWER
-      //       createdCollider.cookingOptions = MeshColliderCookingOptions.CookForFasterSimulation | MeshColliderCookingOptions.InflateConvexMesh | MeshColliderCookingOptions.EnableMeshCleaning | MeshColliderCookingOptions.WeldColocatedVertices;
-      //       createdCollider.skinWidth = 0.000001f;
-      // #else
-      //       createdCollider.inflateMesh = true;
-      //       createdCollider.skinWidth = 0.000001f;
-      // #endif
-      // Would be nice if we could do a try/catch on the baking to only inflate if we have to, but that doesn't work.
-      createdCollider.convex = true;
-      SetPropertiesOnCollider(createdCollider, properties);
-      return createdCollider;
-    }
-
-    /// <summary>
     /// Creates a sphere collider, editor undo-able
     /// </summary>
     /// <param name="data">data to create the sphere collider from</param>
     /// <param name="properties">properties to set on the collider</param>
     /// <returns>the created sphere collider</returns>
-    private SphereCollider CreateSphereCollider(SphereColliderData data, EasyColliderProperties properties)
+    private SphereCollider CreateSphereCollider(SphereColliderData data, EasyColliderProperties properties, bool postProcess = true)
     {
 #if (UNITY_EDITOR)
       SphereCollider sphereCollider;
@@ -1612,7 +1711,7 @@ namespace ECE
 #endif
       sphereCollider.radius = data.Radius;
       sphereCollider.center = data.Center;
-      SetPropertiesOnCollider(sphereCollider, properties);
+      PostColliderCreation(sphereCollider, properties, postProcess);
       return sphereCollider;
     }
 
@@ -1675,6 +1774,184 @@ namespace ECE
 
     #endregion
 
+    #region PostCreationProcessing
+
+    /// <summary>
+    /// can be used at runtime to set a specific custom post processor if desired, otherwise defaults to EasyColliderPostProccessor
+    /// </summary>
+    public static IEasyColliderPostProcessor EasyColliderPostProcessor;
+
+    /// <summary>
+    /// Can add any custom processing to a manually created collider here.
+    /// Current this handles re-centering the pivot of colliders if specified in preferences. (IE: always make collider holders & pivot at center)
+    /// These should only be things that have show no visual effect on the collider preview.
+    /// IE: things like rotating and re-aligning a collider along the new axis'. Or recentering the position of a collider center to 0, and moving it's collider holder to compensate.
+    /// </summary>
+    /// <param name="c"></param>
+    /// <param name="properties"></param>
+    public void PostColliderCreationProcess(Collider createdCollider, EasyColliderProperties properties)
+    {
+      // set to default if null
+      if (EasyColliderPostProcessor == null) { EasyColliderPostProcessor = new EasyColliderPostProccessor(); }
+
+      if (createdCollider is BoxCollider)
+      {
+        // adjust pivot to the center of the collider if specified.
+        BoxCollider bc = (BoxCollider)createdCollider;
+#if(UNITY_EDITOR)
+        if (ECEPreferences.RotatedColliderPivotAtCenter && properties.Orientation == COLLIDER_ORIENTATION.ROTATED)
+        {
+          bc.transform.position = bc.transform.TransformPoint(bc.center);
+          bc.center = Vector3.zero;
+          // bc.transform.localPosition = bc.center;
+          // bc.center = Vector3.zero;
+        }
+#endif
+        // handle other box related things in future here.
+        if (EasyColliderPostProcessor != null)
+        {
+          EasyColliderPostProcessor.PostProcessCollider(bc, properties);
+        }
+
+      }
+      else if (createdCollider is SphereCollider)
+      {
+        SphereCollider sc = (SphereCollider)createdCollider;
+#if(UNITY_EDITOR)
+        if (ECEPreferences.RotatedColliderPivotAtCenter && properties.Orientation == COLLIDER_ORIENTATION.ROTATED)
+        {
+          sc.transform.position = sc.transform.TransformPoint(sc.center);
+          sc.center = Vector3.zero;
+        }
+#endif
+        //handle other sphere collider things here.
+        if (EasyColliderPostProcessor != null)
+        {
+          EasyColliderPostProcessor.PostProcessCollider(sc, properties);
+        }
+      }
+      else if (createdCollider is CapsuleCollider)
+      {
+        CapsuleCollider cc = (CapsuleCollider)createdCollider;
+#if (UNITY_EDITOR)
+        Transform t = cc.transform;
+        if (ECEPreferences.RotatedColliderPivotAtCenter && properties.Orientation == COLLIDER_ORIENTATION.ROTATED)
+        {
+          cc.transform.position = cc.transform.TransformPoint(cc.center);
+          cc.center = Vector3.zero;
+        }
+        if (ECEPreferences.CylinderAsCapsuleOrientation)
+        {
+          // aligning to cylinder axis as well.
+          int dir = cc.direction;
+          int prefDir = (int)ECEPreferences.CylinderOrientation - 1;
+          // not set to automatic alignment, so user wants a specific alignment (above would make it -1)
+          if (prefDir >= 0 && prefDir != dir)
+          {
+            Vector3 forward = Vector3.zero;
+            Vector3 up = Vector3.zero;
+            if (dir == 0)
+            {
+              // currently aligned with x-axis (right)
+              if (prefDir == 1) // up
+              {
+                forward = t.transform.up;
+                up = t.transform.right;
+              }
+              else if (prefDir == 2) // forward 
+              {
+                forward = t.transform.right;
+                up = t.transform.forward;
+              }
+            }
+            else if (dir == 1)
+            {
+              // current aligned with y-axis (up)
+              if (prefDir == 0) // right
+              {
+                forward = t.transform.right;
+                up = t.transform.forward;
+              }
+              else if (prefDir == 2) // forward
+              {
+                forward = t.transform.up;
+                up = t.transform.right;
+              }
+            }
+            else if (dir == 2)
+            {
+              if (prefDir == 0) // right
+              {
+                forward = t.transform.right;
+                up = -t.transform.up;
+              }
+              else if (prefDir == 1) // up
+              {
+                forward = t.transform.up;
+                up = t.transform.forward;
+              }
+            }
+
+            if (!cc.transform.name.Contains("Rotated Capsule Collider"))
+            {
+              // need to create a collider holder to align if it's not a rotated collider.
+              GameObject o = new GameObject("EasyColliderHolder");
+              Undo.RegisterCreatedObjectUndo(o, "Create Collider Holder");
+              o.transform.SetParent(cc.transform);
+              // move the capsule to the new object.
+              CapsuleCollider replacedCapsule = Undo.AddComponent<CapsuleCollider>(o);
+              replacedCapsule.center = cc.center;
+              replacedCapsule.radius = cc.radius;
+              replacedCapsule.direction = cc.direction;
+              replacedCapsule.height = cc.height;
+              GameObject.DestroyImmediate(cc);
+              // correct it's position.
+              cc = replacedCapsule;
+              cc.transform.localPosition = cc.center;
+              cc.center = Vector3.zero;
+              // correct it's rotation and direction to align.
+              cc.transform.rotation = Quaternion.LookRotation(forward, up);
+              cc.direction = prefDir;
+            }
+            else
+            {
+              if (!ECEPreferences.RotatedColliderPivotAtCenter)
+              {
+                // the pivot isn't at center, so we need to transform the point to world space, then back to local after rotating it's transform.
+                Vector3 wsCenter = cc.transform.TransformPoint(cc.center);
+                cc.transform.rotation = Quaternion.LookRotation(forward, up);
+                cc.center = cc.transform.InverseTransformPoint(wsCenter);
+                cc.direction = prefDir;
+              }
+              else
+              {
+                // the pivot is already at the center, so we're good, just align it.
+                cc.transform.rotation = Quaternion.LookRotation(forward, up);
+                cc.direction = prefDir;
+              }
+            }
+          }
+        }
+#endif
+        if (EasyColliderPostProcessor != null)
+        {
+          EasyColliderPostProcessor.PostProcessCollider(cc, properties);
+        }
+      }
+      else if (createdCollider is MeshCollider)
+      {
+        MeshCollider mc = (MeshCollider)createdCollider;
+        // need to pre-bake collision meshes for unity 6.6+
+#if (UNITY_6000_6_OR_NEWER && UNITY_EDITOR)
+        mc.sharedMesh.SetPreBakeCollisionMesh(true, true);
+#endif
+        if (EasyColliderPostProcessor != null)
+        {
+          EasyColliderPostProcessor.PostProcessCollider(mc, properties);
+        }
+      }
+    }
+    #endregion
 
 
     #region OtherHelperMethods
@@ -1780,6 +2057,8 @@ namespace ECE
         obj.transform.rotation = Quaternion.LookRotation(forward, up);
         obj.transform.SetParent(parent.transform);
         obj.transform.localPosition = Vector3.zero;
+        // we definitely want the local scale of a rotated object to be uniform 1,1,1
+        obj.transform.localScale = Vector3.one;
 #if (UNITY_EDITOR) // Rotated collider pivot at center is editor-only,
         if (ECEPreferences.RotatedColliderPivotAtCenter)
         {
@@ -1824,16 +2103,32 @@ namespace ECE
     }
 
     /// <summary>
-    /// Sets the collider properties isTrigger and physicMaterial.
+    /// A method that can be ran on any collider for things like setting collider properties or post processing.
     /// </summary>
-    /// <param name="collider">Collider to set properties on</param>
-    /// <param name="properties">Properties object with the properties you want to set</param>
+    /// <param name="collider">Collider that was created</param>
+    /// <param name="properties">Properties object with the properties to set</param>
+    private void PostColliderCreation(Collider collider, EasyColliderProperties properties, bool postProcess = true)
+    {
+      SetPropertiesOnCollider(collider, properties);
+      if (postProcess)
+      {
+        PostColliderCreationProcess(collider, properties);
+      }
+    }
+
     private void SetPropertiesOnCollider(Collider collider, EasyColliderProperties properties)
     {
       if (collider != null)
       {
         collider.isTrigger = properties.IsTrigger;
         collider.sharedMaterial = properties.PhysicMaterial;
+
+#if (UNITY_2022_2_OR_NEWER)
+        collider.layerOverridePriority = properties.LayerOverridePriority;
+        collider.includeLayers = properties.IncludeLayers;
+        collider.excludeLayers = properties.ExcludeLayers;
+        collider.providesContacts = properties.ProvidesContacts;
+#endif
       }
     }
 
@@ -1851,6 +2146,33 @@ namespace ECE
         localVerts.Add(transform.InverseTransformPoint(v));
       }
       return localVerts;
+    }
+
+
+    /// <summary>
+    /// positions vertices closer to the center of all vertices based on the shrink grow value. Used for creating mesh colliders (including cylinder colliders) to essentially scale the output.
+    /// </summary>
+    /// <param name="localVerts"></param>
+    /// <param name="shrinkGrow"></param>
+    void AdjustVerticesForShrinkGrow(List<Vector3> localVerts, float shrinkGrow)
+    {
+      // since this is for a mesh collider, we'll just calc the center and move the verts towards it by an equal distance.
+      // works for cylinder collider, adjusts it exactly like scaling the cylinder mesh type.
+      Vector3 center = Vector3.zero;
+      float count = localVerts.Count;
+      foreach (var v in localVerts)
+      {
+        center += v;
+      }
+      center /= count;
+      for (int i = 0; i < localVerts.Count; i++)
+      {
+        Vector3 fromCenter = localVerts[i] - center;
+        float magnitudeFromCenter = fromCenter.magnitude;
+        magnitudeFromCenter *= shrinkGrow;
+        Vector3 newPos = center + (fromCenter.normalized * magnitudeFromCenter);
+        localVerts[i] = newPos;
+      }
     }
 
     #endregion

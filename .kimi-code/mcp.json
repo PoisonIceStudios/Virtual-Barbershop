@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "unity": {
+      "command": "unity",
+      "args": ["mcp"],
+      "cwd": "."
+    },
+    "metavr": {
+      "command": "metavr",
+      "args": ["mcp", "server"],
+      "cwd": "."
+    }
+  }
+}

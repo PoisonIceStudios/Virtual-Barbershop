@@ -1,5 +1,4 @@
-﻿#if (UNITY_EDITOR)
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 namespace ECE
 {
@@ -96,4 +95,3 @@ namespace ECE
     public int IndentLevel = -1;
   }
 }
-#endif

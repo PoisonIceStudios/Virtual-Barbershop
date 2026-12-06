@@ -96,7 +96,7 @@ namespace AkilliMum.Touches
                 if (!_instance)
                 {
                     // check if there is a GO instance already available in the scene graph
-                    _instance = FindFirstObjectByType<TouchKit>();
+                    _instance = FindAnyObjectByType(typeof(TouchKit)) as TouchKit;
 
                     // nope, create a new one
                     if (!_instance)

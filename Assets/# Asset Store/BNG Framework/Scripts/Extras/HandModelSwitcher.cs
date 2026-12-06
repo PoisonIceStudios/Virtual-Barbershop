@@ -12,7 +12,7 @@ namespace BNG {
 
         void Start() {
             if(hms == null) {
-                hms = FindObjectOfType<HandModelSelector>();
+                hms = FindAnyObjectByType<HandModelSelector>();
             }
 
             if(hms == null) {

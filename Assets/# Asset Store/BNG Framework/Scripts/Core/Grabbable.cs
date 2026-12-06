@@ -2380,7 +2380,7 @@ namespace BNG {
                 return _player = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<BNGPlayerController>();
             }
             else {
-                return _player = FindObjectOfType<BNGPlayerController>();
+                return _player = FindAnyObjectByType<BNGPlayerController>();
             }
         }
 

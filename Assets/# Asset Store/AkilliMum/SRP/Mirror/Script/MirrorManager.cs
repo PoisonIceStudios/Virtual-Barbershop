@@ -1508,7 +1508,7 @@ namespace AkilliMum.SRP.Mirror
             //so we will create mirror cam
             if (_mainCamera is null ||
                 _mirrorCamera is null ||
-                _mirrorCamera.name != CameraNameStart + camera.GetInstanceID())
+                _mirrorCamera.name != CameraNameStart + camera.GetEntityId())
             {
                 _mainCamera = camera;
                 IsDirty = true;
@@ -1538,13 +1538,13 @@ namespace AkilliMum.SRP.Mirror
 
             if (_settings.IsDebug) Debug.Log("camera manager create mirror camera called...");
 
-            _mirrorCameraContainer = new GameObject("Mirror object for " + _mainCamera.GetInstanceID(), typeof(Camera), typeof(Skybox));
+            _mirrorCameraContainer = new GameObject("Mirror object for " + _mainCamera.GetEntityId(), typeof(Camera), typeof(Skybox));
             _mirrorCamera = _mirrorCameraContainer.GetComponent<Camera>();
 
             _mirrorCamera.CopyFrom(_mainCamera);
             _mirrorCamera.tag = "Untagged";
 
-            _mirrorCamera.name = CameraNameStart + _mainCamera.GetInstanceID();
+            _mirrorCamera.name = CameraNameStart + _mainCamera.GetEntityId();
             _mirrorCamera.enabled = false;
             _mirrorCamera.gameObject.AddComponent<FlareLayer>();
             _mirrorCameraContainer.hideFlags = HideFlags.HideAndDontSave;

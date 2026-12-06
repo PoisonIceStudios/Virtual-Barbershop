@@ -225,7 +225,7 @@ public class Mirror : MonoBehaviour
                 DestroyImmediate(portalTexture); // destroy it first
 
             portalTexture = new RenderTexture(m_TextureSize, m_TextureSize, 24); // <<<< make buffer size 24??
-            portalTexture.name = "__MirrorReflection" + eye.ToString() + GetInstanceID(); // create the name of the object
+            portalTexture.name = "__MirrorReflection" + eye.ToString() + GetEntityId(); // create the name of the object
             portalTexture.isPowerOfTwo = true; // https://docs.unity3d.com/Manual/Textures.html: Non power of two texture assets can be scaled up at import time using the Non Power of 2 option in the advanced texture type in the import settings. Unity will scale texture contents as requested, and in the game they will behave just like any other texture, so they can still be compressed and very fast to load.
             portalTexture.hideFlags = HideFlags.DontSave; // The object will not be saved to the Scene. It will not be destroyed when a new Scene is loaded.
 
@@ -237,7 +237,7 @@ public class Mirror : MonoBehaviour
         // Create camera with the render texture
         if (!m_PortalCameras.TryGetValue(currentCamera, out portalCamera)) // if it does not yet exist in the dictionary, create it. If it does, assign it. (catch both not-in-dictionary and in-dictionary-but-deleted-GO)
         {
-            GameObject go = new GameObject("Mirror Reflection Camera id" + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox)); // create the new game object
+            GameObject go = new GameObject("Mirror Reflection Camera id" + GetEntityId() + " for " + currentCamera.GetEntityId(), typeof(Camera), typeof(Skybox)); // create the new game object
             portalCamera = go.GetComponent<Camera>();
             portalCamera.enabled = false;
             portalCamera.transform.position = transform.position;

@@ -1988,7 +1988,7 @@ namespace AkilliMum.SRP.Mirror
                     _reflectionTexture1 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _reflectionTexture1 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _reflectionTexture1.name = "__MirrorReflection1" + GetInstanceID();
+                _reflectionTexture1.name = "__MirrorReflection1" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _reflectionTexture1.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2018,7 +2018,7 @@ namespace AkilliMum.SRP.Mirror
                     _reflectionTexture1Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _reflectionTexture1Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _reflectionTexture1Other.name = "__MirrorReflection1Other" + GetInstanceID();
+                _reflectionTexture1Other.name = "__MirrorReflection1Other" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _reflectionTexture1Other.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2048,7 +2048,7 @@ namespace AkilliMum.SRP.Mirror
                     _reflectionTexture2 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _reflectionTexture2 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _reflectionTexture2.name = "__MirrorReflection2" + GetInstanceID();
+                _reflectionTexture2.name = "__MirrorReflection2" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _reflectionTexture2.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2078,7 +2078,7 @@ namespace AkilliMum.SRP.Mirror
                     _reflectionTexture2Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _reflectionTexture2Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _reflectionTexture2Other.name = "__MirrorReflection2Other" + GetInstanceID();
+                _reflectionTexture2Other.name = "__MirrorReflection2Other" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _reflectionTexture2Other.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2108,7 +2108,7 @@ namespace AkilliMum.SRP.Mirror
                     _reflectionTexture3 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _reflectionTexture3 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _reflectionTexture3.name = "__MirrorReflection3" + GetInstanceID();
+                _reflectionTexture3.name = "__MirrorReflection3" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _reflectionTexture3.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2138,7 +2138,7 @@ namespace AkilliMum.SRP.Mirror
                     _reflectionTexture3Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _reflectionTexture3Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _reflectionTexture3Other.name = "__MirrorReflection3Other" + GetInstanceID();
+                _reflectionTexture3Other.name = "__MirrorReflection3Other" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _reflectionTexture3Other.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2169,7 +2169,7 @@ namespace AkilliMum.SRP.Mirror
                     _opaqueTexture1 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _opaqueTexture1 = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _opaqueTexture1.name = "__OpaqueTexture1" + GetInstanceID();
+                _opaqueTexture1.name = "__OpaqueTexture1" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _opaqueTexture1.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2199,7 +2199,7 @@ namespace AkilliMum.SRP.Mirror
                     _opaqueTexture1Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormatHDR);
                 else
                     _opaqueTexture1Other = new RenderTexture(textureSize, textureSizeHeight, depth, textureFormat);
-                _opaqueTexture1Other.name = "__OpaqueTexture1Other" + GetInstanceID();
+                _opaqueTexture1Other.name = "__OpaqueTexture1Other" + GetEntityId();
                 if (WorkType == WorkType.Transparent)
                 {
                     _opaqueTexture1Other.filterMode = FilterMode.Point; //no filter for transparency, do not smooth :)
@@ -2229,7 +2229,7 @@ namespace AkilliMum.SRP.Mirror
                     DestroyImmediate(_reflectionTextureDepth);
                 _reflectionTextureDepth = new RenderTexture(textureSize, textureSizeHeight, depth, RenderTextureFormat.Depth, RenderTextureReadWrite.Linear);
                 _reflectionTextureDepth.wrapMode = TextureWrapMode.Clamp;
-                _reflectionTextureDepth.name = "__MirrorReflectionDepth" + GetInstanceID();
+                _reflectionTextureDepth.name = "__MirrorReflectionDepth" + GetEntityId();
                 _reflectionTextureDepth.isPowerOfTwo = true;
                 _reflectionTextureDepth.hideFlags = HideFlags.DontSave;
 
@@ -2237,7 +2237,7 @@ namespace AkilliMum.SRP.Mirror
                     DestroyImmediate(_reflectionTextureOtherDepth);
                 _reflectionTextureOtherDepth = new RenderTexture(textureSize, textureSizeHeight, depth, RenderTextureFormat.Depth, RenderTextureReadWrite.Linear);
                 _reflectionTextureOtherDepth.wrapMode = TextureWrapMode.Clamp;
-                _reflectionTextureOtherDepth.name = "__MirrorReflectionOtherDepth" + GetInstanceID();
+                _reflectionTextureOtherDepth.name = "__MirrorReflectionOtherDepth" + GetEntityId();
                 _reflectionTextureOtherDepth.isPowerOfTwo = true;
                 _reflectionTextureOtherDepth.hideFlags = HideFlags.DontSave;
 
@@ -2254,10 +2254,10 @@ namespace AkilliMum.SRP.Mirror
                 reflectionCamera = _reflectionCameras[currentCamera] as Camera;
                 if (!reflectionCamera) // catch both not-in-dictionary and in-dictionary-but-deleted-GO
                 {
-                    GameObject go = new GameObject(CamNameStartsWith + GetInstanceID() + " for " + currentCamera.GetInstanceID(), typeof(Camera), typeof(Skybox));
+                    GameObject go = new GameObject(CamNameStartsWith + GetEntityId() + " for " + currentCamera.GetEntityId(), typeof(Camera), typeof(Skybox));
 
                     reflectionCamera = go.GetComponent<Camera>();
-                    reflectionCamera.name = CamNameStartsWith + " rcamRealObject " + GetInstanceID();
+                    reflectionCamera.name = CamNameStartsWith + " rcamRealObject " + GetEntityId();
                     reflectionCamera.enabled = false;
                     reflectionCamera.transform.position = transform.position;
                     reflectionCamera.transform.rotation = transform.rotation;

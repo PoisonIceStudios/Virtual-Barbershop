@@ -91,7 +91,7 @@
 
 //        private void OnEnable()
 //        {
-//            _guid = gameObject.GetInstanceID();
+//            _guid = gameObject.GetEntityId();
 //            Init();
 //            LocalToWorldConversion();
 //        }

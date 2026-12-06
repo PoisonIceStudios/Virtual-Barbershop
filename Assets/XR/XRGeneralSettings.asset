@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Standalone Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: 473903961545347805}
+  m_Manager: {fileID: 473903961545347805}
   m_InitManagerOnStart: 1
 --- !u!114 &-4003135622605558246
 MonoBehaviour:
@@ -42,7 +42,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: iPhone Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: 1638778615920850468}
+  m_Manager: {fileID: 1638778615920850468}
   m_InitManagerOnStart: 1
 --- !u!114 &-195088212417083470
 MonoBehaviour:
@@ -56,7 +56,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: WebGL Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: -4003135622605558246}
+  m_Manager: {fileID: -4003135622605558246}
   m_InitManagerOnStart: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -70,12 +70,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2dc886499c26824283350fa532d087d, type: 3}
   m_Name: XRGeneralSettings
   m_EditorClassIdentifier: 
-  Keys: 0100000007000000040000000d000000
-  Values:
-  - {fileID: -5987409483689574198}
-  - {fileID: 791069938404459606}
-  - {fileID: -1573262075608677147}
-  - {fileID: -195088212417083470}
+  Keys: 
+  Values: []
+  m_SettingsPerBuildTarget:
+  - buildTarget: 1
+    settings: {fileID: -5987409483689574198}
+  - buildTarget: 7
+    settings: {fileID: 791069938404459606}
+  - buildTarget: 4
+    settings: {fileID: -1573262075608677147}
+  - buildTarget: 13
+    settings: {fileID: -195088212417083470}
 --- !u!114 &473903961545347805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,7 +110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d236b7d11115f2143951f1e14045df39, type: 3}
   m_Name: Android Settings
   m_EditorClassIdentifier: 
-  m_LoaderManagerInstance: {fileID: 5711615809956229917}
+  m_Manager: {fileID: 5711615809956229917}
   m_InitManagerOnStart: 1
 --- !u!114 &1638778615920850468
 MonoBehaviour:

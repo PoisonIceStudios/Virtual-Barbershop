@@ -149,7 +149,7 @@ namespace ECE
               // each child mesh needs it's attach to object to be different.
               parameters.AttachTo = parameters.MeshFilters[parameters.CurrentMeshFilter].gameObject;
               // it's a temporary added component.
-              if (AddedInstanceIDs.Contains(parameters.AttachTo.GetInstanceID()))
+              if (AddedInstanceIDs.Contains(parameters.AttachTo.GetEntityId()))
               {
                 if (parameters.AttachTo.transform.parent != null)
                 {
@@ -287,7 +287,7 @@ namespace ECE
               MeshCollider mc = ecc.CreateConvexMeshCollider(_VHACDMeshes[i], attachTo, GetProperties());
               CreatedColliders.Add(mc);
               VHACDCreatedColliders.Add(mc);
-              AddedColliderIDs.Add(mc.GetInstanceID());
+              AddedColliderIDs.Add(mc.GetEntityId());
             }
             else if (parameters.ConvertTo == VHACD_CONVERSION.Boxes)
             {
@@ -295,7 +295,7 @@ namespace ECE
               p.AttachTo = attachTo;
               BoxCollider bc = ecc.CreateBoxCollider(_VHACDMeshes[i].vertices.ToList(), p, true);
               CreatedColliders.Add(bc);
-              AddedColliderIDs.Add(bc.GetInstanceID());
+              AddedColliderIDs.Add(bc.GetEntityId());
             }
             else if (parameters.ConvertTo == VHACD_CONVERSION.Spheres)
             {
@@ -303,7 +303,7 @@ namespace ECE
               p.AttachTo = attachTo;
               SphereCollider sc = ecc.CreateSphereCollider_MinMax(_VHACDMeshes[i].vertices.ToList(), p, true);
               CreatedColliders.Add(sc);
-              AddedColliderIDs.Add(sc.GetInstanceID());
+              AddedColliderIDs.Add(sc.GetEntityId());
             }
             else if (parameters.ConvertTo == VHACD_CONVERSION.Capsules)
             {
@@ -311,7 +311,7 @@ namespace ECE
               p.AttachTo = attachTo;
               CapsuleCollider cc = ecc.CreateCapsuleCollider_MinMax(_VHACDMeshes[i].vertices.ToList(), p, CAPSULE_COLLIDER_METHOD.MinMax, true);
               CreatedColliders.Add(cc);
-              AddedColliderIDs.Add(cc.GetInstanceID());
+              AddedColliderIDs.Add(cc.GetEntityId());
             }
           }
           return true;
@@ -612,17 +612,17 @@ namespace ECE
 #endif // end VHACD section
     #endregion
     [SerializeField]
-    private List<int> _AddedColliderIDs;
+    private List<EntityId> _AddedColliderIDs;
     /// <summary>
-    /// List of added colliders through GetInstanceID()
+    /// List of added colliders through GetEntityId()
     /// </summary>
-    public List<int> AddedColliderIDs
+    public List<EntityId> AddedColliderIDs
     {
       get
       {
         if (_AddedColliderIDs == null)
         {
-          _AddedColliderIDs = new List<int>();
+          _AddedColliderIDs = new List<EntityId>();
         }
         return _AddedColliderIDs;
       }
@@ -630,7 +630,7 @@ namespace ECE
     }
 
     [SerializeField]
-    private List<int> _AddedInstanceIDs;
+    private List<EntityId> _AddedInstanceIDs;
     /// <summary>
     /// List of all object's instance IDs that should be destroyed on cleanup. These are things like
     /// MeshCollider used for vertex selection.
@@ -638,13 +638,13 @@ namespace ECE
     /// Compute shader component.
     /// Gizmo drawing component.
     /// </summary>
-    public List<int> AddedInstanceIDs
+    public List<EntityId> AddedInstanceIDs
     {
       get
       {
         if (_AddedInstanceIDs == null)
         {
-          _AddedInstanceIDs = new List<int>();
+          _AddedInstanceIDs = new List<EntityId>();
         }
         return _AddedInstanceIDs;
       }
@@ -927,12 +927,12 @@ namespace ECE
       if (value == RENDER_POINT_TYPE.GIZMOS && Gizmos == null && SelectedGameObject != null)
       {
         Gizmos = Undo.AddComponent<EasyColliderGizmos>(SelectedGameObject);
-        AddedInstanceIDs.Add(Gizmos.GetInstanceID());
+        AddedInstanceIDs.Add(Gizmos.GetEntityId());
       }
       if (value == RENDER_POINT_TYPE.SHADER && Compute == null && SelectedGameObject != null)
       {
         Compute = Undo.AddComponent<EasyColliderCompute>(SelectedGameObject);
-        AddedInstanceIDs.Add(Compute.GetInstanceID());
+        AddedInstanceIDs.Add(Compute.GetEntityId());
       }
     }
 
@@ -1211,10 +1211,10 @@ namespace ECE
     /// <param name="intoPlayMode">Is the editor going into play mode?</param>
     public void CleanUpObject(GameObject go, bool intoPlayMode)
     {
-      foreach (int id in AddedInstanceIDs)
+      foreach (EntityId id in AddedInstanceIDs)
       {
 #pragma warning disable CS0618
-        Object o = EditorUtility.InstanceIDToObject(id);
+        Object o = EditorUtility.EntityIdToObject(id);
 #pragma warning restore CS0618
         if (o != null)
         {
@@ -1279,7 +1279,7 @@ namespace ECE
         Collider[] cols = go.GetComponentsInChildren<Collider>();
         foreach (Collider col in cols)
         {
-          if (AddedColliderIDs.Contains(col.GetInstanceID()))
+          if (AddedColliderIDs.Contains(col.GetEntityId()))
           {
             col.enabled = true;
           }
@@ -1294,7 +1294,7 @@ namespace ECE
     /// </summary>
     void ClearListsForNewObject()
     {
-      AddedInstanceIDs = new List<int>();
+      AddedInstanceIDs = new List<EntityId>();
       CreatedColliders = new List<Collider>();
       LastSelectedVertices = new List<EasyColliderVertex>();
       MeshFilters = new List<MeshFilter>();
@@ -1471,7 +1471,7 @@ namespace ECE
     {
       // keep track fo the collider that was created.
       CreatedColliders.Add(col);
-      AddedColliderIDs.Add(col.GetInstanceID());
+      AddedColliderIDs.Add(col.GetEntityId());
     }
 
     /// <summary>
@@ -1643,7 +1643,7 @@ namespace ECE
       Collider[] colliders = GetAllColliders();
       for (int i = 0; i < colliders.Length; i++)
       {
-        if (AddedInstanceIDs.Contains(colliders[i].GetInstanceID()))
+        if (AddedInstanceIDs.Contains(colliders[i].GetEntityId()))
         {
           colliders[i] = null;
         }
@@ -1890,7 +1890,7 @@ namespace ECE
       {
         // we don't want to allow selecting mesh colliders that we've added for vertex selection.
         // they wouldn't be actually removed, but it makes selecting colliders more difficult if people can.
-        if (AddedInstanceIDs.Contains(collider.GetInstanceID())) return false;
+        if (AddedInstanceIDs.Contains(collider.GetEntityId())) return false;
         return true;
       }
       return false;
@@ -1970,7 +1970,7 @@ namespace ECE
       foreach (Collider col in SelectedColliders)
       {
         // skip if null, or it's a collider we've added for functionality.
-        if (col == null || AddedInstanceIDs.Contains(col.GetInstanceID())) continue;
+        if (col == null || AddedInstanceIDs.Contains(col.GetEntityId())) continue;
         CreatedColliders.Remove(col);
         if (col.transform.childCount == 0 && ((col.gameObject.name.Contains("Rotated") && col.gameObject.name.Contains("Collider")) || col.gameObject.name.Contains("VHACDCollider") || col.gameObject.name.Contains("EasyColliderHolder")))
         { // is a rotated collider, or a vhacd collider.
@@ -2181,7 +2181,7 @@ namespace ECE
       HashSet<Collider> set = new HashSet<Collider>();
       set.UnionWith(GetAllColliders());
       set.ExceptWith(SelectedColliders);
-      set.RemoveWhere(x => x.enabled == false || AddedInstanceIDs.Contains(x.GetInstanceID()));
+      set.RemoveWhere(x => x.enabled == false || AddedInstanceIDs.Contains(x.GetEntityId()));
       SelectedColliders = set.ToList();
     }
 
@@ -2199,12 +2199,12 @@ namespace ECE
       if (RenderPointType == RENDER_POINT_TYPE.GIZMOS)
       {
         Gizmos = Undo.AddComponent<EasyColliderGizmos>(obj);
-        AddedInstanceIDs.Add(Gizmos.GetInstanceID());
+        AddedInstanceIDs.Add(Gizmos.GetEntityId());
       }
       else if (RenderPointType == RENDER_POINT_TYPE.SHADER)
       {
         Compute = Undo.AddComponent<EasyColliderCompute>(obj);
-        AddedInstanceIDs.Add(Compute.GetInstanceID());
+        AddedInstanceIDs.Add(Compute.GetEntityId());
       }
     }
 
@@ -2443,7 +2443,7 @@ namespace ECE
             continue;
           } // don't add a mesh collider if it exists and is the correct mesh.
           MeshCollider collider = Undo.AddComponent<MeshCollider>(filter.gameObject);
-          AddedInstanceIDs.Add(collider.GetInstanceID());
+          AddedInstanceIDs.Add(collider.GetEntityId());
           RaycastableColliders.Add(collider);
         }
       }
@@ -2464,10 +2464,10 @@ namespace ECE
       if (!childrenEnabled)
       {
         // Renable child components that were changed.
-        foreach (int id in AddedInstanceIDs)
+        foreach (EntityId id in AddedInstanceIDs)
         {
 #pragma warning disable CS0618
-          Object o = EditorUtility.InstanceIDToObject(id);
+          Object o = EditorUtility.EntityIdToObject(id);
 #pragma warning restore CS0618
           if (o != null)
           {
@@ -2526,19 +2526,19 @@ namespace ECE
           filterHolder.transform.parent = smr.transform;
           filterHolder.transform.localPosition = Vector3.zero;
           filterHolder.transform.localRotation = Quaternion.identity;
-          AddedInstanceIDs.Add(filterHolder.GetInstanceID());
+          AddedInstanceIDs.Add(filterHolder.GetEntityId());
           Undo.RegisterCreatedObjectUndo(filterHolder, "Create MeshFilter");
           filter = Undo.AddComponent<MeshFilter>(filterHolder);
         }
         else
         {
           filter = Undo.AddComponent<MeshFilter>(smr.gameObject);
-          AddedInstanceIDs.Add(filter.GetInstanceID());
+          AddedInstanceIDs.Add(filter.GetEntityId());
         }
       }
       if (filter != null)
       {
-        AddedInstanceIDs.Add(filter.GetInstanceID());
+        AddedInstanceIDs.Add(filter.GetEntityId());
         // Create a new mesh, so we prevent null refs by setting either the collider or filter's shared mesh.
         Mesh mesh = new Mesh();
         // Bake the skinned mesh to the mesh, otherwise you can have offset colliders/filters which aren't correctly located.
@@ -2548,7 +2548,7 @@ namespace ECE
         filter.sharedMesh = mesh;
 
         // filter.sharedMesh = smr.sharedMesh;
-        // AddedComponentIDs.Add(filter.GetInstanceID());
+        // AddedComponentIDs.Add(filter.GetEntityId());
         // reset scale to what it was
       }
       return filter;
@@ -2595,10 +2595,10 @@ namespace ECE
     public void VerifyMeshFiltersOnUndoRedo()
     {
       // fixes bug on lost mesh filter with skinned mesh renderer
-      foreach (int id in AddedInstanceIDs)
+      foreach (EntityId id in AddedInstanceIDs)
       {
 #pragma warning disable CS0618
-        Object o = EditorUtility.InstanceIDToObject(id);
+        Object o = EditorUtility.EntityIdToObject(id);
 #pragma warning restore CS0618
         if (o == null) { continue; }
         else

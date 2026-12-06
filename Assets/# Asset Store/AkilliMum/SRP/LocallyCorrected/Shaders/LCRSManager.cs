@@ -87,8 +87,8 @@ namespace AkilliMum.SRP.LCRS
 
             //have to check both renderer and material, because ren may have multiple materials (bug resolved in 1.01)
             var item = _items.FirstOrDefault(a =>
-                a.Renderer.GetInstanceID() == ren.GetInstanceID() &&
-                a.Material.GetInstanceID() == mat.GetInstanceID());
+                a.Renderer.GetEntityId() == ren.GetEntityId() &&
+                a.Material.GetEntityId() == mat.GetEntityId());
             if (item == null)
             {
                 item = new LCRSItem

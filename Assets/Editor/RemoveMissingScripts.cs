@@ -270,7 +270,7 @@ namespace VirtualBarbershop.Editor
                     SerializedProperty compRef = compArray.GetArrayElementAtIndex(i)
                         .FindPropertyRelative("component");
                     if (compRef != null && compRef.objectReferenceValue == null &&
-                        compRef.objectReferenceInstanceIDValue != 0)
+                        compRef.objectReferenceEntityIdValue != default)
                     {
                         Debug.LogWarning($"[MissingScript] Tipo: TYPE-MISSING (GUID presente)  |  GameObject: '{go.name}'  |  Contesto: '{context}'", go);
                         found++;

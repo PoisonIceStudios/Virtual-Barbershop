@@ -26,6 +26,8 @@ Le seguenti versioni sono state scelte perché compatibili con Unity `6000.6` e 
 | `com.unity.recorder` | `5.1.7` | `5.1.8` |
 | `com.unity.xr.interaction.toolkit` | `3.6.1` | `3.7.0` |
 | `com.unity.xr.openxr` | `1.18.0` | `1.19.0` |
+| `com.unity.xr.hands` | `1.9.0` | `1.10.0` | Risolve inoltre la compatibilità con XRI `3.7.0`; dopo il riavvio il modulo Android viene caricato correttamente. |
+| `com.unity.visualscripting` | Non installato | `1.9.13` | Richiesto dagli helper di URP Mirror `5.13`. |
 | Easy Save | `3.5.4` | `3.5.27` | Aggiornamento da Asset Store con mantenimento del formato di serializzazione e delle impostazioni locali. |
 | URP Mirror Shaders / AR-VR Ready | Versione locale precedente | `5.13` | Merge delle correzioni Unity 6.6 e delle impostazioni di importazione. |
 | Easy Collider Editor | Versione locale precedente | `6.20.3` | Merge delle liste `EntityId` e delle API Editor aggiornate. |
@@ -94,6 +96,9 @@ File: `Assets/# Asset Store/BNG Framework/Scripts/Components/VelocityTracker.cs`
 - Easy Save: `Light.cookieSize` -> `cookieSize2D` (lettura/scrittura mantenendo il formato scalare precedente); `RenderTexture.globalMipmapLimit` -> `QualitySettings.globalTextureMipmapLimit`; scripting defines tramite `NamedBuildTarget`.
 - `GraphicsSettings.renderPipelineAsset` -> `GraphicsSettings.defaultRenderPipeline`.
 - Rimosso `FlareLayer` dalle camere speculari AkilliMum: il progetto usa URP e il componente Built-in è deprecato.
+- `UniversalRenderPipeline.RenderSingleCamera` -> `RenderPipeline.SubmitRenderRequest` con `UniversalRenderPipeline.SingleCameraRequest`.
+- `AppDomain.CurrentDomain.GetAssemblies()` -> `UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()`.
+- Rimossi `OvrAvatarSettings.asset` e `ONSPSettings.asset`: configurazioni Oculus legacy con classi inesistenti e nessun riferimento nel progetto.
 - Gli aggiornamenti automatici Unity alle API fisiche (`linearVelocity`, damping e simili) sono stati mantenuti.
 
 ## Stato preesistente conservato
@@ -116,7 +121,9 @@ La branch parte dal commit `f57ccc5`, che contiene la migrazione Android/Unity g
 - Play Mode eseguito senza errori su `Intro`, `Menu`, `Loading`, `BarberShopCarrerMode` e `BarberShopTutorial`.
 - Test temporanei superati per snap/release, conservazione della scala, remote grab/raycast, ritorno handle e `VelocityTracker`.
 - Nessun visore risulta connesso tramite `metavr device list`: tracking, input e comportamento su Quest fisico non sono verificati in questa sede.
-- Gli esiti delle build Android finali e la verifica dei warning dopo gli ultimi aggiornamenti UPM vanno registrati qui al termine del lavoro.
+- Prima build Android (`Builds/VirtualBarbershop-Unity6.apk`) completata con esito `Succeeded` e APK prodotto; il report iniziale includeva anche errori residui di importazione/compilazione che sono stati corretti prima della build finale.
+- Le modifiche finali sono state ricompilate senza errori e senza warning `CS0618`. Restano avvisi dell’analizzatore di serializzazione e di importazione asset che non comportano sostituzioni di API obsolete.
+- Esito della build Android finale e della verifica complessiva dei pacchetti aggiornati: da registrare al termine.
 
 ## Procedura per il prossimo aggiornamento
 

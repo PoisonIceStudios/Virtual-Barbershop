@@ -218,6 +218,10 @@ public class UIMenu : MonoBehaviour
 
     IEnumerator LoadingSceneAsync(string Scene)
     {
+        if (string.IsNullOrEmpty(Scene)) {
+            Scene = "Menu";
+        }
+
         yield return new WaitForSeconds(1.0f);
         AsyncOperation async = SceneManager.LoadSceneAsync(Scene);
 

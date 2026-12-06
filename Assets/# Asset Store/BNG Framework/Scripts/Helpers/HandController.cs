@@ -252,10 +252,16 @@ namespace BNG {
                 // Auto Poser - Once
                 else if (grabber.HeldGrabbable.handPoseType == HandPoseType.AutoPoseOnce) {
                     EnableAutoPoser(false);
+                    if (autoPoser == null) {
+                        EnableHandAnimator();
+                    }
                 }
                 // Auto Poser - Continuous
                 else if (grabber.HeldGrabbable.handPoseType == HandPoseType.AutoPoseContinuous) {
                     EnableAutoPoser(true);
+                    if (autoPoser == null) {
+                        EnableHandAnimator();
+                    }
                 }
                 // Hand Poser
                 else if (grabber.HeldGrabbable.handPoseType == HandPoseType.HandPose) {
@@ -291,7 +297,7 @@ namespace BNG {
                         }
                     }
                     else {
-                        // Debug.Log("No Selected Hand Pose was found.");
+                        EnableHandAnimator();
                     }
                 }
             }
@@ -468,7 +474,14 @@ namespace BNG {
         /// </summary>
         /// <returns></returns>
         public virtual bool IsAnimatorGrabbable() {
-            return HandAnimator != null && grabber != null && grabber.HeldGrabbable != null && grabber.HeldGrabbable.handPoseType == HandPoseType.AnimatorID;
+            if (HandAnimator == null || grabber == null || grabber.HeldGrabbable == null) {
+                return false;
+            }
+
+            var poseType = grabber.HeldGrabbable.handPoseType;
+            return poseType == HandPoseType.AnimatorID
+                || (poseType == HandPoseType.HandPose && grabber.HeldGrabbable.SelectedHandPose == null && handPoser == null)
+                || ((poseType == HandPoseType.AutoPoseOnce || poseType == HandPoseType.AutoPoseContinuous) && autoPoser == null);
         }
 
         public virtual void UpdateHandPoser() {
@@ -708,11 +721,13 @@ namespace BNG {
                 UpdateCurrentHandPose();
             }
             else if(grabbed.handPoseType == HandPoseType.HandPose && grabbed.SelectedHandPose == null) {
-                // Debug.Log("No HandPose selected for object '" + grabbed.transform.name + "'. Falling back to default hand pose.");
-
-                // Fall back to the closed pose if no selected hand pose was found
-                grabbed.SelectedHandPose = GetDefaultClosedPose();
-                UpdateCurrentHandPose();
+                if (handPoser != null) {
+                    grabbed.SelectedHandPose = GetDefaultClosedPose();
+                    UpdateCurrentHandPose();
+                }
+                else {
+                    EnableHandAnimator();
+                }
             }
         }
 

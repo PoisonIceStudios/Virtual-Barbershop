@@ -69,7 +69,7 @@ Shader "Custom/ColumnGlow"
 				o.normal = normalize(mul(UNITY_MATRIX_IT_MV,v.normal).xyz);
 				o.origPosition = v.vertex;
 				o.eyeDir = -normalize(mul(UNITY_MATRIX_MV, v.vertex).xyz);
-				o.uv = v.uv;
+				//o.uv = TRANSFORM_TEX(v.uv, _MainTex);
 				return o;
 			}
 

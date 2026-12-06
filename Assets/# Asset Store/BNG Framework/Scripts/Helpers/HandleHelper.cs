@@ -16,6 +16,7 @@ namespace BNG {
         /// </summary>
         public Transform HandleTransform;
         public float ReturnVelocity = 10f;
+        public float ReturnMinDistance = 0.1f;
 
         Grabbable thisGrab;
         Rigidbody rb;
@@ -36,32 +37,32 @@ namespace BNG {
 
         Vector3 lastAngularVelocity;
 
-        void Update() {
+        void FixedUpdate() {
 
             if(!thisGrab.BeingHeld) {
                 if(!didRelease) {
-
-                    //col.enabled = false;
                     transform.localRotation = Quaternion.identity;
-                   // rb.velocity = Vector3.zero;
-                   // rb.angularVelocity = Vector3.zero;
+                    transform.localScale = Vector3.one;
 
-             //       transform.position = Vector3.Lerp(transform.position, HandleTransform.position, Time.deltaTime * ReturnVelocity);
-
-                    if (transform.localPosition != Vector3.zero)
-                    {
-                        transform.localPosition = Vector3.Lerp(transform.localPosition, Vector3.zero, Time.deltaTime * ReturnVelocity);
-                    } else
-                    {
-                        didRelease = true;
+                    if (ParentRigid && !ParentRigid.isKinematic) {
+                        ParentRigid.angularVelocity = lastAngularVelocity * 20;
                     }
 
-
+                    if (transform.localPosition != Vector3.zero) {
+                        float dist = Vector3.Distance(transform.localPosition, Vector3.zero);
+                        transform.localPosition = dist >= ReturnMinDistance
+                            ? Vector3.Lerp(transform.localPosition, Vector3.zero, Time.fixedDeltaTime * ReturnVelocity)
+                            : Vector3.zero;
+                    }
+                    else {
+                        col.enabled = true;
+                        StartCoroutine(doRelease());
+                        didRelease = true;
+                    }
                 }
             }
             else {
-
-                // Object is being held, need to fire release
+                col.enabled = false;
                 didRelease = false;
 
                 // Check Break Distance since we are always holding the helper
@@ -69,6 +70,7 @@ namespace BNG {
                     thisGrab.DropItem(false, false);
                 }
 
+                lastAngularVelocity = rb.angularVelocity * -1;
             }
         }
 
@@ -77,7 +79,17 @@ namespace BNG {
             Physics.IgnoreCollision(col, collision.collider, true);
         }
 
+        IEnumerator doRelease() {
 
+            //for(int x = 0; x < 120; x++) {
+            //    ParentRigid.angularVelocity = new Vector3(10, 1000f, 50);
+            //    yield return new WaitForFixedUpdate();
+            //}
+
+            yield return new WaitForSeconds(1f);
+
+            col.enabled = true;
+        }
     }
 }
 

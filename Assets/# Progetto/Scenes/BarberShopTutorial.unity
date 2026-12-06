@@ -93,10 +93,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: b9850a1eb53891f48b7017dfb74b0d31,
-    type: 2}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: 61609897367566f49af50148671601ba,
-    type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: b9850a1eb53891f48b7017dfb74b0d31, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 61609897367566f49af50148671601ba, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -1133,10 +1131,7 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    These Hairdressing Barber Scissors are Professionally made
-    with highest grade stainless steel and are being sold at fraction of price as
-    a direct manufacturer of these scissors. comes with razor edge sharpness and
-    ready to use for day to day use in salon and barber shops.
+    These Hairdressing Barber Scissors are Professionally made with highest grade stainless steel and are being sold at fraction of price as a direct manufacturer of these scissors. comes with razor edge sharpness and ready to use for day to day use in salon and barber shops.
 
 '
 --- !u!222 &14515855
@@ -2517,10 +2512,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nTemporary hair color will add a wild color to your look without
-    the long-time commitment\r. Super concentrated color will not damage hair\r.
-    Sprays in fast, washes out easily\r. Can be used for all-over hair color or to
-    create accent streaks\r. Super fine mist spray"
+  m_Text: "Feature:\r\nTemporary hair color will add a wild color to your look without the long-time commitment\r. Super concentrated color will not damage hair\r. Sprays in fast, washes out easily\r. Can be used for all-over hair color or to create accent streaks\r. Super fine mist spray"
 --- !u!222 &56046897
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4733,6 +4725,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -4740,6 +4739,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &135150023
 GameObject:
   m_ObjectHideFlags: 0
@@ -5241,8 +5242,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -5541,6 +5541,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -5548,6 +5555,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &151369565
 GameObject:
   m_ObjectHideFlags: 0
@@ -5725,6 +5734,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -5762,6 +5772,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -5773,7 +5784,6 @@ MonoBehaviour:
   - {fileID: 466316390}
   - {fileID: 809879326}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &156829454
@@ -6772,10 +6782,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nTemporary hair color will add a wild color to your look without
-    the long-time commitment\r. Super concentrated color will not damage hair\r.
-    Sprays in fast, washes out easily\r. Can be used for all-over hair color or to
-    create accent streaks\r. Super fine mist spray"
+  m_Text: "Feature:\r\nTemporary hair color will add a wild color to your look without the long-time commitment\r. Super concentrated color will not damage hair\r. Sprays in fast, washes out easily\r. Can be used for all-over hair color or to create accent streaks\r. Super fine mist spray"
 --- !u!222 &182494501
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6824,7 +6831,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 183824501}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 3
   m_Color: {r: 0.3803922, g: 0.5372549, b: 0.6784314, a: 1}
   m_Intensity: 15
@@ -6876,7 +6883,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -7254,6 +7261,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -7489,6 +7497,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -7526,6 +7535,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -7537,7 +7547,6 @@ MonoBehaviour:
   - {fileID: 151239636}
   - {fileID: 586185497}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &200730012
@@ -7660,14 +7669,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &200943541
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8591,6 +8597,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -8598,6 +8611,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &220320758
 GameObject:
   m_ObjectHideFlags: 0
@@ -10518,6 +10533,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -10525,6 +10547,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &278717801
 GameObject:
   m_ObjectHideFlags: 0
@@ -12152,6 +12176,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 10
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1.5
@@ -12189,6 +12214,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -12198,7 +12224,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &323636885
@@ -12214,8 +12239,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &323636886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12229,13 +12262,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 0}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Cappello
   ExcludeTransformNames: []
@@ -13488,6 +13525,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -13525,6 +13563,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -13534,7 +13573,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &382447481
@@ -13770,6 +13808,13 @@ MonoBehaviour:
   HandPose: 2
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -13777,6 +13822,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &385449246
 GameObject:
   m_ObjectHideFlags: 0
@@ -15738,6 +15785,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -15775,6 +15823,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -15786,7 +15835,6 @@ MonoBehaviour:
   - {fileID: 1615578300}
   - {fileID: 1399818636}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &444866561
@@ -16083,8 +16131,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -16320,6 +16367,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -16786,6 +16834,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -16793,6 +16848,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &473472631
 GameObject:
   m_ObjectHideFlags: 0
@@ -17546,14 +17603,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &489676846
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18125,6 +18179,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -18425,6 +18480,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -18462,6 +18518,7 @@ MonoBehaviour:
   MoveVelocityForce: 300
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -18473,7 +18530,6 @@ MonoBehaviour:
   - {fileID: 1498015315}
   - {fileID: 1503150791}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &507844778
@@ -19611,6 +19667,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -19618,6 +19681,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &534176200
 GameObject:
   m_ObjectHideFlags: 0
@@ -19985,6 +20050,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -19992,6 +20064,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &543526205
 GameObject:
   m_ObjectHideFlags: 0
@@ -20425,8 +20499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e714aaf063e67a441a2aaaabe3a2042d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PrefabScatola: {fileID: 3739280892546905546, guid: 7adcf89dfd606e94facceac885c7662e,
-    type: 3}
+  PrefabScatola: {fileID: 3739280892546905546, guid: 7adcf89dfd606e94facceac885c7662e, type: 3}
   SuonoNonAcquistabile: {fileID: 612940981}
   TempoDiSpedizioneMinMax: {x: 0, y: 0}
   AnimazioneCorriere: {fileID: 509453158}
@@ -20464,7 +20537,7 @@ MonoBehaviour:
   - {fileID: 1418566191590354697, guid: 829c6f1124294c142a0448d37faa85a9, type: 3}
   - {fileID: 3909505907936449482, guid: 74908e79d1d95274badc151e83a5c808, type: 3}
   - {fileID: 4523000011067277453, guid: 75624300abaed5d4388aa060fc24076c, type: 3}
-  PrezziSingoliAllBay: 320000002800000028000000280000005000000078000000500000001400000028000000280000003c0000003c000000500000003c000000640000003c0000001e0000008c00000014000000
+  PrezziSingoliAllBay: 320000002800000028000000280000005000000078000000500000001400000028000000280000003c0000003c000000500000003c000000640000003c0000001e0000008c00000014000000i
   Pulsanti:
   - {fileID: 1708229599}
   - {fileID: 1093404889}
@@ -20507,7 +20580,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5359629389648f4a9bf420f9fe2ccd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inputAxis: 03000000
+  inputAxis: 03000000i
   InGameMenuScript: {fileID: 558749987}
   posizioneXFinale: 0
   posizioneZFinale: 0
@@ -20947,14 +21020,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &569044671
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21031,8 +21101,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -21436,6 +21505,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -21443,6 +21519,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &586656957
 GameObject:
   m_ObjectHideFlags: 0
@@ -21756,6 +21834,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -21763,6 +21848,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &593768539
 GameObject:
   m_ObjectHideFlags: 0
@@ -22092,14 +22179,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &599607833
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22847,6 +22931,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -22884,6 +22969,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -22893,7 +22979,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!23 &615175097
@@ -24087,6 +24172,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -24124,6 +24210,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -24133,7 +24220,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!23 &644835145
@@ -25649,6 +25735,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -25686,6 +25773,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -25697,7 +25785,6 @@ MonoBehaviour:
   - {fileID: 2109136248}
   - {fileID: 2132865481}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &675813392
@@ -28023,6 +28110,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -28521,6 +28609,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -28558,6 +28647,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -28567,7 +28657,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!23 &735802252
@@ -28792,6 +28881,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 10
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1.5
@@ -28829,6 +28919,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -28838,7 +28929,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &742906182
@@ -28854,8 +28944,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &742906183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28869,13 +28967,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 0}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Cappello
   ExcludeTransformNames: []
@@ -30156,14 +30258,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &781569818
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -30380,11 +30479,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nHigh Quality. Professional Straight Razor.\r Foldable and
-    mini size, suitable for carrying or travel use.\r Sharp stainless steel blade,
-    easy and quick to shave beards. \rIdeal for barber shops & hair salons use or
-    personal use.\r Hollow design is conducive to dry razor after use and inhibit
-    bacterial growth."
+  m_Text: "Feature:\r\nHigh Quality. Professional Straight Razor.\r Foldable and mini size, suitable for carrying or travel use.\r Sharp stainless steel blade, easy and quick to shave beards. \rIdeal for barber shops & hair salons use or personal use.\r Hollow design is conducive to dry razor after use and inhibit bacterial growth."
 --- !u!222 &790875447
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -31010,6 +31105,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -31017,6 +31119,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &810171629
 GameObject:
   m_ObjectHideFlags: 0
@@ -31483,6 +31587,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -31520,6 +31625,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -31531,7 +31637,6 @@ MonoBehaviour:
   - {fileID: 1383062914}
   - {fileID: 1142885997}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &828734387
@@ -31832,6 +31937,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 10
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1.5
@@ -31869,6 +31975,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -31878,7 +31985,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &836640042
@@ -31894,8 +32000,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &836640043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31909,13 +32023,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 0}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Cappello
   ExcludeTransformNames: []
@@ -32712,7 +32830,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 855220688}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.1
@@ -32764,7 +32882,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -32871,6 +32989,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -32878,6 +33003,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &863601690
 GameObject:
   m_ObjectHideFlags: 0
@@ -33676,6 +33803,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -33915,6 +34043,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -33922,6 +34057,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &887790806
 GameObject:
   m_ObjectHideFlags: 0
@@ -34323,8 +34460,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -34979,7 +35115,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -35204,35 +35340,23 @@ MonoBehaviour:
   - {fileID: 8300000, guid: dc8cf4bcb1cfad04dbf5541fd69b153b, type: 3}
   - {fileID: 8300000, guid: 1e1ca856ab8754f439c726982e7a713c, type: 3}
   SottotitoliTesti:
-  - "Hey there, welcome to virtual barbershop\u2019s tutorial! Here you\u2019ll learn
-    all the basics to start your business."
-  - Your work day is about to start, so make the most out of this time to get ready
-    for the day, to make purchases or to improve the furnishing.
+  - "Hey there, welcome to virtual barbershop\u2019s tutorial! Here you\u2019ll learn all the basics to start your business."
+  - Your work day is about to start, so make the most out of this time to get ready for the day, to make purchases or to improve the furnishing.
   - If you want to skip prep time just ring the highlighted bell on the counter.
   - Your first client is here!
-  - Try to create the same haircut as the one portrayed in the highlighted photo.
-    If the icons below the photograph are on, it means additional products need to
-    be used.
-  - The timer above the bell will show you how much time is left. As soon as the
-    time runs out, it will be kept count of all progress made up until then.
-  - "Keep in mind though, that with a wrong haircut you don\u2019t just risk not
-    getting paid, you risk losing your reputation!"
-  - Let's start, open the drawer, grab the electric shaver and press the "Trigger"
-    button to turn it on or off.
+  - Try to create the same haircut as the one portrayed in the highlighted photo. If the icons below the photograph are on, it means additional products need to be used.
+  - The timer above the bell will show you how much time is left. As soon as the time runs out, it will be kept count of all progress made up until then.
+  - "Keep in mind though, that with a wrong haircut you don\u2019t just risk not getting paid, you risk losing your reputation!"
+  - Let's start, open the drawer, grab the electric shaver and press the "Trigger" button to turn it on or off.
   - You finished your first haircut.
   - Remember that a fine shop stands out also thanks to its decor.
-  - "Behind the counter you\u2019ll find a computer, you can navigate the desktop
-    by grabbing the mouse."
-  - "Press \u201CA\u201D on your controller to click on the store icon, then buy
-    an ornament and wait for the courier to arrive."
-  - Your order is here! Take the purchased item out of the box and place it in a
-    pretty visible point of the room.
+  - "Behind the counter you\u2019ll find a computer, you can navigate the desktop by grabbing the mouse."
+  - "Press \u201CA\u201D on your controller to click on the store icon, then buy an ornament and wait for the courier to arrive."
+  - Your order is here! Take the purchased item out of the box and place it in a pretty visible point of the room.
   - Good job!
-  - If you want, you can throw away items you no longer have use for. Just grab them
-    and release them in the trash can.
+  - If you want, you can throw away items you no longer have use for. Just grab them and release them in the trash can.
   - Try throwing away the highlighted object for example.
-  - "Well done! Keep in mind that you must get 5 stars out of all the rating categories
-    in order to achieve the \u201CBarber of the Year\u201D prize."
+  - "Well done! Keep in mind that you must get 5 stars out of all the rating categories in order to achieve the \u201CBarber of the Year\u201D prize."
   - "You can check the shop\u2019s status on the computer through the Advisor app."
   - Well, tutorial is done! But you can come back here whenever you want.
   - See you soon!
@@ -36143,14 +36267,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &932429569
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -37435,6 +37556,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -37442,6 +37570,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &977514679
 GameObject:
   m_ObjectHideFlags: 0
@@ -37824,14 +37954,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &994134935
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -38810,9 +38937,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nThe stylist\u2019s tool of choice, this ultra-fine, ultra-dry
-    mist can be layered, styled, and reworked to perfection. Spray over finished
-    looks for light, brushable hold with a touchable, satin finish.\n"
+  m_Text: "Feature:\r\nThe stylist\u2019s tool of choice, this ultra-fine, ultra-dry mist can be layered, styled, and reworked to perfection. Spray over finished looks for light, brushable hold with a touchable, satin finish.\n"
 --- !u!222 &1017097456
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -39235,14 +39360,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1028953242
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -39579,8 +39701,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -40470,8 +40591,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -41247,8 +41367,7 @@ ReflectionProbe:
   m_RenderDynamicObjects: 0
   m_UseOcclusionCulling: 1
   m_Importance: 2
-  m_CustomBakedTexture: {fileID: 8900000, guid: 5ddfc83a99fcd0a4aa817c7f3c1d82dd,
-    type: 3}
+  m_CustomBakedTexture: {fileID: 8900000, guid: 5ddfc83a99fcd0a4aa817c7f3c1d82dd, type: 3}
 --- !u!4 &1073185881
 Transform:
   m_ObjectHideFlags: 0
@@ -42425,7 +42544,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -42832,14 +42951,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1108202681
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -43056,6 +43172,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -43063,6 +43186,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1112999697
 GameObject:
   m_ObjectHideFlags: 0
@@ -43862,6 +43987,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 10
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1.5
@@ -43899,6 +44025,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -43908,7 +44035,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &1126078453
@@ -43924,8 +44050,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &1126078454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43939,13 +44073,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 0}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Cappello
   ExcludeTransformNames: []
@@ -44767,6 +44905,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -44774,6 +44919,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1144256288
 GameObject:
   m_ObjectHideFlags: 0
@@ -45381,6 +45528,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -45388,6 +45542,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1165254253
 GameObject:
   m_ObjectHideFlags: 0
@@ -45513,14 +45669,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1171104067
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -46506,6 +46659,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -46513,6 +46673,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1207892879
 GameObject:
   m_ObjectHideFlags: 0
@@ -47499,6 +47661,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -47506,6 +47675,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1228847390
 GameObject:
   m_ObjectHideFlags: 0
@@ -47631,6 +47802,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -47668,6 +47840,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -47677,7 +47850,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!23 &1228847396
@@ -48145,8 +48317,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -48477,7 +48648,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -49000,6 +49171,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -49037,6 +49209,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -49046,7 +49219,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!23 &1244870310
@@ -49298,7 +49470,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -50912,6 +51084,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -51782,6 +51955,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -51819,6 +51993,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -51828,7 +52003,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &1327266571
@@ -52727,6 +52901,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -52734,6 +52915,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1363558404
 GameObject:
   m_ObjectHideFlags: 0
@@ -53186,6 +53369,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -53193,6 +53383,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1371232792
 GameObject:
   m_ObjectHideFlags: 0
@@ -53631,6 +53823,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -53638,6 +53837,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1385346272
 GameObject:
   m_ObjectHideFlags: 0
@@ -54028,6 +54229,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -54035,6 +54243,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1401981935
 GameObject:
   m_ObjectHideFlags: 0
@@ -54487,6 +54697,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -54640,10 +54851,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nTemporary hair color will add a wild color to your look without
-    the long-time commitment\r. Super concentrated color will not damage hair\r.
-    Sprays in fast, washes out easily\r. Can be used for all-over hair color or to
-    create accent streaks\r. Super fine mist spray"
+  m_Text: "Feature:\r\nTemporary hair color will add a wild color to your look without the long-time commitment\r. Super concentrated color will not damage hair\r. Sprays in fast, washes out easily\r. Can be used for all-over hair color or to create accent streaks\r. Super fine mist spray"
 --- !u!222 &1416148162
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -54939,14 +55147,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1418054515
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -55632,6 +55837,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -55639,6 +55851,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1440597225
 GameObject:
   m_ObjectHideFlags: 0
@@ -55709,10 +55923,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nProvides comfortable shaving, softening, moisturizing and
-    nourishing the skin. Contains shea butter, cocoa butter and sandalwood oil. \rDue
-    to the fact that the ingredients include natural ingredients, the tool facilitates
-    the shaving process, softening stiff bristles."
+  m_Text: "Feature:\r\nProvides comfortable shaving, softening, moisturizing and nourishing the skin. Contains shea butter, cocoa butter and sandalwood oil. \rDue to the fact that the ingredients include natural ingredients, the tool facilitates the shaving process, softening stiff bristles."
 --- !u!222 &1440597228
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -56085,6 +56296,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -56092,6 +56310,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1453302541
 GameObject:
   m_ObjectHideFlags: 0
@@ -57054,6 +57274,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -57876,6 +58097,13 @@ MonoBehaviour:
   HandPose: 1
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -57883,6 +58111,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1500618804
 GameObject:
   m_ObjectHideFlags: 0
@@ -57978,6 +58208,13 @@ MonoBehaviour:
   HandPose: 1
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -57985,6 +58222,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1503496293
 GameObject:
   m_ObjectHideFlags: 0
@@ -58982,14 +59221,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1537020909
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -59466,6 +59702,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -59503,6 +59740,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -59512,7 +59750,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &1548236999
@@ -60254,14 +60491,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1577024280
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -60411,14 +60645,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1580014047
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -60576,6 +60807,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -61147,6 +61379,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -61184,6 +61417,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -61193,7 +61427,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &1588275771
@@ -61997,6 +62230,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -62004,6 +62244,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!4 &1615578300
 Transform:
   m_ObjectHideFlags: 0
@@ -63066,6 +63308,13 @@ MonoBehaviour:
   HandPose: 2
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -63073,6 +63322,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1641780422
 GameObject:
   m_ObjectHideFlags: 0
@@ -63337,6 +63588,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -65161,8 +65413,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -68105,14 +68356,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1735736963
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -68684,7 +68932,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1770673080}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 3
   m_Color: {r: 1, g: 0.9773409, b: 0.7882353, a: 1}
   m_Intensity: 1
@@ -68736,7 +68984,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -69650,6 +69898,13 @@ MonoBehaviour:
   HandPose: 1
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -69657,6 +69912,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1789729187
 GameObject:
   m_ObjectHideFlags: 0
@@ -69924,8 +70181,7 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    An easy to grow house plant and does not need to be watered.
-    What else do you want?'
+    An easy to grow house plant and does not need to be watered. What else do you want?'
 --- !u!222 &1793909677
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -70058,6 +70314,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -70095,6 +70352,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -70106,7 +70364,6 @@ MonoBehaviour:
   - {fileID: 591858084}
   - {fileID: 1162996998}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &1794476946
@@ -70957,6 +71214,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -70964,6 +71228,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1818079286
 GameObject:
   m_ObjectHideFlags: 0
@@ -71013,6 +71279,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -71020,6 +71293,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1825851262
 GameObject:
   m_ObjectHideFlags: 0
@@ -71442,6 +71717,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -71449,6 +71731,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1841228572
 GameObject:
   m_ObjectHideFlags: 0
@@ -72477,6 +72761,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -72484,6 +72775,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1872103128
 GameObject:
   m_ObjectHideFlags: 0
@@ -73147,6 +73440,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -73184,6 +73478,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 154.2062
+  LastRemoteGrabTime: 0
   LastDropTime: 156.33716
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -73193,7 +73488,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &1888060182
@@ -74133,6 +74427,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -75866,6 +76161,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -75873,6 +76175,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &1982225959
 GameObject:
   m_ObjectHideFlags: 0
@@ -76168,6 +76472,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -76205,6 +76510,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 200.21617
+  LastRemoteGrabTime: 0
   LastDropTime: 201.13638
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -76216,7 +76522,6 @@ MonoBehaviour:
   - {fileID: 128897273}
   - {fileID: 1817501883}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &1990271389
@@ -76619,14 +76924,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &1995068130
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -77681,8 +77983,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -78047,7 +78348,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2024759553}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.9604709, b: 0.8160377, a: 1}
   m_Intensity: 4
@@ -78099,7 +78400,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 1
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -78218,6 +78519,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -79689,14 +79991,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &2052261677
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -80420,6 +80719,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 1
@@ -80457,6 +80757,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 134.75311
+  LastRemoteGrabTime: 0
   LastDropTime: 136.74907
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -80470,7 +80771,6 @@ MonoBehaviour:
   - {fileID: 523583997}
   - {fileID: 1206959809}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &2075232192
@@ -81140,6 +81440,13 @@ MonoBehaviour:
   HandPose: 1
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -81147,6 +81454,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &2085448076
 GameObject:
   m_ObjectHideFlags: 0
@@ -81767,6 +82076,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 0
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -81774,6 +82090,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &2109568016
 GameObject:
   m_ObjectHideFlags: 0
@@ -81909,8 +82227,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -82943,10 +83260,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Feature:\r\nSpecially added plant essential oils can reduce hair density
-    and activity, and prevent hair from thickening and darkening.\r Replenish the
-    nutrients lost in the skin after depilation, avoid dry skin and keep skin smooth\r.
-    Maintain damaged skin to achieve healthy skin condition"
+  m_Text: "Feature:\r\nSpecially added plant essential oils can reduce hair density and activity, and prevent hair from thickening and darkening.\r Replenish the nutrients lost in the skin after depilation, avoid dry skin and keep skin smooth\r. Maintain damaged skin to achieve healthy skin condition"
 --- !u!222 &2121153650
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -83469,6 +83783,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 0
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 0}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -83476,6 +83797,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &2134136922
 GameObject:
   m_ObjectHideFlags: 0
@@ -83601,14 +83924,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &2135572776
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -83979,14 +84299,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    Portable and lightweight. Such design is easy and convenient
-    to carry and use.
+    Portable and lightweight. Such design is easy and convenient to carry and use.
 
-    Self-sharp blade can easily cut different kinds of hair
-    types without any pause.
+    Self-sharp blade can easily cut different kinds of hair types without any pause.
 
-    Superior motor. Equipped with powerful and durable
-    motors, extend the working life.'
+    Superior motor. Equipped with powerful and durable motors, extend the working life.'
 --- !u!222 &2139371226
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -84067,9 +84384,7 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Feature:
 
-    It works by encouraging hair follicles that have stopped
-    producing hair to begin making new hair. It is mainly used by adult men to treat
-    male pattern baldness.'
+    It works by encouraging hair follicles that have stopped producing hair to begin making new hair. It is mainly used by adult men to treat male pattern baldness.'
 --- !u!222 &2141533439
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -84163,6 +84478,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -84200,6 +84516,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -84211,7 +84528,6 @@ MonoBehaviour:
   - {fileID: 1452903849}
   - {fileID: 218900169}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &99875825870142249
@@ -84409,6 +84725,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -84446,6 +84763,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -84455,7 +84773,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!1 &231061662325757046
@@ -84758,8 +85075,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1141017577454592612 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 1410265852657462594, guid: 9d83c4d875461f942a3c5451745bcb13,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 1410265852657462594, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
   m_PrefabInstance: {fileID: 2375063984321166373}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1142368580120760105
@@ -84877,6 +85193,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -84914,6 +85231,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -84923,7 +85241,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &1171277602631563767
@@ -85187,6 +85504,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -85224,6 +85542,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -85233,7 +85552,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &1488098351144440923
@@ -85760,6 +86078,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -85797,6 +86116,7 @@ MonoBehaviour:
   MoveVelocityForce: 1000
   MoveAngularVelocityForce: 0
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -85808,7 +86128,6 @@ MonoBehaviour:
   - {fileID: 1361307059}
   - {fileID: 538498027}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!33 &2292439757270076709
@@ -85940,138 +86259,119 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 745655667250017814, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
+      propertyPath: TriggerRequiresRaycast
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetPosition.x
       value: 0.013
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetPosition.y
       value: -0.053
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetPosition.z
       value: -0.04
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetRotation.x
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetRotation.y
       value: -12
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758687931207658, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetRotation.z
       value: -5
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetPosition.x
       value: -0.013
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetPosition.y
       value: -0.053
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetPosition.z
       value: -0.04
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetRotation.x
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetRotation.y
       value: 12
       objectReference: {fileID: 0}
-    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 1735758689782890793, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: OffsetRotation.z
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 3278591916477146131, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 3278591916477146131, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3278591916915304560, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 3278591916915304560, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 6520665683276574888, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
+      propertyPath: TriggerRequiresRaycast
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.888
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.99
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalPosition.z
       value: 2.289
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalRotation.y
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 180
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365741, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863855365743, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863855365743, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: m_Name
       value: XR Rig Barbiere Tutorial
       objectReference: {fileID: 0}
-    - target: {fileID: 8877888863881658372, guid: 9d83c4d875461f942a3c5451745bcb13,
-        type: 3}
+    - target: {fileID: 8877888863881658372, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
       propertyPath: 'm_Cameras.Array.data[0]'
       value: 
       objectReference: {fileID: 1104486161}
@@ -86682,6 +86982,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -86719,6 +87020,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -86728,7 +87030,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!1 &3041027590718546097
@@ -86793,6 +87094,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -86830,6 +87132,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -86841,7 +87144,6 @@ MonoBehaviour:
   - {fileID: 278490998}
   - {fileID: 1869104202}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &3041027590718546100
@@ -87035,8 +87337,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3546608726211209045 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3278591916915304563, guid: 9d83c4d875461f942a3c5451745bcb13,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 3278591916915304563, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
   m_PrefabInstance: {fileID: 2375063984321166373}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -87047,8 +87348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
 --- !u!114 &3546608728192903988 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3278591916477146130, guid: 9d83c4d875461f942a3c5451745bcb13,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 3278591916477146130, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
   m_PrefabInstance: {fileID: 2375063984321166373}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -87510,6 +87810,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -87547,6 +87848,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -87556,7 +87858,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!1 &4306797069340836388
@@ -87639,8 +87940,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4312368781448627021 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 2855120182392671339, guid: 9d83c4d875461f942a3c5451745bcb13,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 2855120182392671339, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
   m_PrefabInstance: {fileID: 2375063984321166373}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &4349772130767523582
@@ -88063,6 +88363,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -88100,6 +88401,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -88111,7 +88413,6 @@ MonoBehaviour:
   - {fileID: 1840465692}
   - {fileID: 862216511}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!33 &4781586284762135018
@@ -88786,6 +89087,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 0
   ThrowForceMultiplierAngular: 0
   BreakDistance: 0
@@ -88823,6 +89125,7 @@ MonoBehaviour:
   MoveVelocityForce: 100
   MoveAngularVelocityForce: 0
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -88834,7 +89137,6 @@ MonoBehaviour:
   - {fileID: 385395252}
   - {fileID: 1640408626}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!59 &4853455879746455474
@@ -89214,6 +89516,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -89251,6 +89554,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -89260,7 +89564,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &5172628320366198145
@@ -89945,6 +90248,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -89982,6 +90286,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -89991,7 +90296,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!23 &5968344407493724809
@@ -90634,6 +90938,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -90671,6 +90976,7 @@ MonoBehaviour:
   MoveVelocityForce: 1000
   MoveAngularVelocityForce: 0
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -90682,7 +90988,6 @@ MonoBehaviour:
   - {fileID: 885752262}
   - {fileID: 1978972210}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &6802292847024397824
@@ -90954,6 +91259,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -90991,6 +91297,7 @@ MonoBehaviour:
   MoveVelocityForce: 1000
   MoveAngularVelocityForce: 0
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -91002,7 +91309,6 @@ MonoBehaviour:
   - {fileID: 1818079287}
   - {fileID: 1228327695}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!54 &7393051650460059033
@@ -91116,6 +91422,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -91153,6 +91460,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -91162,7 +91470,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!4 &7431427712710594552
@@ -91388,6 +91695,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -91425,6 +91733,7 @@ MonoBehaviour:
   MoveVelocityForce: 300
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -91436,7 +91745,6 @@ MonoBehaviour:
   - {fileID: 2085181335}
   - {fileID: 1788518058}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &7826647856964541182
@@ -91977,6 +92285,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -92014,6 +92323,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -92023,7 +92333,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &8328781043235588013
@@ -92093,8 +92402,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8449632232830752108 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 7567436734174845514, guid: 9d83c4d875461f942a3c5451745bcb13,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 7567436734174845514, guid: 9d83c4d875461f942a3c5451745bcb13, type: 3}
   m_PrefabInstance: {fileID: 2375063984321166373}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8467244171252899608
@@ -92401,6 +92709,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1
@@ -92438,6 +92747,7 @@ MonoBehaviour:
   MoveVelocityForce: 1000
   MoveAngularVelocityForce: 0
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -92449,7 +92759,6 @@ MonoBehaviour:
   - {fileID: 976830214}
   - {fileID: 1112744181}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!65 &8846949275128618999

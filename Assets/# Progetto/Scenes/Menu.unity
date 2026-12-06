@@ -93,8 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 806a4d6402cca494095f39d074846590,
-    type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 806a4d6402cca494095f39d074846590, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -466,8 +465,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -1979,8 +1977,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -2337,8 +2334,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -2676,68 +2672,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1651720861}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.760277
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.7759256
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalPosition.z
       value: -7.5120416
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: -7511558181221131132, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b87e31bb0eab22447816582573679aa4, type: 2}
-    - target: {fileID: 919132149155446097, guid: 13b533b6a5cfc774fac93725da4062aa,
-        type: 3}
+    - target: {fileID: 919132149155446097, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
       propertyPath: m_Name
       value: Pavimento
       objectReference: {fileID: 0}
@@ -2823,6 +2806,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -3354,8 +3338,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -3816,8 +3799,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -4225,6 +4207,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -5003,8 +4986,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -5190,8 +5172,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -5678,8 +5659,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b6a18a999eb8a4fb8814bdcf49b03a72, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -5932,6 +5912,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -6485,8 +6466,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -6619,8 +6599,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -7002,6 +6981,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -7871,8 +7851,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b6a18a999eb8a4fb8814bdcf49b03a72, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -8264,8 +8243,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b6a18a999eb8a4fb8814bdcf49b03a72, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 7eb9b7b299bd4bc49afbcf50a64dc535, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -8563,6 +8541,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -8682,8 +8661,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -9220,8 +9198,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -9446,6 +9423,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -9840,8 +9818,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Is this your first time playing Virtual Barbershop? The tutorial will explain
-    you all the basics to successfully start your business.
+  m_Text: Is this your first time playing Virtual Barbershop? The tutorial will explain you all the basics to successfully start your business.
 --- !u!222 &1302250102
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10137,6 +10114,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -10289,8 +10267,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -10430,8 +10407,7 @@ MonoBehaviour:
     Damiano Platania
 
 
-    3D Animator &
-    Concept Artist:
+    3D Animator & Concept Artist:
 
     Francesca Amoroso
 
@@ -10694,6 +10670,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -10870,6 +10847,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -10923,7 +10901,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1420736773}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.9604709, b: 0.8160377, a: 1}
   m_Intensity: 4
@@ -10975,7 +10953,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 1
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -11234,6 +11212,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -11610,8 +11589,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Are you looking for a free mode with no particular constraints? this is
-    the mode for you, unlimited money and you can't fail here!
+  m_Text: Are you looking for a free mode with no particular constraints? this is the mode for you, unlimited money and you can't fail here!
 --- !u!222 &1512395461
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12312,8 +12290,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -12881,6 +12858,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -12956,8 +12934,7 @@ CanvasRenderer:
   m_CullTransparentMesh: 1
 --- !u!4 &1645601140 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 13b533b6a5cfc774fac93725da4062aa, type: 3}
   m_PrefabInstance: {fileID: 312970398}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1647104392
@@ -13696,6 +13673,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -14154,8 +14132,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -14534,8 +14511,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: b1d03668ea891406e9cd884f85a0252f, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: 4a1dc52e49d466e4d92f7c01187f0c65, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -14949,6 +14925,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -15054,6 +15031,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -15714,8 +15692,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2,
-      type: 3}
+    m_HighlightedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_PressedSprite: {fileID: 21300000, guid: 6179b742a99dd43e3967b14e2b9bef7c, type: 3}
     m_SelectedSprite: {fileID: 21300000, guid: b29c6a5ab86c82447bd7b485d7fb0ee2, type: 3}
     m_DisabledSprite: {fileID: 21300000, guid: d4c0d50c6039f4b89b1cd08c9d1b4c53, type: 3}
@@ -15850,10 +15827,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Do you want to win the award for the best barber of the year? career mode
-    will be difficult, manage your customers, earn and improve your barbershop. Be
-    careful not to run out of all your money or you will go bankrupt and lose all
-    your progress!
+  m_Text: Do you want to win the award for the best barber of the year? career mode will be difficult, manage your customers, earn and improve your barbershop. Be careful not to run out of all your money or you will go bankrupt and lose all your progress!
 --- !u!222 &2060819540
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16297,138 +16271,119 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1053418852686545553, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 1053418852686545553, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1053418854668472050, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 1053418854668472050, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 1526915749222606258, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
+      propertyPath: TriggerRequiresRaycast
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetPosition.x
       value: 0.013
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetPosition.y
       value: -0.053
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetPosition.z
       value: -0.04
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetRotation.x
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetRotation.y
       value: -12
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833093167464, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetRotation.z
       value: -5
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetPosition.x
       value: -0.013
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetPosition.y
       value: -0.053
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetPosition.z
       value: -0.04
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetRotation.x
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetRotation.y
       value: 12
       objectReference: {fileID: 0}
-    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 4320988833367467947, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: OffsetRotation.z
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510829, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6090080658256355934, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
+      propertyPath: TriggerRequiresRaycast
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6401026593350510829, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_Name
       value: XR Rig Menu
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_RootOrder
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.199546
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 6401026593350510831, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9072962746186612388, guid: 6623f0affff300344b3d4e713b6bc5d2,
-        type: 3}
+    - target: {fileID: 9072962746186612388, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
@@ -16483,9 +16438,8 @@ MonoBehaviour:
   SelectedHand: 1
   LeftPointerTransform: {fileID: 7700666941564997909}
   RightPointerTransform: {fileID: 7700666941620116109}
-  ControllerInput: 0f000000
-  UIInputAction: {fileID: -6728727643101440195, guid: e39f4b35a6db18348b41eb0262520e69,
-    type: 3}
+  ControllerInput: 0f000000i
+  UIInputAction: {fileID: -6728727643101440195, guid: e39f4b35a6db18348b41eb0262520e69, type: 3}
   AddPhysicsRaycaster: 1
   PhysicsRaycasterEventMask:
     serializedVersion: 2
@@ -16546,14 +16500,12 @@ MonoBehaviour:
   m_ScrollDeltaPerTick: 6
 --- !u!4 &7700666941564997909 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 5396848071071397713, guid: 6623f0affff300344b3d4e713b6bc5d2,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 5396848071071397713, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
   m_PrefabInstance: {fileID: 1972213580936886217}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7700666941620116109 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 5396848071017069769, guid: 6623f0affff300344b3d4e713b6bc5d2,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 5396848071017069769, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
   m_PrefabInstance: {fileID: 1972213580936886217}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

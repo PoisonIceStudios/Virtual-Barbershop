@@ -243,14 +243,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 777061554892123052}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 777061554439861502}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!153 &777061552816172069
@@ -2056,14 +2062,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 777061552911946040}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 777061553135651443}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!153 &777061552869655005
@@ -2591,8 +2603,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -4012,14 +4024,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 777061553072741824}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 777061554439861502}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!1 &777061552916574387
@@ -4452,8 +4470,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -10951,10 +10969,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c428201425bc44d8eb038a0fb424d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
   HandSide: 0
   DefaultHoldType: 0
   DefaultGrabButton: 0
+  GrabAction: {fileID: 0}
   GripAmount: 0.9
   ReleaseGripAmount: 0.5
   GrabCheckSeconds: 0.5
@@ -11119,8 +11137,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 1
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &777061553136422984
 GameObject:
   m_ObjectHideFlags: 0
@@ -13793,13 +13819,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 0}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Cappello
   ExcludeTransformNames: []
@@ -13825,8 +13855,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &777061553196542141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13848,6 +13886,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 10
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1.5
@@ -13885,6 +13924,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -13894,7 +13934,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &777061553196542130
@@ -14563,6 +14602,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoveCharacterWithCamera: 1
   RotateCharacterWithCamera: 1
+  ResizeCharacterHeightWithCamera: 1
   TrackingSpace: {fileID: 777061554311671053}
   CameraRig: {fileID: 777061553665174829}
   CenterEyeAnchor: {fileID: 777061553555228626}
@@ -14571,7 +14611,6 @@ MonoBehaviour:
     m_Bits: 1281
   DistanceFromGround: 0
   DistanceFromGroundOffset: 0
-  CapsuleCenter: -0.25
   MinimumCapsuleHeight: 0.4
   MaximumCapsuleHeight: 3
   LastTeleportTime: 0
@@ -19705,8 +19744,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -22940,8 +22979,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061553473188691}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.000000029802322, y: -0.000000059604645, z: 0.000000029802322,
-    w: 1}
+  m_LocalRotation: {x: -0.000000029802322, y: -0.000000059604645, z: 0.000000029802322, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -24465,6 +24503,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -24928,8 +24967,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061553517601759}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000014901163, y: 0.00000008195638, z: -0.00000006612389,
-    w: 1}
+  m_LocalRotation: {x: 0.000000014901163, y: 0.00000008195638, z: -0.00000006612389, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -26140,8 +26178,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -27960,14 +27998,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 0}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 0}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!114 &777061553578179549
@@ -28981,8 +29025,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061553601925808}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: -0.018600013, z: 0}
   m_LocalScale: {x: 0.020000063, y: 0.020000016, z: 0.020000046}
   m_ConstrainProportionsScale: 0
@@ -32455,8 +32498,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -33064,8 +33107,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -33445,14 +33488,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 777061554261025997}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 777061553135651443}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!1 &777061553710150424
@@ -36884,8 +36933,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -37656,8 +37705,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -40522,8 +40571,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061553917663001}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.000000014144094, y: -0.000000027269643, z: -0.00000010430811,
-    w: 1}
+  m_LocalRotation: {x: -0.000000014144094, y: -0.000000027269643, z: -0.00000010430811, w: 1}
   m_LocalPosition: {x: -0.0006000306, y: 0.00019999521, z: 0.26540026}
   m_LocalScale: {x: 0.020000089, y: 0.020000027, z: 0.02000007}
   m_ConstrainProportionsScale: 0
@@ -43193,10 +43241,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c428201425bc44d8eb038a0fb424d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
   HandSide: 1
   DefaultHoldType: 0
   DefaultGrabButton: 0
+  GrabAction: {fileID: 0}
   GripAmount: 0.9
   ReleaseGripAmount: 0.5
   GrabCheckSeconds: 0.5
@@ -43361,8 +43409,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 1
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &777061553987339672
 GameObject:
   m_ObjectHideFlags: 0
@@ -45074,8 +45130,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554021960248}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: 0.01860002, z: 0}
   m_LocalScale: {x: 0.020000063, y: 0.020000016, z: 0.020000046}
   m_ConstrainProportionsScale: 0
@@ -45657,6 +45712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PhysicsCheckType: 0
+  TriggerRequiresRaycast: 0
   RaycastLength: 20
   SphereCastLength: 20
   SphereCastRadius: 0.05
@@ -49360,8 +49416,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554146309143}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.025, y: 0.025, z: 0.025}
   m_ConstrainProportionsScale: 0
@@ -50302,10 +50357,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c428201425bc44d8eb038a0fb424d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
   HandSide: 0
   DefaultHoldType: 0
   DefaultGrabButton: 0
+  GrabAction: {fileID: 0}
   GripAmount: 0.9
   ReleaseGripAmount: 0.5
   GrabCheckSeconds: 0.5
@@ -50470,8 +50525,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 1
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &777061554172627609
 GameObject:
   m_ObjectHideFlags: 0
@@ -51343,8 +51406,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -52945,8 +53008,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554229831982}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: 0.01860002, z: 0}
   m_LocalScale: {x: 0.020000063, y: 0.020000016, z: 0.020000046}
   m_ConstrainProportionsScale: 0
@@ -55668,8 +55730,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -57112,8 +57174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InputSource: 0
-  actionSet: {fileID: -944628639613478452, guid: e39f4b35a6db18348b41eb0262520e69,
-    type: 3}
+  actionSet: {fileID: -944628639613478452, guid: e39f4b35a6db18348b41eb0262520e69, type: 3}
   TrackingOrigin: 2
   ThumbstickDeadzoneX: 0.001
   ThumbstickDeadzoneY: 0.001
@@ -57157,12 +57218,24 @@ MonoBehaviour:
   RightThumbstickAxis: {x: 0, y: 0}
   LeftTouchPadAxis: {x: 0, y: 0}
   RightTouchPadAxis: {x: 0, y: 0}
+  LeftThumbCurl: 0
+  LeftIndexCurl: 0
+  LeftMiddleCurl: 0
+  LeftRingCurl: 0
+  LeftPinkyCurl: 0
+  RightThumbCurl: 0
+  RightIndexCurl: 0
+  RightMiddleCurl: 0
+  RightRingCurl: 0
+  RightPinkyCurl: 0
   ConnectedControllerType: 0
   HMDActive: 0
   SupportsBothTouchPadAndJoystick: 0
   SupportsIndexTouch: 0
   SupportsThumbTouch: 0
   ShowInputDebugger: 0
+  ForceStartXRInEditor: 0
+  CheckFixedDeltaTime: 1
 --- !u!114 &777061554337778288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57175,8 +57248,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8ef3fb08709aab4cb6e18ac7630ea73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DebugTextColor: {r: 0, g: 1, b: 0.93333334, a: 1}
+  DebugFont: {fileID: 0}
+  LogTextColor: {r: 0, g: 1, b: 1, a: 1}
+  WarnTextColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  ErrTextColor: {r: 1, g: 0, b: 0, a: 1}
   DebugTextHolder: {fileID: 777061553079303995}
+  LastDebugMsg: 
 --- !u!114 &777061554337778289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57190,38 +57267,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EmulatorEnabled: 1
-  EmulatorActionSet: {fileID: -944628639613478452, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
+  EditorOnly: 1
+  RequireGameFocus: 1
+  AutoLockCursor: 0
+  RightClickGrab: 0
+  EmulatorActionSet: {fileID: -944628639613478452, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
   ForceStraightTeleportRotation: 1
   AllowUpDownControls: 1
-  PlayerUpAction: {fileID: -4870421553478864907, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  PlayerDownAction: {fileID: -5448902572583850724, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  LockCameraAction: {fileID: 7248157346319567513, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  CameraLookAction: {fileID: 3400255892409606642, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
+  ElevatePlayerHeightOnDisconnect: 1
+  PlayerUpAction: {fileID: -4870421553478864907, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  PlayerDownAction: {fileID: -5448902572583850724, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  MinPlayerHeight: 0.2
+  MaxPlayerHeight: 5
+  LockCameraAction: {fileID: 7248157346319567513, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  CameraLookAction: {fileID: 3400255892409606642, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
   CameraLookSensitivityX: 0.1
   CameraLookSensitivityY: 0.1
   MinimumCameraY: -90
   MaximumCameraY: 90
-  LeftGripAction: {fileID: 2893873810458767124, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  LeftTriggerAction: {fileID: 1257351604525850075, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  LeftThumbNearAction: {fileID: 6699440343762761716, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  RightGripAction: {fileID: 819434984722764473, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  RightTriggerAction: {fileID: 8815570524221503200, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
-  RightThumbNearAction: {fileID: -9043086599165714804, guid: 27bafa1c7d8a77b47985ab70c0511986,
-    type: 3}
+  LeftGripAction: {fileID: 2893873810458767124, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  LeftTriggerAction: {fileID: 1257351604525850075, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  LeftThumbNearAction: {fileID: 6699440343762761716, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  RightGripAction: {fileID: 819434984722764473, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  RightTriggerAction: {fileID: 8815570524221503200, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  RightThumbNearAction: {fileID: -9043086599165714804, guid: 27bafa1c7d8a77b47985ab70c0511986, type: 3}
+  LeftRemoteGrabberPreviewObject: {fileID: 0}
+  RightRemoteGrabberPreviewObject: {fileID: 0}
   HMDIsActive: 0
   LeftControllerPosition: {x: -0.2, y: -0.2, z: 0.5}
   RightControllerPosition: {x: 0.2, y: -0.2, z: 0.5}
-  RequireGameFocus: 1
 --- !u!1 &777061554338567391
 GameObject:
   m_ObjectHideFlags: 0
@@ -58463,8 +58537,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4cd6efc1c18329408933292eeeb037a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseUpdate: 1
+  UseLateUpdate: 0
   FollowTarget: {fileID: 777061554622297381}
   MatchRotation: 1
+  UnparentOnStart: 0
+  YOffset: 0
 --- !u!1 &777061554384743867
 GameObject:
   m_ObjectHideFlags: 0
@@ -60936,10 +61014,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c428201425bc44d8eb038a0fb424d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
   HandSide: 1
   DefaultHoldType: 0
   DefaultGrabButton: 0
+  GrabAction: {fileID: 0}
   GripAmount: 0.9
   ReleaseGripAmount: 0.5
   GrabCheckSeconds: 0.5
@@ -61104,8 +61182,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 1
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &777061554441376967
 GameObject:
   m_ObjectHideFlags: 0
@@ -63168,8 +63254,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -63799,8 +63885,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554519882789}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.000000058726194, y: 0.00000007529236, z: 0.00000012665986,
-    w: 1}
+  m_LocalRotation: {x: -0.000000058726194, y: 0.00000007529236, z: 0.00000012665986, w: 1}
   m_LocalPosition: {x: -1.1774441, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -66174,8 +66259,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -66460,6 +66545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PhysicsCheckType: 0
+  TriggerRequiresRaycast: 0
   RaycastLength: 20
   SphereCastLength: 20
   SphereCastRadius: 0.05
@@ -67243,8 +67329,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554607038156}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: 0.01860002, z: 0}
   m_LocalScale: {x: 0.020000063, y: 0.020000016, z: 0.020000046}
   m_ConstrainProportionsScale: 0
@@ -68240,8 +68325,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -69964,8 +70049,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554681282851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: -0.01860002, z: 0}
   m_LocalScale: {x: 0.020000063, y: 0.020000016, z: 0.020000046}
   m_ConstrainProportionsScale: 0
@@ -70475,8 +70559,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554691017058}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463,
-    w: 1}
+  m_LocalRotation: {x: 0.000000007450579, y: -0.000000022351736, z: 0.00000005960463, w: 1}
   m_LocalPosition: {x: 0, y: -0.018600013, z: 0}
   m_LocalScale: {x: 0.020000063, y: 0.020000016, z: 0.020000046}
   m_ConstrainProportionsScale: 0
@@ -71916,8 +71999,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777061554725040541}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000011175868, y: -0.00000005069523, z: 0.00000007038669,
-    w: 1}
+  m_LocalRotation: {x: 0.00000011175868, y: -0.00000005069523, z: 0.00000007038669, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.49999985, y: 6.5440025, z: 0.49999988}
   m_ConstrainProportionsScale: 0
@@ -72790,8 +72872,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4cd6efc1c18329408933292eeeb037a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseUpdate: 1
+  UseLateUpdate: 0
   FollowTarget: {fileID: 777061553664744704}
   MatchRotation: 1
+  UnparentOnStart: 0
+  YOffset: 0
 --- !u!1 &777061554755895147
 GameObject:
   m_ObjectHideFlags: 0
@@ -74666,14 +74752,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 0}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 0}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!114 &777061554811892726
@@ -77185,8 +77277,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -80421,63 +80513,51 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 777061553555228626}
     m_Modifications:
-    - target: {fileID: 115667581227019725, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 115667581227019725, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_Name
       value: FadeCube
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_RootOrder
       value: 4
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-        type: 3}
+    - target: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
@@ -80488,7 +80568,6 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
 --- !u!4 &7198485888984523 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: 779474175422166903, guid: bf7ac3aa13a95c3478384e3841783a7c, type: 3}
   m_PrefabInstance: {fileID: 777061554489496252}
   m_PrefabAsset: {fileID: 0}

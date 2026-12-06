@@ -36,6 +36,8 @@ MonoBehaviour:
     - AssistantVoiceCommandCommon
     - Autodesk.Fbx
     - Autodesk.Fbx.BuildTestAssets
+    - BNGHandPoseID
+    - BNGHandPoser
     - Meta.Net.endel.nativewebsocket
     - Meta.Voice.Hub.Runtime
     - Meta.Voice.NLayer

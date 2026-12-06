@@ -20,10 +20,7 @@ namespace BNG {
         void Update() {
             deltaTime += (Time.unscaledDeltaTime - deltaTime) * 0.1f;
 
-            if (Math.Ceiling(1.0f / deltaTime) <= 72)
-            {
-                text.text = Math.Ceiling(1.0f / deltaTime) + " FPS";
-            }
+            text.text = Math.Ceiling(1.0f / deltaTime) + " FPS";
         }
 
         void OnGUI() {

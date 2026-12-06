@@ -20,10 +20,14 @@ namespace BNG {
         private string _loadSceneName = string.Empty;
 
         public void LoadScene(string SceneName) {
-            if(UseSceenFader) {
-                _loadSceneName = SceneName;
 
+            _loadSceneName = SceneName;
+
+            if (UseSceenFader) {
                 StartCoroutine("FadeThenLoadScene");
+            }
+            else {
+                SceneManager.LoadScene(_loadSceneName, loadSceneMode);
             }
         }
 
@@ -31,7 +35,7 @@ namespace BNG {
 
             if (UseSceenFader) {
                 if (sf == null) {
-                    sf = FindFirstObjectByType<ScreenFader>();
+                    sf = FindObjectOfType<ScreenFader>();
                     // May not have found anything
                     if (sf != null) {
                         sf.DoFadeIn();

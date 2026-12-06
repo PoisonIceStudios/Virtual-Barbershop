@@ -246,9 +246,11 @@ namespace BNG {
             }
 
             if(movementVelocity.magnitude > 0) {
-                playerRigid.linearVelocity = Vector3.MoveTowards(playerRigid.linearVelocity, (-movementVelocity * 2000f) * Time.fixedDeltaTime, 1f);
+                playerRigid.linearVelocity = Vector3.MoveTowards(playerRigid.linearVelocity, (-movementVelocity * ClimbingVelocity) * Time.fixedDeltaTime, 1f);
             }
         }
+
+        public float ClimbingVelocity = 2000f;
 
         void onGrabbedClimbable() {
             

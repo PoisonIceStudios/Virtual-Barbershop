@@ -123,7 +123,7 @@ La branch parte dal commit `f57ccc5`, che contiene la migrazione Android/Unity g
 - Nessun visore risulta connesso tramite `metavr device list`: tracking, input e comportamento su Quest fisico non sono verificati in questa sede.
 - Prima build Android (`Builds/VirtualBarbershop-Unity6.apk`) completata con esito `Succeeded` e APK prodotto; il report iniziale includeva anche errori residui di importazione/compilazione che sono stati corretti prima della build finale.
 - Le modifiche finali sono state ricompilate senza errori e senza warning `CS0618`. Restano avvisi dell’analizzatore di serializzazione e di importazione asset che non comportano sostituzioni di API obsolete.
-- Esito della build Android finale e della verifica complessiva dei pacchetti aggiornati: da registrare al termine.
+- La build Android finale non viene ripetuta: il progetto richiede un keystore personalizzato. Il tentativo si è fermato durante la firma senza produrre un secondo APK. Nessuna password o impostazione di firma è stata letta o modificata. La validazione finale si limita quindi a compilazione, scene, Play Mode, test delle interazioni e alla prima build già prodotta.
 
 ## Procedura per il prossimo aggiornamento
 

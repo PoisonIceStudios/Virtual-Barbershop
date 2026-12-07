@@ -23077,6 +23077,7 @@ GameObject:
   - component: {fileID: 558749993}
   - component: {fileID: 558749994}
   - component: {fileID: 558749990}
+  - component: {fileID: 558749995}
   m_Layer: 0
   m_Name: '# Script'
   m_TagString: '#ScriptObject'
@@ -23550,6 +23551,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &558749995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558749981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72362276f7227e640a9c7857af933f8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OculusQuestOptimizer
+  sync72Hz: 1
+  EnableHairOcclusion: 1
+  HairLayer:
+    serializedVersion: 2
+    m_Bits: 2048
+  InvisibleHairLayer:
+    serializedVersion: 2
+    m_Bits: 2097152
+  occlusionThreshold: 0.15
+  clientHeadCenter: {fileID: 0}
+  CameraRender: {fileID: 0}
 --- !u!1 &558863125
 GameObject:
   m_ObjectHideFlags: 0
@@ -89054,18 +89078,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 7469613890705921355}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1963960549 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7426379924150164404, guid: 8869d8b5a48ef824e98722a0834fe41b,
-    type: 3}
-  m_PrefabInstance: {fileID: 7469613890705921355}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1963960548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72362276f7227e640a9c7857af933f8e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1963960550 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3605202653790385947, guid: 8869d8b5a48ef824e98722a0834fe41b,
@@ -94217,7 +94229,7 @@ MonoBehaviour:
     - {fileID: 11500000, guid: 6d9560e911de58f4cb0d9f82e68ff296, type: 3}
     - {fileID: 1963960550}
     - {fileID: 497347601}
-    - {fileID: 1963960549}
+    - {fileID: 0}
     - {fileID: 11500000, guid: 72362276f7227e640a9c7857af933f8e, type: 3}
     - {fileID: 595426812}
     - {fileID: 595426813}

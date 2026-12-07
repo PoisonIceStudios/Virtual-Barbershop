@@ -73,7 +73,7 @@ public class Gameplay : MonoBehaviour
         LocaleGeneraleScript = GameObject.Find("# Script").GetComponent<LocaleGenerale>();
         CambiaLocaleScript = GameObject.Find("# Script").GetComponent<CambiaLocale>();
         ScreenFaderScript = GameObject.Find("CenterEyeAnchor").GetComponent<BNG.ScreenFader>();
-        OculusQuestOptimizerScript = GameObject.Find("CenterEyeAnchor").GetComponent<OculusQuestOptimizer>();
+        OculusQuestOptimizerScript = FindAnyObjectByType<OculusQuestOptimizer>();
         CampanelloPorta = GameObject.Find("Statici_3_NoCollider").GetComponent<CampanelloPorta>();
         CampanelloCliente = GameObject.Find("Campanello").GetComponent<Campanello>();
         InGameMenuScript = GameObject.Find("# Script").GetComponent<InGameMenu>();

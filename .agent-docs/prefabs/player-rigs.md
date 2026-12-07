@@ -10,4 +10,4 @@ Last updated: 2026-12-07
 
 I riferimenti a `RemoteGrabber` condividono il GUID `41d0df6a3b401c64583949696b1dba43`. Le migrazioni a classi derivate devono aggiornare componenti e override dei prefab senza duplicare player, OVRManager o tracking.
 
-Ogni rig corrente contiene un solo `VelocityTrackerFixed` per Grabber, assegnato al campo `velocityTracker`, e un solo gruppo Meta `OVRCameraRig`/`OVRManager`/`OVRHeadsetEmulator` sotto `PlayerController/CameraRig`. `Old/XR Rig Barbiere.prefab` è escluso da questa configurazione.
+Ogni rig corrente contiene un solo `VelocityTrackerFixed` per Grabber, assegnato al campo `velocityTracker`, e un solo gruppo Meta `OVRCameraRig`/`OVRManager`/`OVRHeadsetEmulator` sotto `PlayerController/CameraRig`. `Old/XR Rig Barbiere.prefab` è escluso da questa configurazione. `OculusQuestOptimizer` non risiede più nei prefab player: è un manager della scena sul GameObject `# Script`.

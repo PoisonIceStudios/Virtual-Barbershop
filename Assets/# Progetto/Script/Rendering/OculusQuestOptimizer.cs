@@ -13,7 +13,6 @@ using System.Collections.Generic;
 ///
 /// IMPORTANTE: clientHeadCenter = TESTA DEL CLIENTE (tag "TestaOcclusione")
 /// </summary>
-[RequireComponent(typeof(Camera))]
 public class OculusQuestOptimizer : MonoBehaviour
 {
     // ═══════════════════════════════════════════════════════════════════════
@@ -73,7 +72,11 @@ public class OculusQuestOptimizer : MonoBehaviour
         if (sync72Hz)
             Application.targetFrameRate = 72;
 
-        CameraRender     = GetComponent<Camera>();
+        GameObject centerEye = GameObject.Find("CenterEyeAnchor");
+        CameraRender = centerEye != null ? centerEye.GetComponent<Camera>() : Camera.main;
+        if (CameraRender == null)
+            Debug.LogWarning("[QuestOptimizer] Camera CenterEyeAnchor non trovata; occlusione sospesa.", this);
+
         visibleLayerId   = ExtractLayerId(HairLayer);
         invisibleLayerId = ExtractLayerId(InvisibleHairLayer);
 
@@ -82,10 +85,10 @@ public class OculusQuestOptimizer : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!EnableHairOcclusion || clientHeadCenter == null) return;
+        if (!EnableHairOcclusion || clientHeadCenter == null || CameraRender == null) return;
         if (combinedGroups.Count == 0) return;
 
-        Vector3 cameraPos   = transform.position;
+        Vector3 cameraPos   = CameraRender.transform.position;
         Vector3 headPos     = clientHeadCenter.position;
         Vector3 camToHead   = headPos - cameraPos;
         float camHeadDist   = camToHead.magnitude;

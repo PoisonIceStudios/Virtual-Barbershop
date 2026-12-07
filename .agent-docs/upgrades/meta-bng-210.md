@@ -86,3 +86,12 @@ Vedere [Development Tools](../systems/development-tools.md). Meta XR CLI `1.11.0
 - Rimossi 16 VelocityTracker duplicati presenti come override nelle scene; ogni Grabber ha ora un solo tracker Fixed assegnato.
 - Audit: quattro prefab e cinque scene, un solo OVRManager/OVRCameraRig per scena, tutti gli anchor presenti, zero errori.
 - Compilazione finale `completed`, zero errori/warning nella console pulita. Play Mode eseguito su Intro, Menu, Loading, Career e Tutorial senza errori e senza usare il Meta XR Simulator.
+
+## Spostamento OculusQuestOptimizer
+
+- Rimosso il vincolo `RequireComponent(Camera)`; l’optimizer risiede ora su `# Script` in Career e Tutorial e risolve la camera da `CenterEyeAnchor`.
+- Aggiornati `Gameplay` e `HairManager` per trovare il componente indipendentemente dalla gerarchia.
+- Rimosso l’optimizer dai due prefab player correnti, senza modificare `Old`.
+- Tutorial corretto con `Hair=11`, `InvisibleHair=21` e culling mask che esclude InvisibleHair.
+- Test ripetuto su entrambe le scene: componente su `# Script`, camera collegata, 72 Hz, un cliente con 15 gruppi registrati e casi davanti/dietro la testa superati. Compilazione finale senza errori.
+- Backup in `Builds/UpgradeWork/pre-optimizer-move`.

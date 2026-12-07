@@ -20496,6 +20496,7 @@ GameObject:
   - component: {fileID: 558749988}
   - component: {fileID: 558749987}
   - component: {fileID: 558749989}
+  - component: {fileID: 558749990}
   m_Layer: 0
   m_Name: '# Script'
   m_TagString: Untagged
@@ -20723,6 +20724,29 @@ MonoBehaviour:
   dayCash: 0
   SpeseGiornaliere: 0
   VittoriaOneTime: 0
+--- !u!114 &558749990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558749981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72362276f7227e640a9c7857af933f8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OculusQuestOptimizer
+  sync72Hz: 1
+  EnableHairOcclusion: 1
+  HairLayer:
+    serializedVersion: 2
+    m_Bits: 2048
+  InvisibleHairLayer:
+    serializedVersion: 2
+    m_Bits: 2097152
+  occlusionThreshold: 0.15
+  clientHeadCenter: {fileID: 0}
+  CameraRender: {fileID: 0}
 --- !u!1 &562505409
 GameObject:
   m_ObjectHideFlags: 0
@@ -86487,6 +86511,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: XR Rig Barbiere Tutorial
+      objectReference: {fileID: 0}
+    - target: {fileID: 8877888863881610939, guid: 9d83c4d875461f942a3c5451745bcb13,
+        type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 4292870143
       objectReference: {fileID: 0}
     - target: {fileID: 8877888863881658372, guid: 9d83c4d875461f942a3c5451745bcb13,
         type: 3}

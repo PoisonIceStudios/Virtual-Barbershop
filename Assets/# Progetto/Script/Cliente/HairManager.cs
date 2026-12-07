@@ -579,18 +579,8 @@ public class HairManager : MonoBehaviour
 
     private OculusQuestOptimizer FindOptimizer()
     {
-        if (cachedOptimizer != null) return cachedOptimizer;
-
-        GameObject centerEye = GameObject.Find("CenterEyeAnchor");
-        if (centerEye != null)
-            cachedOptimizer = centerEye.GetComponent<OculusQuestOptimizer>();
-
         if (cachedOptimizer == null)
-        {
-            Camera mainCam = Camera.main;
-            if (mainCam != null)
-                cachedOptimizer = mainCam.GetComponent<OculusQuestOptimizer>();
-        }
+            cachedOptimizer = FindAnyObjectByType<OculusQuestOptimizer>();
 
         return cachedOptimizer;
     }

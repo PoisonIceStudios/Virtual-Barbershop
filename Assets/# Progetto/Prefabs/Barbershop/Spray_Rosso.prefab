@@ -117,6 +117,7 @@ MonoBehaviour:
   RemoteGrabbable: 1
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -154,6 +155,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -163,7 +165,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!64 &7907683679212592477
@@ -449,6 +450,7 @@ MonoBehaviour:
   RemoteGrabbable: 1
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -486,6 +488,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 10.16629
+  LastRemoteGrabTime: 0
   LastDropTime: 11.1417265
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -495,7 +498,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &704195802604002986
@@ -870,7 +872,7 @@ MonoBehaviour:
     - {fileID: 8467370517505374414}
     - {fileID: 8467370517505374405}
     - {fileID: 8467370517505374409}
-    - {fileID: 11500000, guid: 55b646e2949ffb74c9ca8c512b4411df, type: 3}
+    - {fileID: 11500000, guid: 2a42fd86a6b23a34dbeabcf66dfc4ef5, type: 3}
     - {fileID: 6472790471720920280}
     - {fileID: 8300000, guid: afbee3e84fc53cc4385d2c57af9fed86, type: 3}
     - {fileID: 8300000, guid: 1bf8638fc0dfeed4098dfa3e6abda663, type: 3}
@@ -896,7 +898,7 @@ MonoBehaviour:
     - {fileID: 4800000, guid: 8516d7a69675844a7a0b7095af7c46af, type: 3}
     - {fileID: 2800000, guid: 95a2455b97181d248918c0964e7fe0ec, type: 3}
     - {fileID: 3955204944062203096}
-    _Values: 149b4a1ca6021174953369b930d23f79183a673e520fe921c97921c2cdc6cb0b0086e71c38536176cf1afe9d732a9635892d912276a16704b328e61f24d44230675db9b5ba5bb13cd9f00d6c0d8694601e14b505a8117d5d1ee3690f6c41525c5c2f351571e07b1cdfcd498594fbf62c6b7afdefe0c37779db17d39dc5c1a968624e37c244552e0290d126dac8f7c921ed3d7be73f423c67b7bb3a590dde565f884d171ccd468f16b504804e16aebe2c200b76fcc36f585b7561f477e42b0b6e298563150fe6ef32326ecdc53e11af65879886e7abacdd07a573912f3b06fa77fa1225904aa81d39e4bcd0cec3e26679125af04ca523c27c57a3447c88e1912c7355be50373fb0217c4dcb687cabca3c0d184095f6471c2ab056181113653e03d65ba592dce9bd51f4ed2fa7a7a500026e806f70a0fc352c39949fe0279e0d1e8ccf922006385f08d591a0091774820b5515a293f6ce622e6e2d348e7661875621efcc88c8def659218765f0a4d3eb3aef6b75ed0385d759ce3e70cb931180740a4a2907410bd3340bfbb37d3352d342186f7de1d6745a65187357064fc2ec32f7250510020d8306c1560600c6aa727b95d14ddb6b60616a103ce04b9d267c31e8e5860e4dc33f0beb761f7f6d599f3d192d8d828aee39577990e0c011305c172dc8e81fdb9bd2571258c6e27fe1d869dc1e65cab4ffbb06ac2e86dea3001c1c2dc853cabd41e74a
+    _Values: 149b4a1ca6021174953369b930d23f79183a673e520fe921c97921c2cdc6cb0b0086e71c38536176cf1afe9d732a9635892d912276a16704b328e61f24d44230675db9b5ba5bb13cd9f00d6c0d8694601e14b505a8117d5d1ee3690f6c41525c5c2f351571e07b1cdfcd498594fbf62c6b7afdefe0c37779db17d39dc5c1a968624e37c244552e0290d126dac8f7c921ed3d7be73f423c67b7bb3a590dde565f884d171ccd468f16b504804e16aebe2c200b76fcc36f585b7561f477e42b0b6e298563150fe6ef32326ecdc53e11af65879886e7abacdd07a573912f3b06fa77fa1225904aa81d39e4bcd0cec3e26679125af04ca523c27c57a3447c88e1912c7355be50373fb0217c4dcb687cabca3c0d184095f6471c2ab056181113653e03d65ba592dce9bd51f4ed2fa7a7a500026e806f70a0fc352cb95885c9e936e97d8ccf922006385f08d591a0091774820b5515a293f6ce622e6e2d348e7661875621efcc88c8def659218765f0a4d3eb3aef6b75ed0385d759ce3e70cb931180740a4a2907410bd3340bfbb37d3352d342186f7de1d6745a65187357064fc2ec32f7250510020d8306c1560600c6aa727b95d14ddb6b60616a103ce04b9d267c31e8e5860e4dc33f0beb761f7f6d599f3d192d8d828aee39577990e0c011305c172dc8e81fdb9bd2571258c6e27fe1d869dc1e65cab4ffbb06ac2e86dea3001c1c2dc853cabd41e74a
 --- !u!114 &2806087383786068423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1015,17 +1017,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 8467370517505374415}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55b646e2949ffb74c9ca8c512b4411df, type: 3}
+  m_Script: {fileID: 11500000, guid: 2a42fd86a6b23a34dbeabcf66dfc4ef5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 6472790471720920280}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Tappo
   ExcludeTransformNames: []
@@ -1051,8 +1057,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &8467370517505374411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1074,6 +1088,7 @@ MonoBehaviour:
   RemoteGrabbable: 1
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 1.2
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 0.5
@@ -1111,6 +1126,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -1120,7 +1136,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &8467370517505374408

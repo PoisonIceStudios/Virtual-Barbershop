@@ -13,6 +13,12 @@ namespace BNG {
         [Tooltip("This setting determines if LeftPointerTransform or RightPointerTransform will be used as a forward vector for World Space UI events")]
         public ControllerHand SelectedHand = ControllerHand.Right;
 
+#if XRIT_INTEGRATION
+        [Header("XR Interaction Toolkit Options : ")]
+        public bool UseXRInteractionToolkitUISystem = true;
+
+#endif
+
         [Tooltip("A transform on the left controller to use when raycasting for world space UI events")]
         public Transform LeftPointerTransform;
 
@@ -46,20 +52,11 @@ namespace BNG {
         private bool _lastInputDown;
         bool inputDown;
 
-        public virtual void ResetButtonState()
-        {
-            if (EventData.pointerPress != null)
-            {
-                ExecuteEvents.Execute(EventData.pointerPress, EventData, ExecuteEvents.pointerUpHandler);
-                EventData.pointerPress = null;
-            }
-        }
-
         private static VRUISystem _instance;
         public static VRUISystem Instance {
             get {
                 if (_instance == null) {
-                    _instance = GameObject.FindFirstObjectByType<VRUISystem>();
+                    _instance = GameObject.FindObjectOfType<VRUISystem>();
 
                     if (_instance == null) {
                         // Check for existing event system
@@ -77,15 +74,40 @@ namespace BNG {
         }
 
         protected override void Awake() {
+#if XRIT_INTEGRATION
+            if(!UseXRInteractionToolkitUISystem) {
+                initEventSystem();
+            }
+#else
+        initEventSystem();
+#endif
+        }
 
+        protected virtual void initEventSystem() {
             UpdateControllerHand(SelectedHand);
+
+            AssignCameraToAllCanvases(cameraCaster);
 
             EventData = new PointerEventData(eventSystem);
             EventData.position = new Vector2(cameraCaster.pixelWidth / 2, cameraCaster.pixelHeight / 2);
+        }
 
-              AssignCameraToAllCanvases(cameraCaster);
-           // GameObject.Find("CanvasPausa").GetComponent<Canvas>().worldCamera = cameraCaster;
-        }       
+        protected override void Start() {
+            base.Start();
+
+#if XRIT_INTEGRATION
+            if (UseXRInteractionToolkitUISystem) {
+                AssignCameraToAllCanvases(Camera.main);
+
+                if (this.gameObject.activeSelf) {
+                    // Debug.Log("Diabling VRIF's VRUISystem since XR Interaction Kit UI support is enabled");
+                    this.enabled = false;
+                }
+            }
+#else
+        AssignCameraToAllCanvases(cameraCaster);
+#endif
+        }
 
         void init() {
             if(cameraCaster == null) {
@@ -94,7 +116,7 @@ namespace BNG {
                 // We can reduce the fov and disable the camera component for performance
                 var go = new GameObject("CameraCaster");
                 cameraCaster = go.AddComponent<Camera>();
-                // stereoTargetEye not supported in URP — XR system handles stereo rendering
+                cameraCaster.stereoTargetEye = StereoTargetEyeMask.None;
                 cameraCaster.fieldOfView = 5f;
                 cameraCaster.nearClipPlane = 0.01f;
                 cameraCaster.clearFlags = CameraClearFlags.Nothing;
@@ -109,7 +131,17 @@ namespace BNG {
         }
 
         public override void Process() {
+#if XRIT_INTEGRATION
+            // XRIT doesn't process here
+            if(UseXRInteractionToolkitUISystem == false) {
+                DoProcess();
+            }
+#else
+           DoProcess();
+#endif
+        }
 
+        public void DoProcess() {
             // Input isn't ready if this Camera Caster's gameObject isn't active
             if (EventData == null || !CameraCasterReady()) {
                 return;
@@ -123,25 +155,19 @@ namespace BNG {
             m_RaycastResultCache.Clear();
 
             // Handle Hover
-            GameObject previousPointerOver = EventData.pointerEnter;
             HandlePointerExitAndEnter(EventData, EventData.pointerCurrentRaycast.gameObject);
-
-            if (previousPointerOver != null && previousPointerOver != EventData.pointerEnter)
-            {
-                ResetButtonState();
-            }
 
             // Handle Drag
             ExecuteEvents.Execute(EventData.pointerDrag, EventData, ExecuteEvents.dragHandler);
 
             // Handle scroll
-            if(RightThumbstickScroll) {
+            if (RightThumbstickScroll) {
                 EventData.scrollDelta = InputBridge.Instance.RightThumbstickAxis;
                 if (!Mathf.Approximately(EventData.scrollDelta.sqrMagnitude, 0)) {
                     ExecuteEvents.Execute(ExecuteEvents.GetEventHandler<IScrollHandler>(EventData.pointerCurrentRaycast.gameObject), EventData, ExecuteEvents.scrollHandler);
                 }
             }
-            
+
             // Press Events
             inputDown = InputReady();
 
@@ -150,7 +176,7 @@ namespace BNG {
                 PressDown();
             }
             // On Held Down
-            else if(inputDown) {
+            else if (inputDown) {
                 Press();
             }
             // On Release
@@ -197,13 +223,11 @@ namespace BNG {
             return true;
         }
 
-        public virtual void PressDown()
-        {
+        public virtual void PressDown() {
             EventData.pointerPressRaycast = EventData.pointerCurrentRaycast;
 
             // Deselect if selection changed
-            if (_initialPressObject != null)
-            {
+            if(_initialPressObject != null) {
                 // ExecuteEvents.Execute(_initialPressObject, EventData, ExecuteEvents.deselectHandler);
                 _initialPressObject = null;
             }
@@ -212,43 +236,23 @@ namespace BNG {
 
             // Set Press Objects and Events
             SetPressingObject(_initialPressObject);
-
-            // Check if the pressing object is a Toggle
-            Toggle toggle = PressingObject != null ? PressingObject.GetComponent<Toggle>() : null;
-
-            if (toggle != null)
-            {
-                // Toggle immediately
-                toggle.isOn = !toggle.isOn;
-                ExecuteEvents.Execute(EventData.pointerPress, EventData, ExecuteEvents.pointerClickHandler);
-            }
-            else
-            {
-                ExecuteEvents.Execute(EventData.pointerPress, EventData, ExecuteEvents.pointerDownHandler);
-            }
+            ExecuteEvents.Execute(EventData.pointerPress, EventData, ExecuteEvents.pointerDownHandler);
 
             // Set Drag Objects and Events
             SetDraggingObject(ExecuteEvents.GetEventHandler<IDragHandler>(EventData.pointerPressRaycast.gameObject));
             ExecuteEvents.Execute(EventData.pointerDrag, EventData, ExecuteEvents.beginDragHandler);
         }
 
-
-
-        public virtual void Press()
-        {
+        public virtual void Press() {
             EventData.pointerPressRaycast = EventData.pointerCurrentRaycast;
 
-            // Check if the pointer is still on the initial press object
-            if (EventData.pointerCurrentRaycast.gameObject == _initialPressObject)
-            {
-                // Set Press Objects and Events
-                SetPressingObject(ExecuteEvents.GetEventHandler<IPointerClickHandler>(EventData.pointerPressRaycast.gameObject));
-                ExecuteEvents.Execute(EventData.pointerPress, EventData, ExecuteEvents.pointerDownHandler);
+            // Set Press Objects and Events
+            SetPressingObject(ExecuteEvents.GetEventHandler<IPointerClickHandler>(EventData.pointerPressRaycast.gameObject));
+            ExecuteEvents.Execute(EventData.pointerPress, EventData, ExecuteEvents.pointerDownHandler);
 
-                // Set Drag Objects and Events
-                SetDraggingObject(ExecuteEvents.GetEventHandler<IDragHandler>(EventData.pointerPressRaycast.gameObject));
-                ExecuteEvents.Execute(EventData.pointerDrag, EventData, ExecuteEvents.beginDragHandler);
-            }
+            // Set Drag Objects and Events
+            SetDraggingObject(ExecuteEvents.GetEventHandler<IDragHandler>(EventData.pointerPressRaycast.gameObject));
+            ExecuteEvents.Execute(EventData.pointerDrag, EventData, ExecuteEvents.beginDragHandler);
         }
 
         public virtual void Release() {
@@ -291,18 +295,32 @@ namespace BNG {
         }
 
         public virtual void AssignCameraToAllCanvases(Camera cam) {
-            Canvas[] allCanvas = FindObjectsByType<Canvas>(FindObjectsSortMode.None);
+            Canvas[] allCanvas = FindObjectsOfType<Canvas>();
             for (int x = 0; x < allCanvas.Length; x++) {
                 AddCanvasToCamera(allCanvas[x], cam);
             }
         }
 
         public virtual void AddCanvas(Canvas canvas) {
-            AddCanvasToCamera(canvas, cameraCaster);
+#if XRIT_INTEGRATION
+            if(UseXRInteractionToolkitUISystem) {
+                AddCanvasToCamera(canvas, Camera.main);
+
+                // Add raycaster if not already present
+                canvas.gameObject.AddComponent<UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster>();
+            }
+            else {
+                AddCanvasToCamera(canvas, cameraCaster);
+            }
+#else
+        AddCanvasToCamera(canvas, cameraCaster);
+#endif
         }
 
         public virtual void AddCanvasToCamera(Canvas canvas, Camera cam) {
-            canvas.worldCamera = cam;
+            if(cam != null) {
+                canvas.worldCamera = cam;
+            }
         }
 
         public virtual void UpdateControllerHand(ControllerHand hand) {

@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -38,13 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.12731749, g: 0.13414757, b: 0.1210787, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -67,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -104,7 +100,7 @@ NavMeshSettings:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_BuildSettings:
-    serializedVersion: 2
+    serializedVersion: 3
     agentTypeID: 0
     agentRadius: 0.5
     agentHeight: 2
@@ -117,7 +113,7 @@ NavMeshSettings:
     cellSize: 0.16666667
     manualTileSize: 0
     tileSize: 256
-    accuratePlacement: 0
+    buildHeightMesh: 0
     maxJobWorkers: 0
     preserveTilesOutsideBounds: 0
     debug:
@@ -151,9 +147,9 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.61221, y: 0.61221, z: 0.61221}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 372704399}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -226,9 +222,9 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.3293527, y: 1.3293527, z: 1.3293527}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 372704399}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -373,7 +369,9 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
@@ -387,12 +385,12 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 6}
   m_LocalScale: {x: 0.002, y: 0.002, z: 0.002}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1179001811}
   - {fileID: 6456442}
   - {fileID: 58162569}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -401,7 +399,7 @@ RectTransform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &372704400
 Animator:
-  serializedVersion: 3
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -414,10 +412,13 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &372704401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,9 +459,9 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 372704399}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -510,6 +511,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 777061553555228637, guid: 277a229d4e89f3c48969b20678da240e,
@@ -588,4 +590,113 @@ PrefabInstance:
       value: XR Rig Loading_Intro
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 777061553135651440, guid: 277a229d4e89f3c48969b20678da240e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1268272484}
+    - targetCorrespondingSourceObject: {fileID: 777061554160899207, guid: 277a229d4e89f3c48969b20678da240e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1268272483}
+    - targetCorrespondingSourceObject: {fileID: 777061554439861503, guid: 277a229d4e89f3c48969b20678da240e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1268272482}
+    - targetCorrespondingSourceObject: {fileID: 777061553986395509, guid: 277a229d4e89f3c48969b20678da240e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1268272481}
   m_SourcePrefab: {fileID: 100100000, guid: 277a229d4e89f3c48969b20678da240e, type: 3}
+--- !u!1 &1268272477 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 777061553986395509, guid: 277a229d4e89f3c48969b20678da240e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1268272476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1268272478 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 777061554439861503, guid: 277a229d4e89f3c48969b20678da240e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1268272476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1268272479 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 777061554160899207, guid: 277a229d4e89f3c48969b20678da240e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1268272476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1268272480 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 777061553135651440, guid: 277a229d4e89f3c48969b20678da240e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1268272476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1268272481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268272477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 1
+  AverageVelocityCount: 3
+--- !u!114 &1268272482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268272478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 1
+  AverageVelocityCount: 3
+--- !u!114 &1268272483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268272479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 0
+  AverageVelocityCount: 3
+--- !u!114 &1268272484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268272480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 0
+  AverageVelocityCount: 3
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1268272476}
+  - {fileID: 372704399}

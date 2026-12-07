@@ -36,6 +36,8 @@ MonoBehaviour:
     - AssistantVoiceCommandCommon
     - Autodesk.Fbx
     - Autodesk.Fbx.BuildTestAssets
+    - BNGHandPoseID
+    - BNGHandPoser
     - Meta.Net.endel.nativewebsocket
     - Meta.Voice.Hub.Runtime
     - Meta.Voice.NLayer
@@ -48,13 +50,18 @@ MonoBehaviour:
     - Meta.WitAi
     - Meta.WitAi.Lib
     - Meta.WitAi.TTS
+    - meta.xr.ai.agentbridge
+    - meta.xr.ai.agentbridge.telemetry
     - Meta.XR.Audio
     - Meta.XR.BuildingBlocks
     - Meta.XR.BuildingBlocks.AIBlocks
     - Meta.XR.BuildingBlocks.DepthAPI
     - Meta.XR.EnvironmentDepth
+    - Meta.XR.FovSimulator
     - Meta.XR.ImmersiveDebugger
+    - Meta.XR.ImmersiveDebugger.DevAgent
     - Meta.XR.ImmersiveDebugger.Interface
+    - meta.xr.json
     - meta.xr.mrutilitykit
     - Meta.XR.MultiplayerBlocks.Shared
     - Meta.XR.RuntimeOptimizer
@@ -64,6 +71,8 @@ MonoBehaviour:
     - Oculus.Interaction.OVR
     - Oculus.Interaction.OVR.Samples
     - Oculus.Interaction.Samples
+    - Oculus.Interaction.Samples.Gaze
+    - Oculus.Interaction.Samples.GazeHover
     - Oculus.Interaction.UnityXR
     - Oculus.Platform
     - Oculus.VR

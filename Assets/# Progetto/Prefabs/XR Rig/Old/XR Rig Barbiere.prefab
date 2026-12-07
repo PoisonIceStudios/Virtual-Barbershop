@@ -366,7 +366,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 237829449198192033}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e97e54343fcd4e4b81f6e22d317008a, type: 3}
+  m_Script: {fileID: 11500000, guid: fcb34e45ae84467bb4d2d70821ee13f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   HandAnchor: {fileID: 6127269817255391824}
@@ -374,14 +374,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 0}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 0}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!114 &3901720575784234587
@@ -479,7 +485,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 237829449368177088}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e97e54343fcd4e4b81f6e22d317008a, type: 3}
+  m_Script: {fileID: 11500000, guid: fcb34e45ae84467bb4d2d70821ee13f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   HandAnchor: {fileID: 6127548413433273374}
@@ -487,14 +493,20 @@ MonoBehaviour:
   HandAnimator: {fileID: 0}
   handPoser: {fileID: 0}
   autoPoser: {fileID: 0}
-  AutoPoseWhenNoGrabbable: 0
+  IdlePoseType: 0
+  DefaultOpenPose: {fileID: 0}
+  DefaultClosePose: {fileID: 0}
+  UseIndexFingerTracking: 1
   HandAnimationSpeed: 20
   grabber: {fileID: 7145242197238836679}
+  HandPoseOverride: {fileID: 0}
+  ReadControllerInputs: 1
   GripAmount: 0
   PointAmount: 0
   ThumbAmount: 0
   PoseId: 0
   PreviousHeldObject: {fileID: 0}
+  UseBlending: 0
   DoUpdateAnimationStates: 1
   DoUpdateHandPoser: 1
 --- !u!114 &3901720577685921944
@@ -916,8 +928,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -1157,8 +1169,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4cd6efc1c18329408933292eeeb037a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseUpdate: 1
+  UseLateUpdate: 0
   FollowTarget: {fileID: 438215630986906974}
   MatchRotation: 1
+  UnparentOnStart: 0
+  YOffset: 0
 --- !u!1 &1020148377123866956
 GameObject:
   m_ObjectHideFlags: 0
@@ -3971,8 +3987,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Damage: 5
-  ColliderRigidbody: {fileID: 0}
   MinForce: 0.1
+  UseRelativeVelocity: 0
   LastRelativeVelocity: 0
   LastDamageForce: 0
   TakeCollisionDamage: 0
@@ -4118,17 +4134,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 4477961749903303684}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55b646e2949ffb74c9ca8c512b4411df, type: 3}
+  m_Script: {fileID: 11500000, guid: 2a42fd86a6b23a34dbeabcf66dfc4ef5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   HeldItem: {fileID: 0}
+  StartingItem: {fileID: 0}
+  AutoSnapItem: 0
   CanDropItem: 1
-  CanSwapItem: 1
   CanRemoveItem: 1
+  ScaleItem: 1
   DisableColliders: 1
+  ParentObjectToSnapZone: 1
   DuplicateItemOnGrab: 0
   MaxDropTime: 0.1
   LastSnapTime: 0
+  LastUnsnapTime: 0
   OnlyAllowNames:
   - Cappello
   ExcludeTransformNames: []
@@ -4154,8 +4174,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 0
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!114 &4477961749903303800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4177,6 +4205,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 0
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 10
   ThrowForceMultiplierAngular: 1.125
   BreakDistance: 1.5
@@ -4214,6 +4243,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -4223,7 +4253,6 @@ MonoBehaviour:
   LocalOffsetTransform: {fileID: 0}
   GrabPoints: []
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &4477961749903303803
@@ -4329,8 +4358,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4cd6efc1c18329408933292eeeb037a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UseUpdate: 1
+  UseLateUpdate: 0
   FollowTarget: {fileID: 5144418767638846470}
   MatchRotation: 1
+  UnparentOnStart: 0
+  YOffset: 0
 --- !u!1 &4593934932290121658
 GameObject:
   m_ObjectHideFlags: 0
@@ -5079,6 +5112,7 @@ GameObject:
   - component: {fileID: 5144418765983283708}
   - component: {fileID: 5144418765983283711}
   - component: {fileID: 5144418765983283682}
+  - component: {fileID: 4885678639622525255}
   m_Layer: 2
   m_Name: Grabber
   m_TagString: GrabberRight
@@ -5142,10 +5176,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c428201425bc44d8eb038a0fb424d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
   HandSide: 1
   DefaultHoldType: 0
   DefaultGrabButton: 0
+  GrabAction: {fileID: 0}
   GripAmount: 0.9
   ReleaseGripAmount: 0.5
   GrabCheckSeconds: 0.5
@@ -5167,7 +5201,7 @@ MonoBehaviour:
   onReleaseEvent:
     m_PersistentCalls:
       m_Calls: []
-  velocityTracker: {fileID: 0}
+  velocityTracker: {fileID: 4885678639622525255}
 --- !u!54 &5144418765983283708
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5310,8 +5344,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 1
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
+--- !u!114 &4885678639622525255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5144418765983283686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 1
+  AverageVelocityCount: 3
 --- !u!1 &5144418767638846471
 GameObject:
   m_ObjectHideFlags: 0
@@ -6265,12 +6322,24 @@ MonoBehaviour:
   RightThumbstickAxis: {x: 0, y: 0}
   LeftTouchPadAxis: {x: 0, y: 0}
   RightTouchPadAxis: {x: 0, y: 0}
+  LeftThumbCurl: 0
+  LeftIndexCurl: 0
+  LeftMiddleCurl: 0
+  LeftRingCurl: 0
+  LeftPinkyCurl: 0
+  RightThumbCurl: 0
+  RightIndexCurl: 0
+  RightMiddleCurl: 0
+  RightRingCurl: 0
+  RightPinkyCurl: 0
   ConnectedControllerType: 0
   HMDActive: 0
   SupportsBothTouchPadAndJoystick: 0
   SupportsIndexTouch: 0
   SupportsThumbTouch: 0
   ShowInputDebugger: 0
+  ForceStartXRInEditor: 0
+  CheckFixedDeltaTime: 1
 --- !u!114 &237829448286818133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6283,8 +6352,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8ef3fb08709aab4cb6e18ac7630ea73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DebugTextColor: {r: 0, g: 1, b: 0.93333334, a: 1}
+  DebugFont: {fileID: 0}
+  LogTextColor: {r: 0, g: 1, b: 1, a: 1}
+  WarnTextColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  ErrTextColor: {r: 1, g: 0, b: 0, a: 1}
   DebugTextHolder: {fileID: 552441095508273829}
+  LastDebugMsg: 
 --- !u!114 &8087107919537977751
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6298,14 +6371,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   EmulatorEnabled: 1
+  EditorOnly: 1
+  RequireGameFocus: 1
+  AutoLockCursor: 0
+  RightClickGrab: 0
   EmulatorActionSet: {fileID: -944628639613478452, guid: 27bafa1c7d8a77b47985ab70c0511986,
     type: 3}
   ForceStraightTeleportRotation: 1
   AllowUpDownControls: 1
+  ElevatePlayerHeightOnDisconnect: 1
   PlayerUpAction: {fileID: -4870421553478864907, guid: 27bafa1c7d8a77b47985ab70c0511986,
     type: 3}
   PlayerDownAction: {fileID: -5448902572583850724, guid: 27bafa1c7d8a77b47985ab70c0511986,
     type: 3}
+  MinPlayerHeight: 0.2
+  MaxPlayerHeight: 5
   LockCameraAction: {fileID: 7248157346319567513, guid: 27bafa1c7d8a77b47985ab70c0511986,
     type: 3}
   CameraLookAction: {fileID: 3400255892409606642, guid: 27bafa1c7d8a77b47985ab70c0511986,
@@ -6326,10 +6406,11 @@ MonoBehaviour:
     type: 3}
   RightThumbNearAction: {fileID: -9043086599165714804, guid: 27bafa1c7d8a77b47985ab70c0511986,
     type: 3}
+  LeftRemoteGrabberPreviewObject: {fileID: 0}
+  RightRemoteGrabberPreviewObject: {fileID: 0}
   HMDIsActive: 0
   LeftControllerPosition: {x: -0.2, y: -0.2, z: 0.5}
   RightControllerPosition: {x: 0.2, y: -0.2, z: 0.5}
-  RequireGameFocus: 1
 --- !u!1 &6127021433224702688
 GameObject:
   m_ObjectHideFlags: 0
@@ -6935,16 +7016,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sync72Hz: 1
   EnableHairOcclusion: 1
-  HeadLayer:
-    serializedVersion: 2
-    m_Bits: 0
   HairLayer:
     serializedVersion: 2
     m_Bits: 0
   InvisibleHairLayer:
     serializedVersion: 2
     m_Bits: 0
-  UpdateInterval: 15
+  occlusionThreshold: 0.15
+  clientHeadCenter: {fileID: 0}
   CameraRender: {fileID: 0}
 --- !u!1 &6127021433224929726
 GameObject:
@@ -11929,6 +12008,7 @@ GameObject:
   - component: {fileID: 7145242197238836699}
   - component: {fileID: 7145242197238836696}
   - component: {fileID: 7145242197238836734}
+  - component: {fileID: 7962601520663486344}
   m_Layer: 2
   m_Name: Grabber
   m_TagString: GrabberLeft
@@ -11992,10 +12072,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c428201425bc44d8eb038a0fb424d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 0
   HandSide: 0
   DefaultHoldType: 0
   DefaultGrabButton: 0
+  GrabAction: {fileID: 0}
   GripAmount: 0.9
   ReleaseGripAmount: 0.5
   GrabCheckSeconds: 0.5
@@ -12017,7 +12097,7 @@ MonoBehaviour:
   onReleaseEvent:
     m_PersistentCalls:
       m_Calls: []
-  velocityTracker: {fileID: 0}
+  velocityTracker: {fileID: 7962601520663486344}
 --- !u!54 &7145242197238836699
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -12160,8 +12240,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ClosestGrabbable: {fileID: 0}
+  UpdateGrabbableFrequency: 0
   ClosestRemoteGrabbable: {fileID: 0}
   FireGrabbableEvents: 1
+  CheckRemoteGrabbables: 0
+  RaycastRemoteGrabbables: 0
+  RaycastRemoteFrequency: 0
+  RemoteGrabbablesMustBeVisible: 0
+  RemoteCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
+--- !u!114 &7962601520663486344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7145242197238836673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 0
+  AverageVelocityCount: 3
 --- !u!1 &7174408694828975205
 GameObject:
   m_ObjectHideFlags: 0
@@ -12749,6 +12852,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoveCharacterWithCamera: 1
   RotateCharacterWithCamera: 1
+  ResizeCharacterHeightWithCamera: 1
   TrackingSpace: {fileID: 6127021433225030632}
   CameraRig: {fileID: 6127021433224969618}
   CenterEyeAnchor: {fileID: 6127021433224969622}
@@ -12757,7 +12861,6 @@ MonoBehaviour:
     m_Bits: 1281
   DistanceFromGround: 0
   DistanceFromGroundOffset: 0
-  CapsuleCenter: -0.25
   MinimumCapsuleHeight: 0.4
   MaximumCapsuleHeight: 3
   LastTeleportTime: 0
@@ -12893,12 +12996,13 @@ MonoBehaviour:
   ControlType: 0
   InitiateTeleportAction: {fileID: 0}
   AllowTeleportRotation: 1
+  ForceStraightArrow: 0
   MaxSlope: 70
   TeleportYOffset: 0
   FadeScreenOnTeleport: 1
   TeleportFadeSpeed: 10
   TeleportDelay: 0.2
-  ForceStraightArrow: 0
+  FrictionMaterial: {fileID: 0}
 --- !u!114 &4874214493576492213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13031,6 +13135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GravityEnabled: 1
   Gravity: {x: 0, y: -7.81, z: 0}
+  LabelToUpdate: {fileID: 0}
 --- !u!1 &7891184941685117152
 GameObject:
   m_ObjectHideFlags: 0
@@ -13639,7 +13744,13 @@ MonoBehaviour:
   FollowLeftFoot: {fileID: 3892806642259403359}
   FollowRightFoot: {fileID: 6288803599079329293}
   FollowHead: {fileID: 5291063842958360194}
-  FootYPosition: -1
+  PlayerTransform: {fileID: 0}
+  RaycastFeetPosition: 1
+  GroundedLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  RaycastDistance: 0.5
+  footOffset: 0.1
   IKActive: 1
   IKFeetActive: 0
   HideHead: 1
@@ -13650,7 +13761,7 @@ MonoBehaviour:
   HideLegs: 1
   HipsJoint: {fileID: 2361877849369854639}
   FollowPlayer: {fileID: 7869966891313185621}
-  HipOffset: -0.82
+  ApplyVelocityToAnimator: 1
   hideBoneScale: {x: 0.0001, y: 0.0001, z: 0.0001}
 --- !u!114 &5930224634387135829
 MonoBehaviour:

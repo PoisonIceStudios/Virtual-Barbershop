@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.Build;
 using UnityEngine;
 
 namespace BNG {
@@ -18,9 +17,10 @@ namespace BNG {
         void OnGUI() {
             GUILayout.Label("VRIF Integration Settings", EditorStyles.boldLabel);
 
+            VRIFSettings.XRITIntegration = EditorGUILayout.Toggle("XR Interaction Toolkit Integration", VRIFSettings.XRITIntegration);
             VRIFSettings.OculusIntegration = EditorGUILayout.Toggle("Oculus Integration", VRIFSettings.OculusIntegration);
             VRIFSettings.SteamVRIntegration = EditorGUILayout.Toggle("SteamVR Integration", VRIFSettings.SteamVRIntegration);
-            VRIFSettings.PicoIntegration = EditorGUILayout.Toggle("Pico Integration", VRIFSettings.PicoIntegration);
+            // VRIFSettings.PicoIntegration = EditorGUILayout.Toggle("Pico Integration (Legacy)", VRIFSettings.PicoIntegration);
 
             GUILayout.Label("", EditorStyles.boldLabel);
 
@@ -34,6 +34,22 @@ namespace BNG {
     }
 
     public class VRIFSettings {
+        public static bool XRITIntegration {
+            get {
+                return EditorPrefs.GetBool("XRITIntegration", false);
+            }
+            set {
+                EditorPrefs.SetBool("XRITIntegration", value);
+
+                if (value) {
+                    AddDefineSymbol("XRIT_INTEGRATION");
+                }
+                else {
+                    RemoveDefineSymbol("XRIT_INTEGRATION");
+                }
+            }
+        }
+
         public static bool OculusIntegration {
             get {
                 return EditorPrefs.GetBool("OculusIntegration", false);
@@ -83,8 +99,7 @@ namespace BNG {
         }
 
         static void AddDefineSymbol(string symbolName) {
-            var namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
-            string definesString = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
+            string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
 
             // Already included
             if(definesString.Contains(symbolName)) {
@@ -96,12 +111,11 @@ namespace BNG {
             allDefines.Add(symbolName);
             string result = string.Join(";", allDefines.ToArray());
 
-            PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, result);
+            PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, result);
         }
 
         static void RemoveDefineSymbol(string symbolName) {
-            var namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
-            string definesString = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
+            string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
 
             if(definesString.Contains(symbolName + ";")) {
                 definesString = definesString.Replace(symbolName + ";", "");
@@ -113,7 +127,7 @@ namespace BNG {
                 return;
             }
 
-            PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, definesString);
+            PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, definesString);
         }
     }
 }

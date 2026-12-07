@@ -16435,8 +16435,108 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3788683850514882369, guid: 6623f0affff300344b3d4e713b6bc5d2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1972213580936886223}
+    - targetCorrespondingSourceObject: {fileID: 1148868002446724812, guid: 6623f0affff300344b3d4e713b6bc5d2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1972213580936886222}
+    - targetCorrespondingSourceObject: {fileID: 8744334043065316982, guid: 6623f0affff300344b3d4e713b6bc5d2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1972213580936886225}
+    - targetCorrespondingSourceObject: {fileID: 1830997312040768312, guid: 6623f0affff300344b3d4e713b6bc5d2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1972213580936886224}
   m_SourcePrefab: {fileID: 100100000, guid: 6623f0affff300344b3d4e713b6bc5d2, type: 3}
+--- !u!1 &1972213580936886218 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1148868002446724812, guid: 6623f0affff300344b3d4e713b6bc5d2,
+    type: 3}
+  m_PrefabInstance: {fileID: 1972213580936886217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1972213580936886219 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3788683850514882369, guid: 6623f0affff300344b3d4e713b6bc5d2,
+    type: 3}
+  m_PrefabInstance: {fileID: 1972213580936886217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1972213580936886220 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1830997312040768312, guid: 6623f0affff300344b3d4e713b6bc5d2,
+    type: 3}
+  m_PrefabInstance: {fileID: 1972213580936886217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1972213580936886221 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8744334043065316982, guid: 6623f0affff300344b3d4e713b6bc5d2,
+    type: 3}
+  m_PrefabInstance: {fileID: 1972213580936886217}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1972213580936886222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972213580936886218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 0
+  AverageVelocityCount: 3
+--- !u!114 &1972213580936886223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972213580936886219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 0
+  AverageVelocityCount: 3
+--- !u!114 &1972213580936886224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972213580936886220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 1
+  AverageVelocityCount: 3
+--- !u!114 &1972213580936886225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972213580936886221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af758a17fb9c4f2b8cb30eb0e3c112a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BNG.VelocityTrackerFixed
+  trackingType: 0
+  controllerHand: 1
+  AverageVelocityCount: 3
 --- !u!114 &2829463114690603152
 MonoBehaviour:
   m_ObjectHideFlags: 0

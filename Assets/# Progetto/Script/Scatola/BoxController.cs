@@ -373,6 +373,7 @@ public class BoxController : MonoBehaviour
                     {
 
                         obj.gameObject.AddComponent<Rigidbody>();
+                        obj.gameObject.GetComponent<BNG.Grabbable>().UpdateRigidbodyReference();
 
                         if (addContinuosDynamic)
                         {

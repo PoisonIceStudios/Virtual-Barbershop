@@ -38,6 +38,8 @@ namespace BNG {
         // Used for tracking playspace rotation which may be needed to determine velocity of thrown objects
         GameObject playSpace;
 
+        protected virtual float DeltaTime => Time.deltaTime;
+
         void Start() {
             playSpace = GameObject.Find("TrackingSpace");
         }
@@ -57,10 +59,7 @@ namespace BNG {
 
         public virtual void UpdateVelocity() {
             // Update velocity based on current and previous position
-            // Usa fixedDeltaTime (non deltaTime) perche questo gira in FixedUpdate.
-            // Su VR i due valori divergono (90Hz render vs 50Hz physics) causando
-            // velocita calcolate errate e jitter durante il grab.
-            _velocity = (transform.position - _lastPosition) / Time.fixedDeltaTime;
+            _velocity = (transform.position - _lastPosition) / DeltaTime;
 
             // Add Linear Velocity
             previousVelocities.Add(GetVelocity());
@@ -77,8 +76,7 @@ namespace BNG {
             deltaRotation.ToAngleAxis(out angle, out axis);
             angle *= Mathf.Deg2Rad;
 
-            // Stesso fix: fixedDeltaTime invece di deltaTime in FixedUpdate
-            _angularVelocity = axis * angle * (1.0f / Time.fixedDeltaTime);
+            _angularVelocity = axis * angle * (1.0f / DeltaTime);
 
             // Add Angular Velocity
             previousAngularVelocities.Add(GetAngularVelocity());
@@ -96,6 +94,12 @@ namespace BNG {
                 return _velocity;
             }
 
+#if UNITY_WEBGL
+        // use manual tracking in WebXR, since XRInput isn't supported
+    return _velocity;
+#else 
+
+#endif
             // Try XR Input Velocity First
             Vector3 vel = InputBridge.Instance.GetControllerVelocity(controllerHand);
 
@@ -106,7 +110,7 @@ namespace BNG {
             else {
                 // Add the playspace rotation in if necessary
                 if(playSpace != null) {
-                    return playSpace.transform.rotation* vel;
+                    return playSpace.transform.rotation * vel;
                 }
 
                 return vel;

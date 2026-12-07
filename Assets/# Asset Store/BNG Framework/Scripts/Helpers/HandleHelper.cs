@@ -15,12 +15,11 @@ namespace BNG {
         /// The Transform that is following us
         /// </summary>
         public Transform HandleTransform;
-        public float ReturnVelocity = 10f;
 
-        Grabbable thisGrab;
-        Rigidbody rb;
-        bool didRelease = false;
-        Collider col;
+        protected Grabbable thisGrab;
+        protected Rigidbody rb;
+        protected bool didRelease = false;
+        protected Collider col;
 
         void Start() {
             thisGrab = GetComponent<Grabbable>();
@@ -34,42 +33,47 @@ namespace BNG {
             }
         }
 
-        Vector3 lastAngularVelocity;
+        protected Vector3 lastAngularVelocity;
 
-        void Update() {
+        void FixedUpdate() {
 
             if(!thisGrab.BeingHeld) {
-                if(!didRelease) {
-
-                    //col.enabled = false;
-                    transform.localRotation = Quaternion.identity;
-                   // rb.velocity = Vector3.zero;
-                   // rb.angularVelocity = Vector3.zero;
-
-             //       transform.position = Vector3.Lerp(transform.position, HandleTransform.position, Time.deltaTime * ReturnVelocity);
-
-                    if (transform.localPosition != Vector3.zero)
-                    {
-                        transform.localPosition = Vector3.Lerp(transform.localPosition, Vector3.zero, Time.deltaTime * ReturnVelocity);
-                    } else
-                    {
-                        didRelease = true;
-                    }
-
-
+                if(!didRelease && UpdateReleaseState()) {
+                    col.enabled = true;
+                    StartCoroutine(doRelease());
+                    didRelease = true;
                 }
             }
             else {
-
-                // Object is being held, need to fire release
-                didRelease = false;
-
-                // Check Break Distance since we are always holding the helper
-                if (thisGrab.BreakDistance > 0 && Vector3.Distance(transform.position, HandleTransform.position) > thisGrab.BreakDistance) {
-                    thisGrab.DropItem(false, false);
-                }
-
+                UpdateGrabbedState();
             }
+        }
+
+        protected virtual bool UpdateReleaseState() {
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = Vector3.one;
+
+            if(!rb.isKinematic) {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+
+            if (ParentRigid && !ParentRigid.isKinematic) {
+                ParentRigid.angularVelocity = lastAngularVelocity * 20;
+            }
+
+            return true;
+        }
+
+        protected virtual void UpdateGrabbedState() {
+            didRelease = false;
+
+            if (thisGrab.BreakDistance > 0 && Vector3.Distance(transform.position, HandleTransform.position) > thisGrab.BreakDistance) {
+                thisGrab.DropItem(false, false);
+            }
+
+            lastAngularVelocity = rb.angularVelocity * -1;
         }
 
         private void OnCollisionEnter(Collision collision) {
@@ -77,7 +81,17 @@ namespace BNG {
             Physics.IgnoreCollision(col, collision.collider, true);
         }
 
+        IEnumerator doRelease() {
 
+            //for(int x = 0; x < 120; x++) {
+            //    ParentRigid.angularVelocity = new Vector3(10, 1000f, 50);
+            //    yield return new WaitForFixedUpdate();
+            //}
+
+            yield return new WaitForSeconds(1f);
+
+            col.enabled = true;
+        }
     }
 }
 

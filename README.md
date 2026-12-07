@@ -13,6 +13,7 @@ VirtualBarbershop/   # Progetto Unity
 
 ## Requisiti
 
-- Unity 2022.x o superiore
-- Meta Quest SDK
+- Unity 6000.3.11f1
+- Meta XR All-in-One SDK 210.0.0
+- VR Interaction Framework (BNG) 3.0.4
 - Android Build Support

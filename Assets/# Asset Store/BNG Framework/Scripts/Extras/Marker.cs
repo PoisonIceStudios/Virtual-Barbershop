@@ -135,13 +135,6 @@ namespace BNG {
             Gizmos.color = Color.green;
             Gizmos.DrawLine(RaycastStart.position, RaycastStart.position + RaycastStart.up * RaycastLength);
         }
-
-        public void UnparentTappo(GameObject Oggetto)
-        {
-            Oggetto.transform.parent = null;
-        }
-
-
     }
 }
 

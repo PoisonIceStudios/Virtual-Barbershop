@@ -139,6 +139,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 2871499900244753585}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -146,6 +153,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &2168718331434850623
 GameObject:
   m_ObjectHideFlags: 0
@@ -195,6 +204,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 2871499900244753585}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -202,6 +218,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &2385534624303125195
 GameObject:
   m_ObjectHideFlags: 0
@@ -509,6 +527,7 @@ MonoBehaviour:
   AngularVelocitySnapDoor: 0.95
   angle: 0
   AngularVelocity: 0
+  DoorIsLocked: 0
   lockPos: 0
 --- !u!1 &2871499900991950829
 GameObject:
@@ -615,6 +634,7 @@ MonoBehaviour:
   RemoteGrabbable: 0
   RemoteGrabMechanic: 0
   RemoteGrabDistance: 1
+  CanDropMidGrab: 0
   ThrowForceMultiplier: 2
   ThrowForceMultiplierAngular: 1.5
   BreakDistance: 1
@@ -652,6 +672,7 @@ MonoBehaviour:
   MoveVelocityForce: 3000
   MoveAngularVelocityForce: 90
   LastGrabTime: 0
+  LastRemoteGrabTime: 0
   LastDropTime: 0
   AddControllerVelocityOnDrop: 1
   collisions: []
@@ -665,7 +686,6 @@ MonoBehaviour:
   - {fileID: 2168718331392019834}
   - {fileID: 8361590884008802803}
   UseCustomInspector: 1
-  rigid: {fileID: 0}
   lastFlickTime: 0
   FlickForce: 1
 --- !u!114 &2871499900991950826
@@ -677,12 +697,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2871499900991950829}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbc0141ad1a5df74aac7678efafbea51, type: 3}
+  m_Script: {fileID: 11500000, guid: e405886c7cbb4b008a3c2b8d8678b144, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ParentRigid: {fileID: 2871499900650828526}
   HandleTransform: {fileID: 2871499901352358221}
   ReturnVelocity: 10
+  ReturnMinDistance: 0.1
 --- !u!1 &2871499901352358220
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,6 +998,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 2871499900244753585}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -984,6 +1012,8 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}
 --- !u!1 &7559534680014548900
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,6 +1153,13 @@ MonoBehaviour:
   HandPose: 0
   LeftHandIsValid: 1
   RightHandIsValid: 1
+  InvertLeftHand: 0
+  InvertLeftPositionX: 1
+  InvertLeftPositionY: 0
+  InvertLeftPositionZ: 0
+  InvertLeftEulerX: 0
+  InvertLeftEulerY: 1
+  InvertLeftEulerZ: 1
   HandPosition: {fileID: 2871499900244753585}
   MaxDegreeDifferenceAllowed: 180
   IndexBlendMin: 0
@@ -1130,3 +1167,5 @@ MonoBehaviour:
   ThumbBlendMin: 0
   ThumbBlendMax: 0
   ShowAngleGizmo: 1
+  LeftHandPreviewPrefab: {fileID: 0}
+  RightHandPreviewPrefab: {fileID: 0}

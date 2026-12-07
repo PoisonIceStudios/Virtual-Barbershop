@@ -1,46 +1,34 @@
-Per fixare il funzionamento del mouse cancellare la riga 77 di VRUISystem.cs e sostituirla con:
+VRIF / BNG 3.0.4 - personalizzazioni Virtual Barbershop
+======================================================
 
-GameObject.Find("CanvasPausa").GetComponent<Canvas>().worldCamera = cameraCaster;
+Usare le classi in Assets/# Progetto/Script/FixedScript:
 
+- SnapZone_Backup: eredita da BNG.SnapZone. Mantiene la scala degli oggetti durante snap/release, usa filtri HashSet ed evita suono snap e suono/eventi detach al primo setup.
+- HandleHelperFixed: eredita da HandleHelper. Ritorno graduale con ReturnVelocity e ReturnMinDistance, gestione collider e BreakDistance.
+- FixHandleHelper: resta un componente progettuale distinto; conserva FixClose, IsPosition, CloseValue e il blocco dei constraint.
+- VelocityTrackerFixed: eredita da VelocityTracker e usa Time.fixedDeltaTime tramite l'hook DeltaTime.
+- HandControllerFixed: eredita da HandController e ripristina l'Animator quando mancano HandPose/HandPoser/AutoPoser.
 
-Per fixare il bug della scala cancellare tutti i riferimenti ".scale" dello script "SnapZone.cs"
+RemoteGrabber usa la classe ufficiale BNG.RemoteGrabber in Scripts/Core. Il GUID storico 41d0df6a3b401c64583949696b1dba43 deve restare invariato. Nei contenuti preesistenti TriggerRequiresRaycast deve essere false. Non ricreare il duplicato in FixedScript.
 
+Grabber usa VelocityTrackerFixed aggiunto agli stessi GameObject e assegnato al campo velocityTracker. Dopo aver aggiunto o ricreato un Rigidbody, gli script delle scatole chiamano Grabbable.UpdateRigidbodyReference(); non accedere al vecchio campo pubblico rigid e non ripristinare il cambio Awake -> OnEnable.
 
-Per far funzionare static batchinbg su istantiate bisogna impostare il cliente come: "Read\Write"
+Hook tecnici nei file VRIF 3.0.4
+--------------------------------
+Questi hook non contengono logica di gioco, ma permettono l'ereditarieta:
 
+- SnapZone.cs: UpdateHeldItemScale, ResetHeldItemScale, MatchesNameFilters, PlaySnapSound, NotifyItemDetached.
+- HandleHelper.cs: UpdateReleaseState, UpdateGrabbedState; campi thisGrab, rb, didRelease, col e lastAngularVelocity protected.
+- VelocityTracker.cs: proprieta virtuale DeltaTime.
 
-Per far funzionare la scatola, bisogna modificare il metodo void di "Grabbable.cs" e cambiare void Awake con void OnEnable.
+Per un futuro aggiornamento VRIF:
 
-Aggiungeresu Grabber.cs dopo la riga 2105 il codice: 
-g.HandsGraphics.transform.SetSiblingIndex(0);
+1. Fare backup di Packages, ProjectSettings, BNG, FixedScript, scene e prefab.
+2. Confrontare il nuovo pacchetto ufficiale con quello precedente e con gli hook elencati.
+3. Non sovrascrivere i .meta esistenti. Mantenere soprattutto il GUID RemoteGrabber indicato sopra.
+4. Conservare i nuovi membri e i fix ufficiali; non riportare vecchi hack se il comportamento e gia coperto.
+5. Se il vendor cambia i punti elencati, ricreare soltanto gli hook tecnici necessari e ricompilare dopo ogni gruppo.
+6. Verificare che i componenti nei prefab e nelle scene usino le classi derivate, senza componenti base e derivati contemporaneamente attivi.
+7. Verificare snap/release, scala, eventi iniziali, remote grab, scatole/Rigidbody, ritorno handle, velocity e pose mani in Play Mode e su dispositivo fisico quando disponibile.
 
-
-Aggiungi queste funzioni su Grabber.cs:
-
-void ToggleRenderersAndColliders(Transform parent, bool enable)
-    {
-        // Attiva o disattiva il renderer e il collider dell'oggetto corrente, se presenti
-        Renderer renderer = parent.GetComponent<Renderer>();
-        Collider collider = parent.GetComponent<Collider>();
-
-        if (renderer != null)
-            renderer.enabled = enable;
-
-        if (collider != null)
-            collider.enabled = enable;
-
-        // Richiama la funzione ricorsivamente per tutti i figli
-        for (int i = 0; i < parent.childCount; i++)
-        {
-            Transform child = parent.GetChild(i);
-            ToggleRenderersAndColliders(child, enable);
-        }
-    }
-}
-
-    e sostituisci la riga 595 con questo: ToggleRenderersAndColliders(HandsGraphics.gameObject.transform, false);
-    e scrivere sotto la riga 590 (ResetHandGraphics();)  questo: ToggleRenderersAndColliders(HandsGraphics.gameObject.transform, true);
-
-
-
-    Successivamente commentare anche la riga 1703 "ResetParent();"
+Il report completo e l'inventario sono in .agent-docs/systems/bng-customizations.md e .agent-docs/upgrades/meta-bng-210.md.

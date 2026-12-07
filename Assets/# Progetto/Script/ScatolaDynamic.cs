@@ -251,7 +251,7 @@ public class ScatolaDynamic : MonoBehaviour
                             item.AddComponent<Rigidbody>();
                             item.GetComponent<Rigidbody>().interpolation = RigidbodyInterpolation.Extrapolate;
                             item.GetComponent<Rigidbody>().collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-                            item.GetComponent<BNG.Grabbable>().rigid = item.GetComponent<Rigidbody>();
+                            item.GetComponent<BNG.Grabbable>().UpdateRigidbodyReference();
                             item.GetComponent<Rigidbody>().mass = 0f;
                             item.GetComponent<BNG.Grabbable>().RemoteGrabbable = false; // DAMIANO
                         }

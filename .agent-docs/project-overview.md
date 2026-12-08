@@ -3,7 +3,7 @@
 Last updated: 2026-12-07
 
 - **Nome:** Virtual Barbershop; publisher configurato: PoisonIce Studios.
-- **Piattaforma:** Meta Quest / Horizon OS, build Android ARM64 con IL2CPP; configurazione Standalone presente per l’Editor.
+- **Piattaforma:** Meta Quest / Horizon OS, build Android ARM64 con IL2CPP, Vulkan, compressione ASTC e entry point Activity; configurazione Standalone presente per l’Editor.
 - **Editor:** Unity `6000.3.11f1`.
 - **Rendering:** URP `17.3.0`, shader Graph personalizzati, specchi e ottimizzazioni specifiche per capelli.
 - **XR:** OpenXR `1.16.1`, XR Management `4.5.4`, Meta XR All-in-One `201.0.0` prima dell’upgrade; BNG/VRIF gestisce locomozione, presa, mani e UI VR.

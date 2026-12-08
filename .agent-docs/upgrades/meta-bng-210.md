@@ -95,3 +95,17 @@ Vedere [Development Tools](../systems/development-tools.md). Meta XR CLI `1.11.0
 - Tutorial corretto con `Hair=11`, `InvisibleHair=21` e culling mask che esclude InvisibleHair.
 - Test ripetuto su entrambe le scene: componente su `# Script`, camera collegata, 72 Hz, un cliente con 15 gruppi registrati e casi davanti/dietro la testa superati. Compilazione finale senza errori.
 - Backup in `Builds/UpgradeWork/pre-optimizer-move`.
+
+## Checklist Android e sottotitoli
+
+- Entry point cambiato da GameActivity ad Activity per il problema ANR della versione Unity corrente; compressione ASTC e Vulkan configurati.
+- Dynamic Resolution attivato sui quattro rig correnti, con i range Quest 2/Quest 3 suggeriti dalla checklist.
+- On-Tile Post Process aggiunto a `ForwardRenderer-LowQuality` tramite `OnTilePostProcessFeatureSafe`: la classe derivata evita gli errori su DX11 e lascia il percorso base su Vulkan/Metal/D3D12.
+- Subsampled Layout applicato. Il supporto Scene, non usato dal gioco, è stato disattivato invece di richiedere un permesso runtime inutile.
+- AndroidManifest rigenerato tramite la SDK Store-compatible in silent mode; `IsManifestOutdated` restituisce `false`.
+- Sottotitoli aggiornati senza cambiare il componente `TextMeshPro` o il flusso `Sottotitoli`: eliminata la camera Overlay dalla stack e spostato `# Subtitles` sotto `CenterEyeAnchor`, mantenendo posizione/scala originali.
+- Play Mode e catture su Career e Tutorial: testo `TEST SOTTOTITOLI` visibile, stack vuota, posizione/scala confermate e zero errori.
+- Dopo il primo test è stata aggiunta una soluzione anti-occlusione senza camera stack: materiale `SubtitlesOverlay.mat` con copia dello shader TMP Mobile, `ZTest Always`, `ZWrite Off` e coda Overlay. Font, atlas, contorno nero e impostazioni restano quelli originali.
+- Verifica con un cubo opaco temporaneo posto tra camera e testo (`z=0.5` contro testo `z=0.881`): in entrambe le scene il testo resta visibile sopra l’ostacolo. Compilazione finale senza errori; nessun OVROverlayCanvas aggiunto.
+- Eccezioni lasciate aperta scelta: Controllers Only, OVROverlayCanvas per UI/testi e Non-Directional lightmaps. Data Use Checkup e App ID/package restano attività manuali esterne.
+- Nessun Meta XR Simulator o MCP usato.

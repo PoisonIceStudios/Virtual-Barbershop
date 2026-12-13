@@ -55,7 +55,13 @@ namespace BNG {
         // Start is called before the first frame update
         void Start() {
             if(SetFixedDelta) {
-                Time.fixedDeltaTime = (Time.timeScale / UnityEngine.XR.XRDevice.refreshRate);
+                var displaySubsystems = new List<UnityEngine.XR.XRDisplaySubsystem>();
+                SubsystemManager.GetSubsystems(displaySubsystems);
+                float refreshRate = 72f;
+                if (displaySubsystems.Count > 0)
+                    displaySubsystems[0].TryGetDisplayRefreshRate(out refreshRate);
+                if (refreshRate <= 0f) refreshRate = 72f;
+                Time.fixedDeltaTime = Time.timeScale / refreshRate;
             }
 
             originalFixedDelta = Time.fixedDeltaTime;

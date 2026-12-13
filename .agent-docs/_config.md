@@ -1,6 +1,6 @@
 ---
 last_full_scan: 2026-12-07
-last_update: 2026-12-07
+last_update: 2026-12-08
 documented_systems:
   - xr-interaction
   - gameplay

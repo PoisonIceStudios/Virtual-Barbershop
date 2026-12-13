@@ -1,6 +1,6 @@
 # BNG Customizations
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## Metodo di inventario
 
@@ -32,3 +32,11 @@ Le differenze riguardano soprattutto Input System, ricerca oggetti, `linearVeloc
 ## Regola di aggiornamento
 
 Le nuove classi in FixedScript devono contenere la logica personalizzata e usare override. Se membri privati del vendor impediscono l’estensione, sono ammessi solo hook protetti/virtuali minimi e documentati. Ogni componente sostituito richiede migrazione dei valori/eventi e controllo dei GUID in scene, prefab e override; una compilazione pulita non è sufficiente.
+
+
+## Cleanup compatibilità Unity 6 — 2026-12-08
+
+- Migrate tutte le occorrenze segnalate di `FindObjectOfType` a `FindFirstObjectByType` e di `FindObjectsOfType` a `FindObjectsByType(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID)`, conservando selezione degli oggetti attivi e ordinamento originale.
+- `TimeController` legge il refresh rate tramite `XRDisplaySubsystem`, con fallback a 72 Hz; `IntegrationsEditor` usa `NamedBuildTarget` per gli scripting define.
+- `VRUISystem` imposta `stereoTargetEye` soltanto con la pipeline built-in, evitando il warning non supportato da URP.
+- Backup in `Builds/UpgradeWork/pre-bng-warning-cleanup`. Compilazione finale senza errori o warning; test runtime BNG e Play Mode di Intro, Menu, Loading, Career e Tutorial superati senza emulatore.

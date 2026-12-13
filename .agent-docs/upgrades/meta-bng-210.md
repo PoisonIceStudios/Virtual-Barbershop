@@ -1,6 +1,6 @@
 # Meta XR / BNG Upgrade Report
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## Scope e versioni iniziali
 
@@ -109,3 +109,12 @@ Vedere [Development Tools](../systems/development-tools.md). Meta XR CLI `1.11.0
 - Verifica con un cubo opaco temporaneo posto tra camera e testo (`z=0.5` contro testo `z=0.881`): in entrambe le scene il testo resta visibile sopra l’ostacolo. Compilazione finale senza errori; nessun OVROverlayCanvas aggiunto.
 - Eccezioni lasciate aperta scelta: Controllers Only, OVROverlayCanvas per UI/testi e Non-Directional lightmaps. Data Use Checkup e App ID/package restano attività manuali esterne.
 - Nessun Meta XR Simulator o MCP usato.
+
+
+## Cleanup warning BNG — 2026-12-08
+
+- Rimossi tutti i warning CS0618 segnalati: ricerche di singoli oggetti migrate a `FindFirstObjectByType`, ricerche multiple a `FindObjectsByType` con soli oggetti attivi e ordinamento `InstanceID`, equivalente al comportamento precedente.
+- `TimeController` usa `XRDisplaySubsystem.TryGetDisplayRefreshRate` e mantiene il fallback a 72 Hz. `IntegrationsEditor` usa `NamedBuildTarget` per leggere e scrivere gli scripting define.
+- La guardia built-in per `VRUISystem.cameraCaster.stereoTargetEye` elimina anche il warning URP senza alterare il rendering supportato.
+- Backup in `Builds/UpgradeWork/pre-bng-warning-cleanup`. Compilazione fresca: zero errori e zero warning. Test runtime dei Grabber, Canvas, VRUtils, VRUISystem e fixed delta superati; Play Mode verificato su Intro, Menu, Loading, Career e Tutorial senza errori.
+- Nessun Meta XR Simulator, emulatore o MCP usato.

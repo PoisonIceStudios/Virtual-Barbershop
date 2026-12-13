@@ -205,7 +205,7 @@ namespace BNG {
             }
             else {
                 // Fall back to all grabbers
-                grabs = FindObjectsOfType<Grabber>();
+                grabs = FindObjectsByType<Grabber>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
             }
 
             // Check grabber assignment

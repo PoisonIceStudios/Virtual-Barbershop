@@ -32,3 +32,10 @@ Per un futuro aggiornamento VRIF:
 7. Verificare snap/release, scala, eventi iniziali, remote grab, scatole/Rigidbody, ritorno handle, velocity e pose mani in Play Mode e su dispositivo fisico quando disponibile.
 
 Il report completo e l'inventario sono in .agent-docs/systems/bng-customizations.md e .agent-docs/upgrades/meta-bng-210.md.
+
+
+Compatibilita Unity 6 - 2026-12-08
+----------------------------------
+Le ricerche oggetti nei file VRIF indicati dal compilatore usano FindFirstObjectByType oppure FindObjectsByType con FindObjectsInactive.Exclude e FindObjectsSortMode.InstanceID, mantenendo attivi e ordinamento originali. TimeController legge il refresh rate tramite XRDisplaySubsystem con fallback a 72 Hz. IntegrationsEditor usa NamedBuildTarget per gli scripting define. VRUISystem imposta stereoTargetEye solo con la pipeline built-in, evitando il warning URP.
+
+Backup precedente: Builds/UpgradeWork/pre-bng-warning-cleanup. Compilazione senza errori o warning; test runtime BNG e Play Mode delle cinque scene di build superati senza emulatore. Nei futuri aggiornamenti conservare queste migrazioni di compatibilita o le equivalenti API supportate dalla versione Unity in uso.

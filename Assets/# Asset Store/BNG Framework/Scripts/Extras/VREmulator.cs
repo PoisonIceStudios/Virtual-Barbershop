@@ -144,7 +144,7 @@ namespace BNG {
             leftControllerTranform = GameObject.Find("LeftControllerAnchor").transform;
             rightControllerTranform = GameObject.Find("RightControllerAnchor").transform;
 
-            player = FindObjectOfType<BNGPlayerController>();
+            player = FindFirstObjectByType<BNGPlayerController>();
 
             if (player) {
                 // Use this to keep our head up high
@@ -473,7 +473,7 @@ namespace BNG {
         void checkGrabbers() {
             // Find Grabber Left
             if (grabberLeft == null || !grabberLeft.isActiveAndEnabled) {
-                Grabber[] grabbers = FindObjectsOfType<Grabber>();
+                Grabber[] grabbers = FindObjectsByType<Grabber>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
 
                 for (var x = 0; x < grabbers.Length; x++) {
                     if (grabbers[x] != null && grabbers[x].isActiveAndEnabled && grabbers[x].HandSide == ControllerHand.Left) {
@@ -484,7 +484,7 @@ namespace BNG {
 
             // Find Grabber Right
             if (grabberRight == null || !grabberRight.isActiveAndEnabled) {
-                Grabber[] grabbers = FindObjectsOfType<Grabber>();
+                Grabber[] grabbers = FindObjectsByType<Grabber>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
                 for (var x = 0; x < grabbers.Length; x++) {
                     if (grabbers[x] != null && grabbers[x].isActiveAndEnabled && grabbers[x].HandSide == ControllerHand.Right) {
                         grabberRight = grabbers[x];

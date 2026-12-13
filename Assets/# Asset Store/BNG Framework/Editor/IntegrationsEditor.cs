@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEngine;
 
 namespace BNG {
@@ -99,7 +100,8 @@ namespace BNG {
         }
 
         static void AddDefineSymbol(string symbolName) {
-            string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+            NamedBuildTarget namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+            string definesString = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
 
             // Already included
             if(definesString.Contains(symbolName)) {
@@ -111,11 +113,12 @@ namespace BNG {
             allDefines.Add(symbolName);
             string result = string.Join(";", allDefines.ToArray());
 
-            PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, result);
+            PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, result);
         }
 
         static void RemoveDefineSymbol(string symbolName) {
-            string definesString = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+            NamedBuildTarget namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup);
+            string definesString = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
 
             if(definesString.Contains(symbolName + ";")) {
                 definesString = definesString.Replace(symbolName + ";", "");
@@ -127,7 +130,7 @@ namespace BNG {
                 return;
             }
 
-            PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, definesString);
+            PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, definesString);
         }
     }
 }

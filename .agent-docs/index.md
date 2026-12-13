@@ -1,6 +1,6 @@
 # Virtual Barbershop — Agent Documentation
 
-> Last updated: 2026-12-07
+> Last updated: 2026-12-08
 
 ## Quick Context
 

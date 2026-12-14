@@ -1,11 +1,13 @@
 # Rendering Optimization
 
-Last updated: 2026-12-07
+Last updated: 2026-12-14
 
-- `Rendering/OculusQuestOptimizer.cs` risiede sul GameObject `# Script`, imposta il target a 72 Hz quando richiesto e alterna i layer dei gruppi di capelli in base all’occlusione della testa. La camera viene risolta esplicitamente da `CenterEyeAnchor`; il componente non richiede più una Camera sullo stesso GameObject.
-- `Gameplay` e `HairManager` trovano l’optimizer tramite `FindAnyObjectByType`, senza dipendere dalla sua posizione nella gerarchia.
-- Career e Tutorial usano `Hair` (layer 11) e `InvisibleHair` (layer 21); la camera Tutorial esclude InvisibleHair dal culling mask.
-- `HairManager` combina i capelli in chunk per materiale e ricostruisce solo i gruppi modificati; i capelli estratti per spray/schiuma restano renderer individuali.
-- Gli shader in `Assets/# Progetto/Shader` coprono capelli Quest, specchi, schiuma, vetro, outline e trasparenze.
-- AkilliMum fornisce shader/specchi aggiuntivi; il progetto usa URP, quindi API Built-in deprecate non vanno reintrodotte.
+- `Rendering/OculusQuestOptimizer.cs` risiede su `# Script`, imposta il target a 72 Hz quando richiesto e alterna `HairLayer` (11) e `InvisibleHairLayer` (21) dei gruppi combinati in base alla posizione della camera rispetto alla testa. La camera è risolta da `CenterEyeAnchor`.
+- `Gameplay` e `HairManager` trovano l’optimizer tramite `FindAnyObjectByType`; `HairManager` registra i gruppi combinati e le posizioni delle ciocche. Non cambiare i layer dei renderer individuali estratti per spray/schiuma.
+- `HairManager` combina in chunk da 100 per materiale. Il Cliente1 aggiornato produce 111 gruppi/draw call per capelli invece di oltre 10.000 renderer; la colorazione può aggiungere un gruppo per il nuovo materiale. All’avvio la cache viene ricostruita se contiene riferimenti nulli o non coincide più con la gerarchia: una cache stale non deve lasciare attivi i renderer individuali.
+- I tagli notificano subito `HairManager.MarkHairDeleted`; i gruppi modificati vengono ricostruiti uno per `LateUpdate` e quelli vuoti disattivati. Dopo ogni rebuild, `UpdateCombinedGroup` sostituisce le posizioni usate dall’occlusione, eliminando ciocche tagliate o temporaneamente estratte.
+- Verifica finale: spawn con 111 gruppi e 10.960 posizioni registrate, zero renderer individuali attivi tranne le 6 sopracciglia; occlusione 79 visibili/32 nascosti → 78/33 → 79/32. Un taglio distribuito su migliaia di ciocche e i successivi rebuild non hanno riattivato renderer individuali né lasciato gruppi sporchi. Un reload del dominio durante Play Mode richiede comunque il riavvio del Play Mode prima di valutare il sistema.
+- Il test finale nell’editor riporta 162 draw call, 32 SetPass e 75.720 triangoli dopo i tagli fisici. Il riferimento Meta per Quest 2 è 80–200 draw call in scene busy e 750.000–1.000.000 triangoli; questi dati non sostituiscono un profiling sul visore. Fonte: https://developers.meta.com/vr/documentation/unity/unity-perf e https://developers.meta.com/vr/documentation/unity/po-draw-call-analysis/.
+- Gli shader in `Assets/# Progetto/Shader` coprono capelli Quest, specchi, schiuma, vetro, outline e trasparenze. AkilliMum fornisce shader/specchi aggiuntivi; il progetto usa URP.
 - `memoryPreloader.cs` e il preload/spawn differito in ComputerOS riducono hitch; `_TEMP/TestStaticBatchingRealtime` è materiale di prova, non il sistema principale.
+- Nessun dispositivo Meta era connesso durante i test; nessun emulatore è stato avviato. Il test su Quest 2 fisico resta necessario per confermare frame time, memoria e comportamento durante le sessioni lunghe.

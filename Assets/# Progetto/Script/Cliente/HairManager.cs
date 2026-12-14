@@ -63,6 +63,25 @@ public class HairManager : MonoBehaviour
     public void SetSpray(string hairName) => GetOrCreateState(hairName).spray = true;
     public void SetOil(string hairName)   => GetOrCreateState(hairName).oil   = true;
 
+    public void MarkHairDeleted(GameObject hair)
+    {
+        if (hair != null && hairNameToIndex.TryGetValue(hair.name, out int idx))
+            MarkHairDeleted(idx);
+    }
+
+    private void MarkHairDeleted(int idx)
+    {
+        if (cachedHairData == null || idx < 0 || idx >= cachedHairData.Length) return;
+        if (cachedHairData[idx].destroyed) return;
+
+        cachedHairData[idx].destroyed = true;
+        cachedHairData[idx].extracted = false;
+        if (individualRenderers[idx] != null)
+            individualRenderers[idx].enabled = false;
+        if (hairIndexToGroup.TryGetValue(idx, out CombinedGroup group))
+            group.dirty = true;
+    }
+
     public void ApplySchiuma(string hairName, MeshRenderer mr, MeshFilter mf)
     {
         if (meshSchiuma == null || materialeSchiuma == null) return;
@@ -192,6 +211,7 @@ public class HairManager : MonoBehaviour
     {
         if (objectLength == 0) return;
 
+        maxHairsPerGroup = Mathf.Max(1, maxHairsPerGroup);
         cachedHairData      = new CachedHairData[objectLength];
         individualRenderers = new MeshRenderer[objectLength];
         Matrix4x4 rootInverse = transform.worldToLocalMatrix;
@@ -283,7 +303,7 @@ public class HairManager : MonoBehaviour
 
     private void RebuildGroupMesh(CombinedGroup group)
     {
-        List<CombineInstance> combines = new();
+        List<CombineInstance> combines = new(group.hairIndices.Count);
 
         foreach (int idx in group.hairIndices)
         {
@@ -428,19 +448,17 @@ public class HairManager : MonoBehaviour
         {
             if (cachedHairData[i].mesh == null || cachedHairData[i].destroyed) continue;
             if (meshObject[i] == null)
-            {
-                cachedHairData[i].destroyed = true;
-                if (hairIndexToGroup.TryGetValue(i, out CombinedGroup fallbackGroup))
-                    fallbackGroup.dirty = true;
-            }
+                MarkHairDeleted(i);
         }
         destroyScanIndex = scanEnd >= objectLength ? 0 : scanEnd;
 
         // Ricostruisci solo i gruppi sporchi (spray, schiuma, capelli tagliati)
         foreach (CombinedGroup group in combinedGroups)
         {
-            if (group.dirty)
-                RebuildGroupMesh(group);
+            if (!group.dirty) continue;
+            RebuildGroupMesh(group);
+            RefreshOptimizerGroup(group);
+            break;
         }
     }
 
@@ -521,43 +539,62 @@ public class HairManager : MonoBehaviour
         foreach (MeshRenderer mr in GetComponentsInChildren<MeshRenderer>(true))
         {
             GameObject go = mr.gameObject;
-            if (go.CompareTag(tagCapelliLunghi))
+            if (go.CompareTag(tagCapelliLunghi)) longHairList.Add(go);
+            else if (go.CompareTag(tagCapelliCorti)) shortHairList.Add(go);
+            else if (go.CompareTag(tagSopracciglia)) sopraccigliaList.Add(go);
+        }
+
+        bool rebuildCache = meshObject.Count != longHairList.Count + shortHairList.Count ||
+                            sopracciglia == null || sopracciglia.Length != sopraccigliaList.Count;
+        if (!rebuildCache)
+        {
+            foreach (GameObject go in meshObject)
             {
-                longHairList.Add(go);
-                Color c = ReadMaterialColor(mr.sharedMaterial);
-                HairState s = GetOrCreateState(go.name);
-                s.colorBase    = c;
-                s.colorCurrent = c;
+                if (go != null) continue;
+                rebuildCache = true;
+                break;
             }
-            else if (go.CompareTag(tagCapelliCorti))
+        }
+        if (!rebuildCache)
+        {
+            foreach (GameObject go in sopracciglia)
             {
-                shortHairList.Add(go);
-                Color c = ReadMaterialColor(mr.sharedMaterial);
-                HairState s = GetOrCreateState(go.name);
-                s.colorBase    = c;
-                s.colorCurrent = c;
-            }
-            else if (go.CompareTag(tagSopracciglia))
-            {
-                sopraccigliaList.Add(go);
+                if (go != null) continue;
+                rebuildCache = true;
+                break;
             }
         }
 
-        longHairList  = longHairList .OrderBy(o => o.name, new AlphanumComparatorFast()).ToList();
-        shortHairList = shortHairList.OrderBy(o => o.name, new AlphanumComparatorFast()).ToList();
+        if (rebuildCache)
+        {
+            longHairList  = longHairList.OrderBy(o => o.name, new AlphanumComparatorFast()).ToList();
+            shortHairList = shortHairList.OrderBy(o => o.name, new AlphanumComparatorFast()).ToList();
 
-        meshObject.Clear();
-        meshObject.AddRange(longHairList);
-        meshObject.AddRange(shortHairList);
+            meshObject.Clear();
+            meshObject.AddRange(longHairList);
+            meshObject.AddRange(shortHairList);
+            sopracciglia = sopraccigliaList.ToArray();
+            Debug.LogWarning($"[{nomeCliente}] Cache capelli rigenerata: riferimenti mancanti o gerarchia modificata.", this);
+        }
 
-        sopracciglia = sopraccigliaList.ToArray();
+        foreach (GameObject go in meshObject)
+        {
+            if (go == null) continue;
+            MeshRenderer mr = go.GetComponent<MeshRenderer>();
+            if (mr == null) continue;
+            Color c = ReadMaterialColor(mr.sharedMaterial);
+            HairState s = GetOrCreateState(go.name);
+            s.colorBase    = c;
+            s.colorCurrent = c;
+        }
+
         objectLength = meshObject.Count;
 
         punteggioTotaleInizio = objectLength * 4;
         punteggioTotale       = objectLength * 4;
 
         Debug.Log($"[{nomeCliente}] Awake | longHair={longHairList.Count}" +
-                  $" shortHair={shortHairList.Count} sopracciglia={sopraccigliaList.Count}" +
+                  $" shortHair={shortHairList.Count} sopracciglia={sopracciglia.Length}" +
                   $" | objectLength={objectLength}");
 
         if (hairStyle == null)
@@ -625,7 +662,7 @@ public class HairManager : MonoBehaviour
             var positions = new List<Vector3>(group.hairIndices.Count);
             foreach (int idx in group.hairIndices)
             {
-                if (meshObject[idx] != null)
+                if (meshObject[idx] != null && !cachedHairData[idx].destroyed && !cachedHairData[idx].extracted)
                     positions.Add(meshObject[idx].transform.position);
             }
 
@@ -637,6 +674,20 @@ public class HairManager : MonoBehaviour
         }
 
         optimizer.RegisterCombinedGroups(groupInfos);
+    }
+
+    private void RefreshOptimizerGroup(CombinedGroup group)
+    {
+        OculusQuestOptimizer optimizer = FindOptimizer();
+        if (optimizer == null || group.meshRenderer == null) return;
+
+        var positions = new List<Vector3>(group.hairIndices.Count);
+        foreach (int idx in group.hairIndices)
+        {
+            if (meshObject[idx] != null && !cachedHairData[idx].destroyed && !cachedHairData[idx].extracted)
+                positions.Add(meshObject[idx].transform.position);
+        }
+        optimizer.UpdateCombinedGroup(group.meshRenderer, positions.ToArray());
     }
 
     // ─────────────────────────────────────────────────────────────────────

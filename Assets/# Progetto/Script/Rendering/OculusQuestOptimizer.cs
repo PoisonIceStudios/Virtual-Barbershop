@@ -185,6 +185,26 @@ public class OculusQuestOptimizer : MonoBehaviour
         Debug.Log($"[QuestOptimizer] Registrati {groups.Count} gruppi ({totalHairs} capelli)");
     }
 
+    public void UpdateCombinedGroup(MeshRenderer renderer, Vector3[] hairPositions)
+    {
+        if (renderer == null) return;
+
+        for (int i = 0; i < combinedGroups.Count; i++)
+        {
+            if (combinedGroups[i].renderer != renderer) continue;
+            CombinedGroupInfo group = combinedGroups[i];
+            group.hairPositions = hairPositions;
+            combinedGroups[i] = group;
+            return;
+        }
+
+        combinedGroups.Add(new CombinedGroupInfo
+        {
+            renderer = renderer,
+            hairPositions = hairPositions
+        });
+    }
+
     /// <summary>Compatibilita backward: accetta anche lista semplice di renderer.</summary>
     public void RegisterCombinedRenderers(List<MeshRenderer> renderers)
     {

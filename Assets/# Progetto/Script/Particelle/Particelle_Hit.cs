@@ -103,7 +103,11 @@ public class Particelle_Hit : MonoBehaviour
 
         if (CompareTag("DepilSpray"))
         {
-            if (Random.Range(0, 6) == 0) Destroy(other.gameObject);
+            if (Random.Range(0, 6) == 0)
+            {
+                manager.MarkHairDeleted(other.gameObject);
+                Destroy(other.gameObject);
+            }
             return;
         }
 

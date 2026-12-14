@@ -61,7 +61,7 @@ public class LamaTrigger : MonoBehaviour
 
         forbice.UtilizzaForbice();
         PlayParticlesMatchingHair(other);
-        Destroy(other.gameObject);
+        DestroyHair(other);
     }
 
     private void HandleRasoioElettrico(Collider other)
@@ -75,7 +75,7 @@ public class LamaTrigger : MonoBehaviour
         if (schiuma) PlaySecondParticle();
         else         PlayParticlesMatchingHair(other);
 
-        Destroy(other.gameObject);
+        DestroyHair(other);
     }
 
     private void HandleRasoio(Collider other)
@@ -86,7 +86,7 @@ public class LamaTrigger : MonoBehaviour
 
             // Rasoio manuale: 1 sola particella figlia — la usa sempre, con o senza schiuma
             PlayParticlesMatchingHair(other);
-            Destroy(other.gameObject);
+            DestroyHair(other);
             return;
         }
 
@@ -109,6 +109,12 @@ public class LamaTrigger : MonoBehaviour
     // ─────────────────────────────────────────────────────────────────────
     //  HELPER
     // ─────────────────────────────────────────────────────────────────────
+
+    private void DestroyHair(Collider hairCollider)
+    {
+        FindHairManager(hairCollider)?.MarkHairDeleted(hairCollider.gameObject);
+        Destroy(hairCollider.gameObject);
+    }
 
     /// <summary>
     /// Restituisce il HairManager del capello toccato, usando la cache per evitare

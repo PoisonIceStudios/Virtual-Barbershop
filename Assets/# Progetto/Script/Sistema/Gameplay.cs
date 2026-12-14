@@ -213,8 +213,21 @@ public class Gameplay : MonoBehaviour
 
  
            // Sedia.transform.rotation = new Quaternion(0, -90, Sedia.transform.rotation.z, Sedia.transform.rotation.w);
-           ClienteCorrente = Instantiate(Clienti[ClienteRandom], Clienti[ClienteRandom].transform.position, Clienti[ClienteRandom].transform.rotation);
-           ClienteCorrente.transform.parent = Sedia.transform;
+           AsyncInstantiateOperation<GameObject> instantiateOperation = InstantiateAsync(
+               Clienti[ClienteRandom],
+               Sedia.transform,
+               Clienti[ClienteRandom].transform.position,
+               Clienti[ClienteRandom].transform.rotation);
+           yield return instantiateOperation;
+
+           if (instantiateOperation.Result == null || instantiateOperation.Result.Length == 0)
+           {
+               Debug.LogError("Spawn del cliente non completato.");
+               ScreenFaderScript.DoFadeOut();
+               yield break;
+           }
+
+           ClienteCorrente = instantiateOperation.Result[0];
 
             //[Header("Static Batching : ")]
            // public GameObject RootCapelli;
